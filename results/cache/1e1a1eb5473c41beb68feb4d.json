@@ -1,0 +1,1 @@
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "text": "{\"claims\": [{\"fact\": \"fuel_rewards\", \"quote\": \"पेट्रोल या डीज़ल खरीद पर 1 % रिवॉर्ड (₹1 के लिए 1 पॉइंट) मिलता है\", \"value\": true, \"points\": 1, \"per_inr\": 1, \"pct\": 1}]}"}

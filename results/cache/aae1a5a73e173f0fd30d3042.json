@@ -1,0 +1,1 @@
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "text": "{\"claims\": [{\"fact\": \"annual_fee\", \"quote\": \"वार्षिक शुल्क **₹ 500** है\", \"value\": 500, \"points\": null, \"per_inr\": null, \"pct\": null}]}"}

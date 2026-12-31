@@ -1,0 +1,1 @@
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "text": "{\"claims\": [{\"fact\": \"base_rate\", \"quote\": \"1 % ரிவார்டு (அதாவது, ஒவ்வொரு ₹100 செலவிலும் ₹1)\", \"value\": 1, \"points\": null, \"per_inr\": 0.01, \"pct\": 1}]}"}

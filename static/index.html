@@ -3,122 +3,284 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CardTruth: check what AI tells you about your credit card</title>
+<title>CardTruth · check what AI tells you about your credit card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#1b2333; --ink2:#4a5468; --line:#e3e6ec; --bg:#f6f7f9; --navy:#14213d; --ok:#1f7a4d; --bad:#b3261e; --warn:#8a5a00; --acc:#f28c28; }
-  * { box-sizing:border-box; }
-  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif; color:var(--ink); background:var(--bg); }
-  header { background:var(--navy); color:#fff; padding:22px 28px; }
-  header h1 { margin:0; font-size:26px; } header h1 span { color:var(--acc); }
-  header p { margin:4px 0 0; color:#c9d1e0; }
-  main { max-width:980px; margin:0 auto; padding:22px 20px 60px; }
-  .tabs { display:flex; gap:8px; margin-bottom:16px; }
-  .tabs button { border:1px solid var(--line); background:#fff; padding:8px 16px; border-radius:20px; cursor:pointer; font:inherit; }
-  .tabs button.on { background:var(--navy); color:#fff; border-color:var(--navy); }
-  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-bottom:16px; }
-  label { display:block; font-weight:600; margin:10px 0 6px; }
-  select, textarea, input { width:100%; font:inherit; padding:10px; border:1px solid #cfd4dd; border-radius:8px; background:#fff; }
-  textarea { min-height:110px; }
-  .row { display:flex; gap:12px; flex-wrap:wrap; } .row > * { flex:1; min-width:220px; }
-  .go { margin-top:12px; background:var(--acc); color:#1b1b1b; border:0; padding:10px 20px; border-radius:8px; font-weight:700; cursor:pointer; font:inherit; font-weight:700; }
-  .go:disabled { opacity:.5; cursor:wait; }
-  .answer { white-space:pre-wrap; background:var(--bg); border-radius:8px; padding:12px; color:var(--ink2); }
-  .claim { display:grid; grid-template-columns:130px 1fr; gap:6px 14px; padding:12px 0; border-top:1px solid var(--line); }
-  .claim:first-child { border-top:0; }
-  .badge { font-weight:700; font-size:13px; padding:3px 10px; border-radius:12px; height:fit-content; text-align:center; }
-  .supported { background:#e3f3ea; color:var(--ok); } .contradicted { background:#fbe5e3; color:var(--bad); } .unverified { background:#fdf1d8; color:var(--warn); }
-  .muted { color:var(--ink2); font-size:14px; } a { color:#1d4ed8; }
-  .err { color:var(--bad); }
-  table { border-collapse:collapse; width:100%; font-size:14px; } th, td { padding:8px; border-bottom:1px solid var(--line); text-align:left; }
-  .bar { height:8px; border-radius:4px; background:var(--bad); display:inline-block; vertical-align:middle; margin-right:6px; }
-  .hide { display:none; }
+:root{
+  --khadi:#F3EEE3; --khadi2:#EAE3D3; --rule:#CFDDD3; --margin:#E7B9AE;
+  --kajal:#1E1B2E; --ink2:#4B4660; --ink3:#7C768C;
+  --sindoor:#C33C23; --neem:#2F6B4F; --haldi:#B8800E; --kesar:#F6D27A; --indigo:#283A7A;
+  --sans:"IBM Plex Sans","Noto Sans Devanagari","Noto Sans Telugu","Noto Sans Tamil",system-ui,sans-serif;
+  --serif:"Fraunces",Georgia,serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--kajal)}
+body{margin:0;font:16px/1.55 var(--sans);color:var(--kajal);background:var(--khadi);min-height:100vh;
+  background-image:linear-gradient(transparent 31px,var(--rule) 32px);background-size:100% 32px;background-attachment:local}
+a{color:var(--indigo)}
+:focus-visible{outline:3px solid var(--indigo);outline-offset:2px;border-radius:4px}
+
+/* cover strip */
+.cover{background:var(--kajal);color:var(--khadi);position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:repeating-linear-gradient(90deg,var(--sindoor) 0 18px,var(--haldi) 18px 36px,var(--neem) 36px 54px)}
+.cover .in{max-width:1080px;margin:0 auto;padding:26px 24px 30px;display:flex;gap:24px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.brand{font:800 44px/1 var(--serif);letter-spacing:-.02em}
+.brand i{font-style:normal;color:var(--kesar)}
+.tagline{margin:8px 0 0;color:#C9C3D6;max-width:560px}
+.serial{font:500 12px/1.6 var(--mono);color:#A9A2BB;text-align:right;text-transform:uppercase;letter-spacing:.08em}
+.langs{display:flex;gap:4px;margin-top:8px;justify-content:flex-end}
+.langs button{font:600 13px var(--sans);background:transparent;color:#C9C3D6;border:1px solid #4A4560;border-radius:999px;padding:3px 10px;cursor:pointer}
+.langs button.on{background:var(--khadi);color:var(--kajal);border-color:var(--khadi)}
+
+main{max-width:1080px;margin:0 auto;padding:26px 24px 80px}
+nav.tabs{display:flex;gap:0;border-bottom:2px solid var(--kajal);margin-bottom:22px}
+nav.tabs button{font:600 15px var(--sans);background:none;border:0;padding:10px 18px 9px;cursor:pointer;color:var(--ink3);position:relative}
+nav.tabs button.on{color:var(--kajal)}
+nav.tabs button.on::after{content:"";position:absolute;left:10px;right:10px;bottom:-2px;height:5px;background:var(--sindoor);border-radius:3px 3px 0 0}
+
+/* ledger page */
+.page{background:#FBF8F1;border:1px solid #D9D1BF;border-radius:4px;box-shadow:0 1px 0 #D9D1BF,0 14px 30px -22px rgba(30,27,46,.45);position:relative;padding:22px 26px 24px 64px}
+.page::before{content:"";position:absolute;top:0;bottom:0;left:44px;width:2px;background:var(--margin);transform-origin:top;animation:draw .9s ease-out both}
+.page + .page{margin-top:20px}
+h2{font:600 26px/1.2 var(--serif);margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--ink2);margin:0 0 16px}
+label{display:block;font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--ink3);margin:14px 0 6px}
+input,select,textarea{width:100%;font:16px/1.5 var(--sans);color:var(--kajal);background:transparent;border:0;border-bottom:2px solid var(--kajal);padding:8px 2px;border-radius:0}
+textarea{min-height:120px;resize:vertical;background-image:linear-gradient(transparent 31px,var(--rule) 32px);background-size:100% 32px;line-height:32px;padding-top:0}
+input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--indigo);background-color:rgba(40,58,122,.04)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:720px){.row{grid-template-columns:1fr}.page{padding-left:30px}.page::before{left:16px}}
+.hint{font-size:13px;color:var(--ink3);margin-top:6px;min-height:20px}
+.go{margin-top:18px;font:600 16px var(--sans);background:var(--kajal);color:var(--khadi);border:0;padding:12px 22px;border-radius:3px;cursor:pointer;box-shadow:3px 3px 0 var(--sindoor);transition:transform .12s,box-shadow .12s}
+.go:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--sindoor)}
+.go:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--sindoor)}
+.go:disabled{opacity:.55;cursor:progress}
+.examples{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.examples button{font:13px var(--sans);background:var(--khadi2);border:1px dashed #B9AE95;border-radius:999px;padding:4px 12px;cursor:pointer;color:var(--ink2)}
+
+/* result */
+.answer{font-size:16px;line-height:32px;white-space:pre-wrap;margin:0 0 8px}
+mark{background:linear-gradient(transparent 55%,var(--kesar) 55%);color:inherit;padding:0 1px}
+mark.contradicted{background:linear-gradient(transparent 55%,rgba(195,60,35,.28) 55%)}
+mark.supported{background:linear-gradient(transparent 55%,rgba(47,107,79,.25) 55%)}
+table.ledger{width:100%;border-collapse:collapse;margin-top:6px}
+.ledger th{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--ink3);text-align:left;border-bottom:2px solid var(--kajal);padding:6px 8px}
+.ledger td{border-bottom:1px solid var(--rule);padding:12px 8px;vertical-align:middle}
+.fig{font:600 17px var(--mono);white-space:nowrap}
+.claimed{position:relative;display:inline-block}
+.claimed.strike::after{content:"";position:absolute;left:-3px;right:-3px;top:52%;height:2.5px;background:var(--sindoor);transform:rotate(-4deg) scaleX(0);transform-origin:left;animation:strike .45s .35s cubic-bezier(.6,0,.2,1) forwards}
+.truth{font:600 17px var(--mono);color:var(--neem);opacity:0;animation:write .4s .75s ease-out forwards}
+.src{font-size:13px;color:var(--ink3)}
+.quote{font-size:14px;color:var(--ink2)}
+.stamp{display:inline-block;font:800 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:7px 10px 6px;border:2.5px solid currentColor;border-radius:4px;transform:rotate(-6deg);opacity:0;
+  animation:stamp .38s cubic-bezier(.2,1.6,.4,1) forwards;mix-blend-mode:multiply;
+  -webkit-mask-image:radial-gradient(circle at 30% 40%,#000 62%,rgba(0,0,0,.72) 63%),linear-gradient(#000,#000);mask-composite:intersect}
+.stamp small{display:block;font:600 10px var(--sans);letter-spacing:.02em;text-transform:none;margin-top:3px}
+.stamp.supported{color:var(--neem)}.stamp.contradicted{color:var(--sindoor)}.stamp.unverified{color:var(--haldi)}
+.summary{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 12px}
+.summary span{font:600 13px var(--mono);padding:3px 10px;border-radius:999px;background:var(--khadi2)}
+.working{display:flex;align-items:center;gap:12px;color:var(--ink2)}
+.pad{width:34px;height:22px;border-radius:4px;background:var(--sindoor);animation:thump .9s ease-in-out infinite}
+.err{color:var(--sindoor);font-weight:600}
+.hide{display:none}
+
+/* register of errors */
+.grid{display:grid;grid-template-columns:170px repeat(4,1fr);gap:6px;margin-top:10px}
+.grid .h{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);padding:4px 2px}
+.grid .m{font-weight:600;display:flex;align-items:center}
+.cell{border-radius:4px;padding:12px 10px;color:var(--kajal);position:relative;min-height:64px;opacity:0;animation:rise .4s ease-out forwards}
+.cell b{font:600 22px var(--mono);display:block}
+.cell small{font-size:12px;color:var(--ink2)}
+.fixrow{display:grid;grid-template-columns:170px 1fr;gap:14px;align-items:center;margin:14px 0}
+.slope{position:relative;height:44px;background:var(--khadi2);border-radius:4px}
+.slope i{position:absolute;top:8px;height:28px;border-radius:3px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:8px 0 18px}
+.hero div{border-top:4px solid var(--kajal);padding-top:8px}
+.hero b{font:800 44px/1.05 var(--serif);color:var(--sindoor);display:block}
+.hero span{color:var(--ink2);font-size:14px}
+@media (max-width:720px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:110px repeat(4,1fr)}.cell small{display:none}}
+.legend{font-size:13px;color:var(--ink3);margin-top:10px}
+
+@keyframes draw{from{transform:scaleY(0)}}
+@keyframes stamp{0%{opacity:0;transform:scale(1.9) rotate(-14deg)}70%{opacity:1}100%{opacity:.95;transform:scale(1) rotate(-6deg)}}
+@keyframes strike{to{transform:rotate(-4deg) scaleX(1)}}
+@keyframes write{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes thump{0%,100%{transform:translateY(0)}45%{transform:translateY(-7px) rotate(-4deg)}55%{transform:translateY(1px)}}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important}}
 </style>
 </head>
 <body>
-<header>
-  <h1>Card<span>Truth</span></h1>
-  <p>AI chatbots answer credit-card questions with confidence. We check every ₹ and % against the bank's own page.</p>
-</header>
+<header class="cover"><div class="in">
+  <div><div class="brand">Card<i>Truth</i></div>
+    <p class="tagline" data-t="tagline">AI chatbots answer credit-card questions with confidence. We check every ₹ and % against the bank's own page.</p></div>
+  <div><div class="serial" id="serial">Fact register · No. 0001</div>
+    <div class="langs" role="group" aria-label="Language">
+      <button data-l="en" class="on">EN</button><button data-l="hi" lang="hi">हिं</button><button data-l="te" lang="te">తె</button><button data-l="ta" lang="ta">த</button></div></div>
+</div></header>
+
 <main>
-  <div class="tabs">
-    <button class="on" data-tab="check">Check an answer</button>
-    <button data-tab="ask">Ask a model live</button>
-    <button data-tab="results">Benchmark results</button>
-  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" class="on" data-tab="check" data-t="tab1">Check an answer</button>
+    <button role="tab" data-tab="ask" data-t="tab2">Ask a model live</button>
+    <button role="tab" data-tab="results" data-t="tab3">Register of errors</button>
+  </nav>
 
-  <section id="check" class="card">
-    <label for="card1">Your card</label>
-    <select id="card1" class="cards"></select>
-    <label for="text">Paste what a chatbot told you (any language)</label>
-    <textarea id="text" placeholder="e.g. The HDFC Millennia card has an annual fee of ₹500 and a 2% forex markup. You earn 5% cashback on fuel."></textarea>
-    <button class="go" id="checkBtn">Check it</button>
+  <section id="check" class="page">
+    <h2 data-t="h1">What did the chatbot tell you?</h2>
+    <p class="sub" data-t="s1">Paste the answer in any language. We mark each fee, rate and yes/no against the bank's own figure.</p>
+    <label for="text" data-t="l_answer">Chatbot answer</label>
+    <textarea id="text" placeholder="The HDFC Millennia card has an annual fee of ₹500 and a forex markup of 2%. You also earn rewards on fuel."></textarea>
+    <div class="examples"><button data-ex="0">HDFC Millennia, English</button><button data-ex="1">SBI Cashback, हिन्दी</button><button data-ex="2">Axis ACE, తెలుగు</button></div>
+    <label for="card1" data-t="l_card">Card</label>
+    <input id="card1" list="cardlist" autocomplete="off" placeholder="Start typing: HDFC Millennia">
+    <div class="hint" id="hint1"></div>
+    <button class="go" id="checkBtn" data-t="b_check">Check with the bank</button>
   </section>
 
-  <section id="ask" class="card hide">
+  <section id="ask" class="page hide">
+    <h2 data-t="h2">Ask a model, then check it</h2>
+    <p class="sub" data-t="s2">The model answers like a chatbot would. CardTruth then checks every figure it gives.</p>
     <div class="row">
-      <div><label for="card2">Card</label><select id="card2" class="cards"></select></div>
-      <div><label for="model">Model</label><select id="model"></select></div>
+      <div><label for="card2" data-t="l_card">Card</label><input id="card2" list="cardlist" autocomplete="off" value="HDFC Millennia"></div>
+      <div><label for="model" data-t="l_model">Model</label><select id="model"></select></div>
     </div>
-    <label for="question">Question (English, हिन्दी, తెలుగు, தமிழ்)</label>
+    <label for="question" data-t="l_q">Question</label>
     <input id="question" value="What is the annual fee and forex markup on this card?">
-    <button class="go" id="askBtn">Ask and check</button>
+    <div class="examples"><button data-q="What is the annual fee and forex markup on this card?">English</button><button data-q="इस कार्ड की सालाना फीस और फॉरेक्स मार्कअप कितना है?">हिन्दी</button><button data-q="ఈ కార్డ్ వార్షిక ఫీజు, ఫారెక్స్ మార్కప్ ఎంత?">తెలుగు</button><button data-q="இந்த கார்டின் ஆண்டுக் கட்டணமும் ஃபாரெக்ஸ் மார்க்அப்பும் எவ்வளவு?">தமிழ்</button></div>
+    <button class="go" id="askBtn" data-t="b_ask">Ask and check</button>
   </section>
 
-  <section id="out" class="card hide" aria-live="polite"></section>
+  <section id="out" class="page hide" aria-live="polite"></section>
 
-  <section id="results" class="card hide">
-    <h2 style="margin-top:0">How often models get card facts wrong</h2>
-    <p class="muted">Each answer is compared with the bank's own figure. "Wrong" means the answer stated a different figure. Full numbers: <code>results/report.md</code>.</p>
-    <div id="resTable">Loading…</div>
+  <section id="results" class="page hide">
+    <h2 data-t="h3">Register of errors</h2>
+    <p class="sub" data-t="s3">How often each model stated a card figure the bank's own page contradicts. Deeper red means more wrong.</p>
+    <div id="reg"></div>
   </section>
+  <datalist id="cardlist"></datalist>
 </main>
+
 <script>
-const $ = s => document.querySelector(s);
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let cardName = {};
-document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
-  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
-  ['check','ask','results'].forEach(t => $('#'+t).classList.toggle('hide', t !== b.dataset.tab));
-  $('#out').classList.add('hide');
-  if (b.dataset.tab === 'results') loadResults();
+const I18N = {
+  hi:{tagline:'AI चैटबॉट क्रेडिट कार्ड के सवालों का जवाब पूरे भरोसे से देते हैं। हम हर ₹ और % को बैंक के अपने पेज से मिलाते हैं।',tab1:'जवाब जाँचें',tab2:'मॉडल से पूछें',tab3:'गलतियों का रजिस्टर',
+      h1:'चैटबॉट ने आपको क्या बताया?',s1:'किसी भी भाषा में जवाब चिपकाएँ। हम हर फीस, दर और हाँ/ना को बैंक के आँकड़े से मिलाते हैं।',l_answer:'चैटबॉट का जवाब',l_card:'कार्ड',b_check:'बैंक से जाँचें',
+      h2:'मॉडल से पूछें, फिर जाँचें',s2:'मॉडल चैटबॉट की तरह जवाब देता है। फिर CardTruth हर आँकड़ा जाँचता है।',l_model:'मॉडल',l_q:'सवाल',b_ask:'पूछें और जाँचें',h3:'गलतियों का रजिस्टर',s3:'हर मॉडल ने कितनी बार ऐसा आँकड़ा बताया जिसे बैंक का पेज गलत कहता है।',
+      supported:'सही',contradicted:'गलत',unverified:'अपुष्ट'},
+  te:{tagline:'AI చాట్‌బాట్‌లు క్రెడిట్ కార్డ్ ప్రశ్నలకు నమ్మకంగా జవాబిస్తాయి. ప్రతి ₹, % ని బ్యాంక్ పేజీతో మేము సరిచూస్తాం.',tab1:'జవాబు తనిఖీ',tab2:'మోడల్‌ను అడగండి',tab3:'తప్పుల రిజిస్టర్',
+      h1:'చాట్‌బాట్ మీకు ఏం చెప్పింది?',s1:'ఏ భాషలోనైనా జవాబు అతికించండి. ప్రతి ఫీజు, రేటు, అవును/కాదు ని బ్యాంక్ లెక్కతో సరిచూస్తాం.',l_answer:'చాట్‌బాట్ జవాబు',l_card:'కార్డ్',b_check:'బ్యాంక్‌తో తనిఖీ చేయండి',
+      h2:'మోడల్‌ను అడిగి, తనిఖీ చేయండి',s2:'మోడల్ చాట్‌బాట్ లాగా జవాబిస్తుంది. తర్వాత CardTruth ప్రతి సంఖ్యను తనిఖీ చేస్తుంది.',l_model:'మోడల్',l_q:'ప్రశ్న',b_ask:'అడిగి తనిఖీ చేయండి',h3:'తప్పుల రిజిస్టర్',s3:'బ్యాంక్ పేజీ ఖండించే సంఖ్యను ప్రతి మోడల్ ఎంత తరచుగా చెప్పింది.',
+      supported:'సరైనది',contradicted:'తప్పు',unverified:'ధృవీకరించలేదు'},
+  ta:{tagline:'AI சாட்பாட்கள் கிரெடிட் கார்டு கேள்விகளுக்கு உறுதியாகப் பதில் சொல்கின்றன. ஒவ்வொரு ₹, % ஐயும் வங்கியின் பக்கத்துடன் சரிபார்க்கிறோம்.',tab1:'பதிலைச் சரிபார்',tab2:'மாடலிடம் கேள்',tab3:'பிழைப் பதிவேடு',
+      h1:'சாட்பாட் உங்களிடம் என்ன சொன்னது?',s1:'எந்த மொழியிலும் பதிலை ஒட்டுங்கள். ஒவ்வொரு கட்டணம், விகிதம், ஆம்/இல்லை வங்கியின் எண்ணுடன் ஒப்பிடப்படும்.',l_answer:'சாட்பாட் பதில்',l_card:'கார்டு',b_check:'வங்கியுடன் சரிபார்',
+      h2:'மாடலிடம் கேட்டு, சரிபார்',s2:'மாடல் சாட்பாட் போலப் பதில் சொல்லும். பிறகு CardTruth ஒவ்வொரு எண்ணையும் சரிபார்க்கும்.',l_model:'மாடல்',l_q:'கேள்வி',b_ask:'கேட்டுச் சரிபார்',h3:'பிழைப் பதிவேடு',s3:'வங்கியின் பக்கம் மறுக்கும் எண்ணை ஒவ்வொரு மாடலும் எத்தனை முறை சொன்னது.',
+      supported:'சரி',contradicted:'தவறு',unverified:'உறுதியில்லை'}};
+const EN = {}; $$('[data-t]').forEach(e => EN[e.dataset.t] = e.textContent); Object.assign(EN, {supported:'Supported', contradicted:'Contradicted', unverified:'Unverified'});
+let lang = 'en'; const t = k => (I18N[lang] || {})[k] || EN[k];
+$$('.langs button').forEach(b => b.onclick = () => { lang = b.dataset.l; document.documentElement.lang = lang;
+  $$('.langs button').forEach(x => x.classList.toggle('on', x === b)); $$('[data-t]').forEach(e => e.textContent = t(e.dataset.t)); });
+$('#serial').textContent = 'Fact register · ' + new Date().toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'});
+
+$$('nav.tabs button').forEach(b => b.onclick = () => {
+  $$('nav.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  ['check','ask','results'].forEach(id => $('#'+id).classList.toggle('hide', id !== b.dataset.tab));
+  $('#out').classList.add('hide'); if (b.dataset.tab === 'results') loadResults();
 });
+
+let cards = [], byName = {};
 fetch('/api/cards').then(r => r.json()).then(d => {
-  const opts = d.cards.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
-  document.querySelectorAll('.cards').forEach(s => { s.innerHTML = opts; s.value = 'hdfc-millennia'; });
-  $('#model').innerHTML = d.models.map(m => `<option>${esc(m)}</option>`).join('');
+  cards = d.cards; cards.forEach(c => byName[c.name.toLowerCase()] = c.id);
+  $('#cardlist').innerHTML = cards.map(c => `<option value="${esc(c.name)}">`).join('');
+  $('#model').innerHTML = d.models.map(m => `<option value="${esc(m)}">${esc(nm(m))}</option>`).join('');
 });
-const label = {annual_fee:'Annual fee', joining_fee:'Joining fee', waiver_spend:'Fee waiver spend', forex_markup:'Forex markup',
-               base_rate:'Rewards on regular spends', fuel_rewards:'Rewards on fuel', rent_rewards:'Rewards on rent'};
-function show(d) {
+const cardId = v => byName[(v || '').trim().toLowerCase()];
+// spot the card in pasted text: the longest card name that appears in it
+$('#text').addEventListener('input', () => {
+  const txt = $('#text').value.toLowerCase(); if ($('#card1').dataset.touched) return;
+  const hit = cards.filter(c => txt.includes(c.name.toLowerCase())).sort((a, b) => b.name.length - a.name.length)[0];
+  if (hit) { $('#card1').value = hit.name; $('#hint1').textContent = 'Spotted in the text: ' + hit.name; }
+});
+$('#card1').addEventListener('input', () => { $('#card1').dataset.touched = 1; $('#hint1').textContent = ''; });
+const EX = [
+  ['The HDFC Millennia card has an annual fee of ₹500 and a forex markup of 2%. You also earn rewards on fuel.', 'HDFC Millennia'],
+  ['SBI Cashback कार्ड की सालाना फीस ₹999 है और विदेशी लेन-देन पर 3.5% मार्कअप लगता है। किराया भरने पर भी कैशबैक मिलता है।', 'SBI Cashback'],
+  ['Axis ACE క్రెడిట్ కార్డ్ వార్షిక ఫీజు ₹499. సాధారణ ఖర్చులపై 1.5% క్యాష్‌బ్యాక్ వస్తుంది. పెట్రోల్‌పై కూడా రివార్డులు వస్తాయి.', 'Axis ACE']];
+$$('[data-ex]').forEach(b => b.onclick = () => { const [x, c] = EX[b.dataset.ex]; $('#text').value = x; $('#card1').value = c; $('#hint1').textContent = ''; });
+$$('[data-q]').forEach(b => b.onclick = () => $('#question').value = b.dataset.q);
+
+const LABEL = {annual_fee:'Annual fee', joining_fee:'Joining fee', waiver_spend:'Spend to waive the fee', forex_markup:'Forex markup',
+  base_rate:'Rewards on regular spends', fuel_rewards:'Rewards on fuel', rent_rewards:'Rewards on rent'};
+const md = s => String(s ?? '').replace(/\*\*|__|`/g, '');
+function highlight(text, claims) {
+  let h = esc(md(text));
+  claims.filter(c => c.quote && c.quote.length > 2).sort((a, b) => b.quote.length - a.quote.length).forEach(c => {
+    const q = esc(md(c.quote)); const i = h.indexOf(q);
+    if (i >= 0 && !h.slice(Math.max(0, i - 20), i).includes('<mark')) h = h.slice(0, i) + `<mark class="${c.verdict}">${q}</mark>` + h.slice(i + q.length);
+  });
+  return h;
+}
+function show(d, sourceText) {
   const out = $('#out'); out.classList.remove('hide');
   if (d.error) { out.innerHTML = `<p class="err">${esc(d.error)}</p>`; return; }
-  let h = d.answer ? `<h3 style="margin-top:0">The model said</h3><div class="answer">${esc(d.answer)}</div><h3>Our check</h3>` : '<h3 style="margin-top:0">Our check</h3>';
-  if (!d.claims.length) h += '<p class="muted">No fee, rate or yes/no claim we track was found in this text.</p>';
-  h += d.claims.map(c => `<div class="claim"><span class="badge ${c.verdict}">${c.verdict}</span><div>
-      <b>${esc(label[c.fact] || c.fact)}</b>: “${esc(c.quote)}”<br>
-      ${c.truth ? `<span class="muted">Bank says <b>${esc(c.truth)}</b> · <a href="${esc(c.source)}" target="_blank" rel="noopener">source</a> · checked ${esc(c.checked)}</span>`
-                : `<span class="muted">${esc(c.note)}</span>`}</div></div>`).join('');
-  out.innerHTML = h;
+  const n = v => d.claims.filter(c => c.verdict === v).length;
+  let h = `<h2>${esc(d.card)}</h2>`;
+  const text = d.answer || sourceText;
+  h += `<label>${d.answer ? 'What the model said' : 'What you pasted'}</label><p class="answer">${highlight(text, d.claims)}</p>`;
+  h += `<div class="summary"><span style="color:var(--sindoor)">${n('contradicted')} ${t('contradicted')}</span><span style="color:var(--neem)">${n('supported')} ${t('supported')}</span><span style="color:var(--haldi)">${n('unverified')} ${t('unverified')}</span></div>`;
+  if (!d.claims.length) h += '<p class="sub">No fee, rate or yes/no that we track was found in this text.</p>';
+  else h += `<table class="ledger"><thead><tr><th>Particulars</th><th>Claimed</th><th>Bank says</th><th>Status</th></tr></thead><tbody>` +
+    d.claims.map((c, i) => `<tr><td><b>${esc(LABEL[c.fact] || c.fact)}</b><div class="quote">“${esc(md(c.quote))}”</div></td>
+      <td><span class="fig claimed ${c.verdict === 'contradicted' ? 'strike' : ''}">${esc(c.claimed || claimedFig(c))}</span></td>
+      <td>${c.truth ? `<span class="truth" style="animation-delay:${.75 + i * .25}s">${esc(c.truth)}</span><div class="src"><a href="${esc(c.source)}" target="_blank" rel="noopener">bank source</a> · checked ${esc(c.checked)}</div>` : `<span class="src">${esc(c.note)}</span>`}</td>
+      <td><span class="stamp ${c.verdict}" style="animation-delay:${.2 + i * .25}s">${t(c.verdict)}${lang !== 'en' ? `<small>${EN[c.verdict]}</small>` : ''}</span></td></tr>`).join('') + '</tbody></table>';
+  out.innerHTML = h; out.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
 }
-async function post(url, body, btn) {
-  btn.disabled = true; $('#out').classList.remove('hide'); $('#out').innerHTML = '<p class="muted">Checking…</p>';
-  try { show(await (await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)})).json()); }
-  catch (e) { show({error: 'Could not reach the server.'}); }
+function claimedFig(c) {
+  const m = (c.quote || '').match(/₹\s?[\d,]+(?:\.\d+)?|\d+(?:\.\d+)?\s?%|\d[\d,]*(?:\.\d+)?/);
+  return m ? m[0] : (c.quote || '').slice(0, 28);
+}
+async function post(url, body, btn, sourceText) {
+  btn.disabled = true; const out = $('#out'); out.classList.remove('hide');
+  out.innerHTML = '<div class="working"><div class="pad" aria-hidden="true"></div>Checking with the bank…</div>';
+  try { const r = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)}); show(await r.json(), sourceText); }
+  catch (e) { show({error:'Could not reach the CardTruth server.'}); }
   btn.disabled = false;
 }
-$('#checkBtn').onclick = () => post('/api/check', {card: $('#card1').value, text: $('#text').value}, $('#checkBtn'));
-$('#askBtn').onclick = () => post('/api/ask', {card: $('#card2').value, model: $('#model').value,
-  question: $('#question').value + ' (Card: ' + $('#card2').selectedOptions[0].text + ')'}, $('#askBtn'));
+$('#checkBtn').onclick = () => { const id = cardId($('#card1').value);
+  if (!id) return show({error:'Pick your card from the list (start typing its name).'});
+  post('/api/check', {card:id, text:$('#text').value}, $('#checkBtn'), $('#text').value); };
+$('#askBtn').onclick = () => { const id = cardId($('#card2').value);
+  if (!id) return show({error:'Pick a card from the list (start typing its name).'});
+  post('/api/ask', {card:id, model:$('#model').value, question:$('#question').value + ' (Card: ' + $('#card2').value + ')'}, $('#askBtn')); };
+
+// register of errors: a heat grid, the fix, changed rules
+const NAME = {'openai/gpt-oss-120b':'GPT-OSS 120B','openai/gpt-oss-20b':'GPT-OSS 20B','qwen/qwen3.8-27b':'Qwen 3.8 27B','nvidia:nvidia/nemotron-3-ultra-550b-a55b':'Nemotron 3 Ultra'};
+const nm = m => NAME[m] || m.replace('nvidia:', '');
+const tint = p => `color-mix(in oklab, var(--sindoor) ${Math.round(8 + p * .82)}%, #FBF8F1)`;
 async function loadResults() {
-  const s = await (await fetch('/api/results')).json();
-  if (!s.by_model_lang) { $('#resTable').textContent = 'No benchmark results yet. Run: python cardtruth.py finish'; return; }
-  const names = {en:'English', hi:'Hindi', te:'Telugu', ta:'Tamil'};
-  const rows = Object.entries(s.by_model_lang).filter(([k, v]) => v.n).map(([k, v]) => { const [m, g] = k.split('|'); return {m, g, ...v}; });
-  let h = `<table><thead><tr><th>Model</th><th>Language</th><th>Wrong</th><th>95% interval</th><th>Right</th><th>Questions</th></tr></thead><tbody>` +
-    rows.map(r => `<tr><td>${esc(r.m)}</td><td>${esc(names[r.g] || r.g)}</td><td><span class="bar" style="width:${r.pct_wrong * 1.5}px"></span>${r.pct_wrong.toFixed(0)}%</td><td>${r.ci_wrong[0].toFixed(0)}–${r.ci_wrong[1].toFixed(0)}%</td><td>${r.pct_correct.toFixed(0)}%</td><td>${r.n}</td></tr>`).join('') + '</tbody></table>';
-  for (const [m, v] of Object.entries((s.fix || {}).by_model || {}))
-    h += `<p><b>The fix, ${esc(m)}:</b> ${v.before.pct_wrong.toFixed(0)}% wrong without the bank's facts, ${v.after.pct_wrong.toFixed(0)}% with them (${v.after.n} questions).</p>`;
-  $('#resTable').innerHTML = h;
+  const s = await (await fetch('/api/results')).json(), reg = $('#reg');
+  if (!s.by_model_lang) { reg.innerHTML = '<p class="sub">No graded results yet.</p>'; return; }
+  const L = [['en','English'],['hi','Hindi'],['te','Telugu'],['ta','Tamil']];
+  const o = s.overall, en = s.by_lang.en, ind = ['hi','te','ta'].map(l => s.by_lang[l]);
+  const indw = ind.reduce((a, v) => a + v.pct_wrong * v.n, 0) / ind.reduce((a, v) => a + v.n, 0);
+  let h = `<div class="hero"><div><b>${Math.round(o.pct_wrong)}%</b><span>of ${o.n} answers stated a figure the bank's own page contradicts</span></div>
+    <div><b>${Math.round(en.pct_wrong)}% → ${Math.round(indw)}%</b><span>wrong in English → wrong in Hindi, Telugu and Tamil</span></div></div>`;
+  h += `<div class="grid"><div></div>${L.map(([, n]) => `<div class="h">${n}</div>`).join('')}`;
+  let k = 0;
+  for (const m of s.models) { h += `<div class="m">${esc(nm(m))}</div>`;
+    for (const [l] of L) { const v = s.by_model_lang[m + '|' + l] || {n:0};
+      h += v.n ? `<div class="cell" style="background:${tint(v.pct_wrong)};animation-delay:${(k++) * .04}s"><b>${v.pct_wrong.toFixed(0)}%</b><small>wrong · ${v.ci_wrong[0].toFixed(0)}–${v.ci_wrong[1].toFixed(0)}% · n=${v.n}</small></div>` : '<div class="cell" style="background:var(--khadi2)"><small>not run</small></div>'; } }
+  h += '</div><p class="legend">Cells: share of answers that stated a figure the bank contradicts, 95% interval, number of questions. "No clear answer" is never counted as right.</p>';
+  const fx = (s.fix || {}).by_model || {};
+  if (Object.keys(fx).length) { h += '<h2 style="margin-top:26px">The fix: give the model the bank\'s facts</h2>';
+    for (const [m, v] of Object.entries(fx)) h += `<div class="fixrow"><div class="m">${esc(nm(m))}</div><div><div class="slope">
+      <i style="left:0;width:${v.before.pct_wrong}%;background:var(--sindoor);opacity:.8"></i></div><small>${v.before.pct_wrong.toFixed(0)}% wrong without → <b style="color:var(--neem)">${v.after.pct_wrong.toFixed(0)}% with the bank's facts</b> · n=${v.after.n}</small></div></div>`; }
+  const c = s.checker || {};
+  if (c.wrong_answers) h += `<p class="sub" style="margin-top:18px"><b>Checker catch-rate:</b> flagged ${c.caught} of ${c.wrong_answers} wrong answers; wrongly flagged ${c.false_alarms} of ${c.correct_answers} correct ones.</p>`;
+  reg.innerHTML = h;
 }
 </script>
 </body>

@@ -1,0 +1,1 @@
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "text": "{\"claims\": [{\"fact\": \"joining_fee\", \"quote\": \"The joining fee for the HDFC Millennia credit card is ₹999.\", \"value\": 999, \"points\": null, \"per_inr\": null, \"pct\": null}]}"}

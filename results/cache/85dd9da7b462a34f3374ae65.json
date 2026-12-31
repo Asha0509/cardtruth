@@ -1,0 +1,1 @@
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "text": "{\"claims\": [{\"fact\": \"fuel_rewards\", \"quote\": \"you do not earn rewards on fuel purchases\", \"value\": false, \"points\": null, \"per_inr\": null, \"pct\": null}]}"}

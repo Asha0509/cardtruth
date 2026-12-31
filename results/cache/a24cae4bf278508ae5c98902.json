@@ -1,0 +1,1 @@
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "text": "{\"claims\": [{\"fact\": \"rent_rewards\", \"quote\": \"you do not earn rewards on rent payments with the Axis Airtel credit card\", \"value\": false, \"points\": null, \"per_inr\": null, \"pct\": null}]}"}

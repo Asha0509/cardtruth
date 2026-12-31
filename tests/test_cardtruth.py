@@ -37,6 +37,9 @@ def test_cashback_cap():
 
 
 def test_compare():
+    pts = {'unit': 'points', 'value': 1, 'per_inr': 200}
+    assert ct.compare(pts, {'stated': True, 'points': 1, 'per_inr': 100}) == 'wrong'
+    assert ct.compare(pts, {'stated': True, 'points': 5, 'per_inr': 1000}) == 'correct'
     inr = {'unit': 'inr', 'value': 1000}
     assert ct.compare(inr, {'stated': True, 'value': 1000}) == 'correct'
     assert ct.compare(inr, {'stated': True, 'value': 500}) == 'wrong'

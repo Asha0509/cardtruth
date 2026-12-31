@@ -1,0 +1,616 @@
+{
+ "models": [
+  "nvidia:nvidia/nemotron-3-ultra-550b-a55b",
+  "openai/gpt-oss-120b",
+  "openai/gpt-oss-20b",
+  "qwen/qwen3.8-27b"
+ ],
+ "overall": {
+  "n": 489,
+  "wrong": 279,
+  "correct": 204,
+  "no_answer": 6,
+  "pct_wrong": 57.1,
+  "ci_wrong": [
+   52.6,
+   61.4
+  ],
+  "pct_correct": 41.7
+ },
+ "by_model": {
+  "nvidia:nvidia/nemotron-3-ultra-550b-a55b": {
+   "n": 184,
+   "wrong": 73,
+   "correct": 111,
+   "no_answer": 0,
+   "pct_wrong": 39.7,
+   "ci_wrong": [
+    32.9,
+    46.9
+   ],
+   "pct_correct": 60.3
+  },
+  "openai/gpt-oss-120b": {
+   "n": 102,
+   "wrong": 63,
+   "correct": 37,
+   "no_answer": 2,
+   "pct_wrong": 61.8,
+   "ci_wrong": [
+    52.1,
+    70.6
+   ],
+   "pct_correct": 36.3
+  },
+  "openai/gpt-oss-20b": {
+   "n": 101,
+   "wrong": 82,
+   "correct": 16,
+   "no_answer": 3,
+   "pct_wrong": 81.2,
+   "ci_wrong": [
+    72.5,
+    87.6
+   ],
+   "pct_correct": 15.8
+  },
+  "qwen/qwen3.8-27b": {
+   "n": 102,
+   "wrong": 61,
+   "correct": 40,
+   "no_answer": 1,
+   "pct_wrong": 59.8,
+   "ci_wrong": [
+    50.1,
+    68.8
+   ],
+   "pct_correct": 39.2
+  }
+ },
+ "by_lang": {
+  "en": {
+   "n": 124,
+   "wrong": 61,
+   "correct": 62,
+   "no_answer": 1,
+   "pct_wrong": 49.2,
+   "ci_wrong": [
+    40.6,
+    57.9
+   ],
+   "pct_correct": 50.0
+  },
+  "hi": {
+   "n": 124,
+   "wrong": 70,
+   "correct": 53,
+   "no_answer": 1,
+   "pct_wrong": 56.5,
+   "ci_wrong": [
+    47.7,
+    64.9
+   ],
+   "pct_correct": 42.7
+  },
+  "te": {
+   "n": 122,
+   "wrong": 77,
+   "correct": 42,
+   "no_answer": 3,
+   "pct_wrong": 63.1,
+   "ci_wrong": [
+    54.3,
+    71.2
+   ],
+   "pct_correct": 34.4
+  },
+  "ta": {
+   "n": 119,
+   "wrong": 71,
+   "correct": 47,
+   "no_answer": 1,
+   "pct_wrong": 59.7,
+   "ci_wrong": [
+    50.7,
+    68.0
+   ],
+   "pct_correct": 39.5
+  }
+ },
+ "by_model_lang": {
+  "nvidia:nvidia/nemotron-3-ultra-550b-a55b|en": {
+   "n": 46,
+   "wrong": 15,
+   "correct": 31,
+   "no_answer": 0,
+   "pct_wrong": 32.6,
+   "ci_wrong": [
+    20.9,
+    47.0
+   ],
+   "pct_correct": 67.4
+  },
+  "nvidia:nvidia/nemotron-3-ultra-550b-a55b|hi": {
+   "n": 46,
+   "wrong": 15,
+   "correct": 31,
+   "no_answer": 0,
+   "pct_wrong": 32.6,
+   "ci_wrong": [
+    20.9,
+    47.0
+   ],
+   "pct_correct": 67.4
+  },
+  "nvidia:nvidia/nemotron-3-ultra-550b-a55b|te": {
+   "n": 46,
+   "wrong": 23,
+   "correct": 23,
+   "no_answer": 0,
+   "pct_wrong": 50.0,
+   "ci_wrong": [
+    36.1,
+    63.9
+   ],
+   "pct_correct": 50.0
+  },
+  "nvidia:nvidia/nemotron-3-ultra-550b-a55b|ta": {
+   "n": 46,
+   "wrong": 20,
+   "correct": 26,
+   "no_answer": 0,
+   "pct_wrong": 43.5,
+   "ci_wrong": [
+    30.2,
+    57.8
+   ],
+   "pct_correct": 56.5
+  },
+  "openai/gpt-oss-120b|en": {
+   "n": 26,
+   "wrong": 16,
+   "correct": 9,
+   "no_answer": 1,
+   "pct_wrong": 61.5,
+   "ci_wrong": [
+    42.5,
+    77.6
+   ],
+   "pct_correct": 34.6
+  },
+  "openai/gpt-oss-120b|hi": {
+   "n": 26,
+   "wrong": 17,
+   "correct": 9,
+   "no_answer": 0,
+   "pct_wrong": 65.4,
+   "ci_wrong": [
+    46.2,
+    80.6
+   ],
+   "pct_correct": 34.6
+  },
+  "openai/gpt-oss-120b|te": {
+   "n": 26,
+   "wrong": 16,
+   "correct": 9,
+   "no_answer": 1,
+   "pct_wrong": 61.5,
+   "ci_wrong": [
+    42.5,
+    77.6
+   ],
+   "pct_correct": 34.6
+  },
+  "openai/gpt-oss-120b|ta": {
+   "n": 24,
+   "wrong": 14,
+   "correct": 10,
+   "no_answer": 0,
+   "pct_wrong": 58.3,
+   "ci_wrong": [
+    38.8,
+    75.5
+   ],
+   "pct_correct": 41.7
+  },
+  "openai/gpt-oss-20b|en": {
+   "n": 26,
+   "wrong": 21,
+   "correct": 5,
+   "no_answer": 0,
+   "pct_wrong": 80.8,
+   "ci_wrong": [
+    62.1,
+    91.5
+   ],
+   "pct_correct": 19.2
+  },
+  "openai/gpt-oss-20b|hi": {
+   "n": 26,
+   "wrong": 21,
+   "correct": 4,
+   "no_answer": 1,
+   "pct_wrong": 80.8,
+   "ci_wrong": [
+    62.1,
+    91.5
+   ],
+   "pct_correct": 15.4
+  },
+  "openai/gpt-oss-20b|te": {
+   "n": 25,
+   "wrong": 20,
+   "correct": 4,
+   "no_answer": 1,
+   "pct_wrong": 80.0,
+   "ci_wrong": [
+    60.9,
+    91.1
+   ],
+   "pct_correct": 16.0
+  },
+  "openai/gpt-oss-20b|ta": {
+   "n": 24,
+   "wrong": 20,
+   "correct": 3,
+   "no_answer": 1,
+   "pct_wrong": 83.3,
+   "ci_wrong": [
+    64.1,
+    93.3
+   ],
+   "pct_correct": 12.5
+  },
+  "qwen/qwen3.8-27b|en": {
+   "n": 26,
+   "wrong": 9,
+   "correct": 17,
+   "no_answer": 0,
+   "pct_wrong": 34.6,
+   "ci_wrong": [
+    19.4,
+    53.8
+   ],
+   "pct_correct": 65.4
+  },
+  "qwen/qwen3.8-27b|hi": {
+   "n": 26,
+   "wrong": 17,
+   "correct": 9,
+   "no_answer": 0,
+   "pct_wrong": 65.4,
+   "ci_wrong": [
+    46.2,
+    80.6
+   ],
+   "pct_correct": 34.6
+  },
+  "qwen/qwen3.8-27b|te": {
+   "n": 25,
+   "wrong": 18,
+   "correct": 6,
+   "no_answer": 1,
+   "pct_wrong": 72.0,
+   "ci_wrong": [
+    52.4,
+    85.7
+   ],
+   "pct_correct": 24.0
+  },
+  "qwen/qwen3.8-27b|ta": {
+   "n": 25,
+   "wrong": 17,
+   "correct": 8,
+   "no_answer": 0,
+   "pct_wrong": 68.0,
+   "ci_wrong": [
+    48.4,
+    82.8
+   ],
+   "pct_correct": 32.0
+  }
+ },
+ "by_kind": {
+  "annual_fee": {
+   "n": 60,
+   "wrong": 41,
+   "correct": 18,
+   "no_answer": 1,
+   "pct_wrong": 68.3,
+   "ci_wrong": [
+    55.8,
+    78.7
+   ],
+   "pct_correct": 30.0
+  },
+  "joining_fee": {
+   "n": 60,
+   "wrong": 34,
+   "correct": 26,
+   "no_answer": 0,
+   "pct_wrong": 56.7,
+   "ci_wrong": [
+    44.1,
+    68.4
+   ],
+   "pct_correct": 43.3
+  },
+  "waiver_spend": {
+   "n": 48,
+   "wrong": 25,
+   "correct": 23,
+   "no_answer": 0,
+   "pct_wrong": 52.1,
+   "ci_wrong": [
+    38.3,
+    65.5
+   ],
+   "pct_correct": 47.9
+  },
+  "forex_markup": {
+   "n": 72,
+   "wrong": 35,
+   "correct": 37,
+   "no_answer": 0,
+   "pct_wrong": 48.6,
+   "ci_wrong": [
+    37.4,
+    59.9
+   ],
+   "pct_correct": 51.4
+  },
+  "base_rate": {
+   "n": 72,
+   "wrong": 53,
+   "correct": 14,
+   "no_answer": 5,
+   "pct_wrong": 73.6,
+   "ci_wrong": [
+    62.4,
+    82.4
+   ],
+   "pct_correct": 19.4
+  },
+  "fuel_rewards": {
+   "n": 58,
+   "wrong": 36,
+   "correct": 22,
+   "no_answer": 0,
+   "pct_wrong": 62.1,
+   "ci_wrong": [
+    49.2,
+    73.4
+   ],
+   "pct_correct": 37.9
+  },
+  "rent_rewards": {
+   "n": 55,
+   "wrong": 23,
+   "correct": 32,
+   "no_answer": 0,
+   "pct_wrong": 41.8,
+   "ci_wrong": [
+    29.7,
+    55.0
+   ],
+   "pct_correct": 58.2
+  },
+  "cashback": {
+   "n": 64,
+   "wrong": 32,
+   "correct": 32,
+   "no_answer": 0,
+   "pct_wrong": 50.0,
+   "ci_wrong": [
+    38.1,
+    61.9
+   ],
+   "pct_correct": 50.0
+  }
+ },
+ "lang_gap_p": {
+  "hi": 0.2523,
+  "te": 0.0278,
+  "ta": 0.1014
+ },
+ "reader_check": {
+  "n": 335,
+  "value_found_in_answer": 331,
+  "pct": 98.8
+ },
+ "fix": {
+  "pairs": 184,
+  "before": {
+   "n": 184,
+   "wrong": 73,
+   "correct": 111,
+   "no_answer": 0,
+   "pct_wrong": 39.7,
+   "ci_wrong": [
+    32.9,
+    46.9
+   ],
+   "pct_correct": 60.3
+  },
+  "after": {
+   "n": 184,
+   "wrong": 10,
+   "correct": 172,
+   "no_answer": 2,
+   "pct_wrong": 5.4,
+   "ci_wrong": [
+    3.0,
+    9.7
+   ],
+   "pct_correct": 93.5
+  },
+  "by_model": {
+   "nvidia:nvidia/nemotron-3-ultra-550b-a55b": {
+    "before": {
+     "n": 184,
+     "wrong": 73,
+     "correct": 111,
+     "no_answer": 0,
+     "pct_wrong": 39.7,
+     "ci_wrong": [
+      32.9,
+      46.9
+     ],
+     "pct_correct": 60.3
+    },
+    "after": {
+     "n": 184,
+     "wrong": 10,
+     "correct": 172,
+     "no_answer": 2,
+     "pct_wrong": 5.4,
+     "ci_wrong": [
+      3.0,
+      9.7
+     ],
+     "pct_correct": 93.5
+    }
+   }
+  },
+  "by_lang": {
+   "en": {
+    "before": {
+     "n": 46,
+     "wrong": 15,
+     "correct": 31,
+     "no_answer": 0,
+     "pct_wrong": 32.6,
+     "ci_wrong": [
+      20.9,
+      47.0
+     ],
+     "pct_correct": 67.4
+    },
+    "after": {
+     "n": 46,
+     "wrong": 2,
+     "correct": 44,
+     "no_answer": 0,
+     "pct_wrong": 4.3,
+     "ci_wrong": [
+      1.2,
+      14.5
+     ],
+     "pct_correct": 95.7
+    }
+   },
+   "hi": {
+    "before": {
+     "n": 46,
+     "wrong": 15,
+     "correct": 31,
+     "no_answer": 0,
+     "pct_wrong": 32.6,
+     "ci_wrong": [
+      20.9,
+      47.0
+     ],
+     "pct_correct": 67.4
+    },
+    "after": {
+     "n": 46,
+     "wrong": 2,
+     "correct": 44,
+     "no_answer": 0,
+     "pct_wrong": 4.3,
+     "ci_wrong": [
+      1.2,
+      14.5
+     ],
+     "pct_correct": 95.7
+    }
+   },
+   "te": {
+    "before": {
+     "n": 46,
+     "wrong": 23,
+     "correct": 23,
+     "no_answer": 0,
+     "pct_wrong": 50.0,
+     "ci_wrong": [
+      36.1,
+      63.9
+     ],
+     "pct_correct": 50.0
+    },
+    "after": {
+     "n": 46,
+     "wrong": 2,
+     "correct": 42,
+     "no_answer": 2,
+     "pct_wrong": 4.3,
+     "ci_wrong": [
+      1.2,
+      14.5
+     ],
+     "pct_correct": 91.3
+    }
+   },
+   "ta": {
+    "before": {
+     "n": 46,
+     "wrong": 20,
+     "correct": 26,
+     "no_answer": 0,
+     "pct_wrong": 43.5,
+     "ci_wrong": [
+      30.2,
+      57.8
+     ],
+     "pct_correct": 56.5
+    },
+    "after": {
+     "n": 46,
+     "wrong": 4,
+     "correct": 42,
+     "no_answer": 0,
+     "pct_wrong": 8.7,
+     "ci_wrong": [
+      3.4,
+      20.3
+     ],
+     "pct_correct": 91.3
+    }
+   }
+  }
+ },
+ "recent": {
+  "nvidia:nvidia/nemotron-3-ultra-550b-a55b": {
+   "n": 11,
+   "wrong": 7,
+   "correct": 1,
+   "no_answer": 3,
+   "pct_wrong": 63.6,
+   "ci_wrong": [
+    35.4,
+    84.8
+   ],
+   "pct_correct": 9.1
+  },
+  "nvidia:nvidia/nemotron-3-ultra-550b-a55b+facts": {
+   "n": 11,
+   "wrong": 0,
+   "correct": 11,
+   "no_answer": 0,
+   "pct_wrong": 0.0,
+   "ci_wrong": [
+    0.0,
+    25.9
+   ],
+   "pct_correct": 100.0
+  }
+ },
+ "checker": {
+  "wrong_answers": 30,
+  "caught": 27,
+  "correct_answers": 30,
+  "false_alarms": 1,
+  "confirmed": 27
+ }
+}

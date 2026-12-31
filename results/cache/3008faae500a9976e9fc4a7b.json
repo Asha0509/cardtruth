@@ -1,0 +1,1 @@
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "text": "{\n  \"claims\": [\n    {\n      \"fact\": \"base_rate\",\n      \"quote\": \"2 శాతం రివార్డు (క్యాష్‌బ్యాక్)\",\n      \"value\": 2,\n      \"points\": null,\n      \"per_inr\": null,\n      \"pct\": 2\n    }\n  ]\n}"}

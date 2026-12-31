@@ -21,8 +21,9 @@ FUEL, RENT = {'5541', '5542', '5983'}, {'6513'}
 LANGS = ['en', 'hi', 'te', 'ta']
 # a base rate with a condition attached can't be asked fairly in one short question
 CONDITIONAL = re.compile(r'weekday|offline|once|modell|^no |coin|scapia|\dX|max|needs|upi|not converted|online|domestic|fraction|top', re.I)
-JUDGE = os.environ.get('CARDTRUTH_JUDGE', 'openai/gpt-oss-120b')
-MODELS = ['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'qwen/qwen3.8-27b']
+NEMOTRON = 'nvidia:nvidia/nemotron-3-ultra-550b-a55b'
+JUDGE = os.environ.get('CARDTRUTH_JUDGE', NEMOTRON)
+MODELS = ['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'qwen/qwen3.8-27b', NEMOTRON]
 
 # ---------------------------------------------------------------- facts (ground truth)
 
@@ -164,22 +165,43 @@ def build_questions():
 
 # ---------------------------------------------------------------- LLM (Groq, OpenAI-compatible)
 
-def api_key():
-    k = os.environ.get('GROQ_API_KEY') or ''
-    f = pathlib.Path.home() / '.config/cardtruth/groq_key'
+PROVIDERS = {  # model prefix -> (endpoint, key file, env var)
+    '': ('https://api.groq.com/openai/v1/chat/completions', 'groq_key', 'GROQ_API_KEY'),
+    'nvidia:': ('https://integrate.api.nvidia.com/v1/chat/completions', 'nvidia_key', 'NVIDIA_API_KEY'),
+}
+
+
+def provider(model):
+    pre = 'nvidia:' if model.startswith('nvidia:') else ''
+    return (*PROVIDERS[pre], model[len(pre):])
+
+
+def api_key(model=''):
+    _, keyfile, env = provider(model)[:3]
+    k = os.environ.get(env) or ''
+    f = pathlib.Path.home() / '.config/cardtruth' / keyfile
     if not k and f.exists():
         k = f.read_text().strip()
     if not k:
-        sys.exit('No Groq key: set GROQ_API_KEY or save it in ~/.config/cardtruth/groq_key')
+        sys.exit(f'No API key: set {env} or save it in ~/.config/cardtruth/{keyfile}')
     return k
+
+
+def parse_json(text):
+    """JSON from a model reply, tolerating thinking tags and code fences."""
+    text = re.sub(r'<think>.*?</think>', '', text or '', flags=re.S)
+    a, b = text.find('{'), text.rfind('}')
+    return json.loads(text[a:b + 1]) if a >= 0 and b > a else {}
 
 
 def chat(model, messages, json_mode=False, temperature=0, wait=False):
     """One cached chat call. Same inputs -> same stored answer, so every result can be re-graded for free.
     wait=True (benchmark runs) sleeps through Groq's free-tier limits; wait=False (the web demo) fails fast."""
     body = {'model': model, 'messages': messages, 'temperature': temperature, 'max_tokens': 1500}
-    if json_mode:
+    if json_mode and not model.startswith('nvidia:'):
         body['response_format'] = {'type': 'json_object'}
+    if json_mode and model.startswith('nvidia:'):  # grading needs no thinking; with it Nemotron spends every token and returns nothing
+        body['chat_template_kwargs'] = {'enable_thinking': False}
     if 'gpt-oss' in model:
         body['reasoning_effort'] = 'low'
     elif 'qwen' in model:
@@ -191,12 +213,13 @@ def chat(model, messages, json_mode=False, temperature=0, wait=False):
     attempt = 0
     while True:
         attempt += 1
-        req = urllib.request.Request('https://api.groq.com/openai/v1/chat/completions', json.dumps(body).encode(),
-                                     {'Authorization': f'Bearer {api_key()}', 'Content-Type': 'application/json',
+        url, _, _, name = provider(model)
+        req = urllib.request.Request(url, json.dumps({**body, 'model': name}).encode(),
+                                     {'Authorization': f'Bearer {api_key(model)}', 'Content-Type': 'application/json',
                                       'User-Agent': 'cardtruth/0.1'})
         try:
             with urllib.request.urlopen(req, timeout=120) as r:
-                text = json.load(r)['choices'][0]['message']['content'] or ''
+                text = re.sub(r'<think>.*?</think>\s*', '', json.load(r)['choices'][0]['message']['content'] or '', flags=re.S)
             break
         except urllib.error.HTTPError as e:
             retry = float(e.headers.get('retry-after') or 2 ** min(attempt, 6))
@@ -212,7 +235,8 @@ def chat(model, messages, json_mode=False, temperature=0, wait=False):
                 raise RuntimeError(f'{model}: {e}')
             time.sleep(10)
     CACHE.mkdir(parents=True, exist_ok=True)
-    cached.write_text(json.dumps({'model': model, 'text': text}, ensure_ascii=False))
+    if text.strip():  # never cache an empty reply
+        cached.write_text(json.dumps({'model': model, 'text': text}, ensure_ascii=False))
     return text
 
 
@@ -247,11 +271,20 @@ def extract_many(items, model=JUDGE, wait=True):
               + RULES + '\n\n' + '\n\n'.join(parts)
               + '\n\nReply with JSON only: {"results": [{"i": number of the item, ...the fields for that item}]}')
     try:
-        res = json.loads(chat(model, [{'role': 'user', 'content': prompt}], json_mode=True, wait=wait)).get('results', [])
+        res = parse_json(chat(model, [{'role': 'user', 'content': prompt}], json_mode=True, wait=wait)).get('results', [])
     except (json.JSONDecodeError, AttributeError):
         res = []
     by = {r.get('i'): r for r in res if isinstance(r, dict)}
-    return [by.get(i, {'stated': False}) for i in range(len(items))]
+    missing = [i for i in range(len(items)) if i not in by]
+    if missing and len(items) == 1:
+        raise RuntimeError('The grader returned no reading for an answer; stopping rather than counting it as "no answer".')
+    if missing:  # read the missing ones again in smaller batches
+        half = max(1, len(missing) // 2)
+        for k in range(0, len(missing), half):
+            idx = missing[k:k + half]
+            for i, got in zip(idx, extract_many([items[i] for i in idx], model, wait)):
+                by[i] = got
+    return [by[i] for i in range(len(items))]
 
 
 def close(a, b, rel=0.01):
@@ -270,7 +303,7 @@ def compare(expected, got):
         if expected.get('per_inr'):
             p, n = got.get('points'), got.get('per_inr')
             if p and n:
-                return 'correct' if close(float(p) / float(n), expected['value'] / expected['per_inr']) else 'wrong'
+                return 'correct' if close(100 * float(p) / float(n), 100 * expected['value'] / expected['per_inr']) else 'wrong'  # per ₹100, so the 0.005 floor can't blur 1/100 vs 1/200
             return 'wrong' if got.get('pct') is not None else 'no_answer'
     v = got.get('pct') if u == 'points' else got.get('value')
     if v is None:
@@ -283,7 +316,7 @@ def expected_text(e):
     if u == 'count':
         return f'{v:g}'
     if u == 'inr':
-        return f'₹{v:,}'
+        return f'₹{v:,.0f}' if float(v).is_integer() else f'₹{v:,.2f}'
     if u == 'pct':
         return f'{v:g}%'
     if u == 'points':
@@ -307,7 +340,7 @@ def check_text(card_id, text, model=JUDGE, wait=False):
     card = json.loads(FACTS.read_text())[card_id]
     raw = chat(model, [{'role': 'user', 'content': CLAIMS.format(card=card['name'], text=text)}], json_mode=True, wait=wait)
     try:
-        claims = json.loads(raw).get('claims', [])
+        claims = parse_json(raw).get('claims', [])
     except json.JSONDecodeError:
         claims = []
     out = []
@@ -321,8 +354,12 @@ def check_text(card_id, text, model=JUDGE, wait=False):
             if fact['unit'] == 'pct' and c.get('value') is None:
                 got['value'] = c.get('pct')
             v = compare(fact, got)
+            try:
+                claimed = expected_text({**fact, 'value': got.get('value')}) if got.get('value') is not None else ''
+            except (TypeError, ValueError):
+                claimed = str(got.get('value'))
             row.update(verdict={'correct': 'supported', 'wrong': 'contradicted', 'no_answer': 'unverified'}[v],
-                       truth=expected_text(fact), source=fact['url'], checked=fact['verified_at'])
+                       claimed=claimed, truth=expected_text(fact), source=fact['url'], checked=fact['verified_at'])
         out.append(row)
     return {'card': card['name'], 'claims': out}
 
@@ -356,15 +393,30 @@ def bench(models, per_kind=6):
     grade()
 
 
+GRADES = ROOT / 'results/grades.jsonl'   # verdicts live apart from answers, so running jobs can keep appending safely
+
+
+def graded(path):
+    """Answers in path with their verdicts merged in (only graded ones)."""
+    g = {(x['arm'], x['model'], x['id']): x for x in load(GRADES)}
+    out = []
+    for r in load(path):
+        x = g.get((path.stem, r['model'], r['id']))
+        if x:
+            out.append({**r, 'got': x['got'], 'verdict': compare(r['expected'], x['got'])})
+    return out
+
+
 def grade(batch=12, path=ANSWERS):
-    rows = load(path)
-    todo = [r for r in rows if 'verdict' not in r]
-    for k in range(0, len(todo), batch):
-        part = todo[k:k + batch]
-        for r, got in zip(part, extract_many([(r['question'], r['answer'], r['expected']['unit']) for r in part])):
-            r['got'], r['verdict'] = got, compare(r['expected'], got)
-        path.write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in rows))
-        print(f'graded {min(k + batch, len(todo))}/{len(todo)}', flush=True)
+    done = {(x['arm'], x['model'], x['id']) for x in load(GRADES)}
+    todo = [r for r in load(path) if (path.stem, r['model'], r['id']) not in done]
+    with GRADES.open('a') as out:
+        for k in range(0, len(todo), batch):
+            part = todo[k:k + batch]
+            for r, got in zip(part, extract_many([(r['question'], r['answer'], r['expected']['unit']) for r in part])):
+                out.write(json.dumps({'arm': path.stem, 'model': r['model'], 'id': r['id'], 'got': got}, ensure_ascii=False) + '\n')
+            out.flush()
+            print(f'{path.stem}: graded {min(k + batch, len(todo))}/{len(todo)}', flush=True)
 
 
 def wilson(k, n, z=1.96):
@@ -410,7 +462,7 @@ def numbers_in(text):
 
 
 def report():
-    rows = [r for r in load(ANSWERS) if 'verdict' in r]
+    rows = graded(ANSWERS)
     S = {'models': sorted({r['model'] for r in rows}), 'overall': tally(rows)}
     S['by_model'] = {m: tally([r for r in rows if r['model'] == m]) for m in S['models']}
     S['by_lang'] = {l: tally([r for r in rows if r['lang'] == l]) for l in LANGS}
@@ -423,13 +475,15 @@ def report():
     agree = sum(any(abs(float(r['got']['value']) - v) < 0.01 for v in numbers_in(r['answer'])) for r in num)
     S['reader_check'] = {'n': len(num), 'value_found_in_answer': agree, 'pct': round(100 * agree / len(num), 1) if num else 0}
     # the fix: same model, same question, with and without the bank's facts
-    g = [r for r in load(GROUNDED) if 'verdict' in r]
+    g = graded(GROUNDED)
     base = {(r['model'], r['id']): r for r in rows}
     pairs = [(base[(r['model'], r['id'])], r) for r in g if (r['model'], r['id']) in base]
     S['fix'] = {'pairs': len(pairs), 'before': tally([b for b, _ in pairs]), 'after': tally([a for _, a in pairs]),
                 'by_model': {m: {'before': tally([b for b, a in pairs if a['model'] == m]), 'after': tally([a for b, a in pairs if a['model'] == m])}
-                             for m in sorted({a['model'] for _, a in pairs})}}
-    rc = [r for r in load(RECENT) if 'verdict' in r]
+                             for m in sorted({a['model'] for _, a in pairs})},
+                'by_lang': {l: {'before': tally([b for b, a in pairs if a['lang'] == l]), 'after': tally([a for b, a in pairs if a['lang'] == l])}
+                            for l in LANGS}}
+    rc = graded(RECENT)
     S['recent'] = {m: tally([r for r in rc if r['model'] == m]) for m in sorted({r['model'] for r in rc})}
     ck = load(CHECKER)
     wrong, right = [c for c in ck if c['truth'] == 'wrong'], [c for c in ck if c['truth'] == 'correct']
@@ -558,15 +612,16 @@ def arms(per_kind=6, fix_models=('openai/gpt-oss-20b', 'qwen/qwen3.8-27b'), fix_
     evalcheck()
 
 
-def ask_recent_grounded(q):
+def ask_recent_grounded(q, model='openai/gpt-oss-20b'):
+    """The fix for a changed rule: hand the model the bank's own notice about the change."""
     e = q['expected']
     system = GROUND.format(card='relevant', sheet=f"- {e['label']} (source: {e['url']}, checked {e['verified_at']})")
-    return chat('openai/gpt-oss-20b', [{'role': 'system', 'content': system}, {'role': 'user', 'content': q['question']}], wait=True)
+    return chat(model, [{'role': 'system', 'content': system}, {'role': 'user', 'content': q['question']}], wait=True)
 
 
 def evalcheck(n=20):
     """Does the checker catch the wrong answers? Feed it graded benchmark answers it has never seen the truth for."""
-    rows = [r for r in load(ANSWERS) if r.get('verdict') in ('wrong', 'correct') and r['kind'] in FACT_NAME]
+    rows = [r for r in graded(ANSWERS) if r['verdict'] in ('wrong', 'correct') and r['kind'] in FACT_NAME]
     key = lambda r: hashlib.sha1((r['model'] + r['id']).encode()).hexdigest()
     pick = [r for v in ('wrong', 'correct') for r in sorted((r for r in rows if r['verdict'] == v), key=key)[:n]]
     done = {(r['model'], r['id']) for r in load(CHECKER)}
@@ -584,7 +639,7 @@ def evalcheck(n=20):
 def audit(n=40):
     """A sheet for people to check the grader by hand: 40 graded answers, picked by hash."""
     import csv
-    rows = sorted((r for r in load(ANSWERS) if 'verdict' in r), key=lambda r: hashlib.sha1((r['model'] + r['id']).encode()).hexdigest())[:n]
+    rows = sorted(graded(ANSWERS), key=lambda r: hashlib.sha1((r['model'] + r['id']).encode()).hexdigest())[:n]
     with (ROOT / 'results/audit.csv').open('w', newline='') as f:
         w = csv.writer(f)
         w.writerow(['id', 'model', 'lang', 'question', 'answer', 'bank_figure', 'figure_read', 'verdict', 'agree (y/n)', 'note'])
@@ -602,10 +657,9 @@ def job(model, per_kind=6):
     recent = load(RECENT_Q)
     run_arm(RECENT, [(model, q) for q in recent], lambda m, q: ask(m, q['question'], wait=True), False)
     facts = json.loads(FACTS.read_text())
-    fix_langs = {'openai/gpt-oss-20b': ('en',), 'qwen/qwen3.8-27b': ('te',)}.get(model, ())
-    if model == 'openai/gpt-oss-20b':
-        run_arm(RECENT, [(model + '+facts', q) for q in recent],
-                lambda m, q: ask_grounded(model, q) if q['card'] in facts else ask_recent_grounded(q), False)
+    fix_langs = {'openai/gpt-oss-20b': ('en',), 'qwen/qwen3.8-27b': ('te',), NEMOTRON: tuple(LANGS)}.get(model, ())
+    if model in ('openai/gpt-oss-20b', NEMOTRON):
+        run_arm(RECENT, [(model + '+facts', q) for q in recent], lambda m, q: ask_recent_grounded(q, model), False)
     run_arm(GROUNDED, [(model, q) for q in base if q['lang'] in fix_langs], lambda m, q: ask_grounded(m, q), False)
     print('job done', model, flush=True)
 

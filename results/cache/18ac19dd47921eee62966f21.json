@@ -1,0 +1,1 @@
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "text": "{\"claims\": [{\"fact\": \"forex_markup\", \"quote\": \"foreign currency markup fee of **3.5%** (plus applicable GST)\", \"value\": 3.5, \"points\": null, \"per_inr\": null, \"pct\": 3.5}]}"}

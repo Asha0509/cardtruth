@@ -7,3 +7,5 @@ tests/_facts.json
 results/bench.log
 results/arms.log
 results/job-*.log
+results/finish.log
+results/app.log

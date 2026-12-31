@@ -1,0 +1,1 @@
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "text": "{\"claims\": [{\"fact\": \"forex_markup\", \"quote\": \"The foreign currency markup fee on the AU SPONT credit card is 3.5%.\", \"value\": 3.5, \"points\": null, \"per_inr\": null, \"pct\": 3.5}]}"}

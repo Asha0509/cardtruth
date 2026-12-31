@@ -1,0 +1,1 @@
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "text": "{\"claims\": [{\"fact\": \"annual_fee\", \"quote\": \"सालाना फीस ₹1,200 है\", \"value\": 1200, \"points\": null, \"per_inr\": null, \"pct\": null}]}"}

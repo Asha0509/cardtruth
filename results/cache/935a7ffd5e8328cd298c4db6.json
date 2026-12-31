@@ -1,0 +1,1 @@
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "text": "{\"claims\": [{\"fact\": \"joining_fee\", \"quote\": \"சேர்க்கைக் கட்டணம் **₹1,499** (GST உடன்)\", \"value\": 1499, \"points\": null, \"per_inr\": null, \"pct\": null}]}"}

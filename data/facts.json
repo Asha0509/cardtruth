@@ -2211,42 +2211,6 @@
   },
   "merchant_rules": []
  },
- "yes-kiwi": {
-  "name": "YES Kiwi (Klick RuPay)",
-  "facts": {
-   "annual_fee": {
-    "unit": "inr",
-    "value": 0,
-    "url": "https://www.yes.bank.in/sites/web/content/published/api/v1.1/assets/CONTAA57595B2EF245259C4C623B1F7D33B3/native/ybl_mitc_pdf.pdf",
-    "verified_at": "2026-12-01"
-   },
-   "joining_fee": {
-    "unit": "inr",
-    "value": 0,
-    "url": "https://www.yes.bank.in/sites/web/content/published/api/v1.1/assets/CONTAA57595B2EF245259C4C623B1F7D33B3/native/ybl_mitc_pdf.pdf",
-    "verified_at": "2026-12-01"
-   },
-   "forex_markup": {
-    "unit": "pct",
-    "value": 3.5,
-    "url": "https://gokiwi.in/cards/yesbank/",
-    "verified_at": "2026-12-01"
-   },
-   "fuel_rewards": {
-    "unit": "bool",
-    "value": false,
-    "url": "https://gokiwi.in/cards/yesbank/",
-    "verified_at": "2026-12-01"
-   },
-   "rent_rewards": {
-    "unit": "bool",
-    "value": false,
-    "url": "https://gokiwi.in/cards/yesbank/",
-    "verified_at": "2026-12-01"
-   }
-  },
-  "merchant_rules": []
- },
  "yes-marquee": {
   "name": "YES MARQUÉE",
   "facts": {

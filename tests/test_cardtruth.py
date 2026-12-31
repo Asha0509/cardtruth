@@ -72,6 +72,15 @@ def test_check_text_offline():
     assert out[0]['truth'] == '₹1,000' and out[0]['source'] == 'https://bank.example/card'
 
 
+def test_stats():
+    lo, hi = ct.wilson(10, 100)
+    assert 5 < lo < 6 and 17 < hi < 18
+    assert ct.two_prop_p(10, 100, 30, 100) < 0.001 and ct.two_prop_p(10, 100, 11, 100) > 0.5
+    assert ct.numbers_in('₹1,000 + GST') == {1000.0}
+    assert 150000.0 in ct.numbers_in('1.5 लाख रुपये')
+    assert ct.compare({'unit': 'count', 'value': 3}, {'stated': True, 'value': 3}) == 'correct'
+
+
 if __name__ == '__main__':
     for name, fn in list(globals().items()):
         if name.startswith('test_'):

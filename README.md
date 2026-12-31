@@ -9,7 +9,7 @@ Whoever acts on a wrong answer pays for it, and people asking in their own langu
 
 CardTruth does two things:
 
-1. **A benchmark.** It asks AI models 1,436 card questions: 359 facts about 68 cards, each asked in English, Hindi,
+1. **A benchmark.** It asks AI models 1,416 card questions: 352 facts about 67 cards, each asked in English, Hindi,
    Telugu and Tamil. Every expected answer comes from the bank's own page or terms PDF, with its link and the date it
    was checked. **No model decides what is correct.**
 2. **A checker for any answer.** Paste what a chatbot told you, or ask a model live. CardTruth pulls out every ₹, %
@@ -39,19 +39,35 @@ and rerun by anyone.
 - **Models:** open models served by [Groq](https://groq.com): GPT-OSS 120B, GPT-OSS 20B and Qwen 3.8 27B. GPT-OSS 120B also reads the figures.
 - **Code:** Python standard library only. No packages to install.
 - **Reproducible:** every model call is stored in `results/cache/`, so rerunning gives the same answers for free.
+- **Checked truth:** every card figure was matched against the bank's captured page or PDF text by the catalogue's
+  number checker; cards without a captured source are left out.
+
+## What it measures
+
+- **Break-rate:** how often each model states a card figure that differs from the bank's own, by model, language and
+  question type, with 95% intervals. A language gap is claimed only if it passes a significance test (p < 0.05).
+- **Stale knowledge (adversary):** 11 rules the banks changed in 2026 (`data/recent.jsonl`, each with the bank's
+  notice), which a model trained earlier cannot know.
+- **The fix:** the same questions asked again with the bank's facts for that card in the prompt; error rate before vs
+  after (GPT-OSS 20B in English, Qwen 3.8 27B in Telugu).
+- **Catch-rate:** the checker is fed benchmark answers whose verdict is already known: how many wrong answers it flags,
+  and how many correct ones it wrongly flags.
+- **Checks on the grader:** the figure the model-based reader reports must appear in the answer text (plain code), and
+  40 random graded answers are audited by hand (`results/audit.csv`).
 
 ## Run it
 
 ```bash
 export GROQ_API_KEY=...                  # free key from console.groq.com
 python app.py                            # demo at http://localhost:8000
-python cardtruth.py bench            # 46 facts x 4 languages x 3 models; paces itself to the free tier
-python cardtruth.py report               # results/report.md
+python cardtruth.py job openai/gpt-oss-120b   # one process per model; paces itself to Groq's free tier
+python cardtruth.py finish               # grade, checker catch-rate, report, audit sheet
+python cardtruth.py report               # regrade from the stored answers: no key, no cost
 python tests/test_cardtruth.py           # offline tests of the grading logic
 ```
 
-Rebuilding the facts from the catalogue: `python cardtruth.py facts <path-to-clutch-data/catalogue>`, then
-`python cardtruth.py questions`.
+Rebuilding the data: `python cardtruth.py facts <clutch-data/catalogue>`, `python cardtruth.py questions`,
+`python cardtruth.py recent <clutch-data/catalogue>`.
 
 ## Results
 
@@ -77,7 +93,7 @@ GHCI 27.
 
 ## Limits
 
-- 68 cards from 14 banks; mostly the cards the team holds.
+- 67 cards from 14 banks; mostly the cards the team holds.
 - The Hindi, Telugu and Tamil questions are template translations checked by the team, not by professional translators.
 - The figure-reading step is itself a model, so it can misread an answer. Every stored answer is in
   `results/answers.jsonl` for anyone to audit.

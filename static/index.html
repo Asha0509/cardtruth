@@ -111,12 +111,14 @@ $('#askBtn').onclick = () => post('/api/ask', {card: $('#card2').value, model: $
   question: $('#question').value + ' (Card: ' + $('#card2').selectedOptions[0].text + ')'}, $('#askBtn'));
 async function loadResults() {
   const s = await (await fetch('/api/results')).json();
-  if (!s.lang) { $('#resTable').textContent = 'No benchmark run yet. Run: python cardtruth.py bench'; return; }
+  if (!s.by_model_lang) { $('#resTable').textContent = 'No benchmark results yet. Run: python cardtruth.py finish'; return; }
   const names = {en:'English', hi:'Hindi', te:'Telugu', ta:'Tamil'};
-  const rows = Object.entries(s.lang).map(([k, v]) => { const [m, g] = k.split('|'); const n = v.correct + v.wrong + v.no_answer;
-    return {m, g, wrong: 100 * v.wrong / n, none: 100 * v.no_answer / n, n}; });
-  $('#resTable').innerHTML = `<table><thead><tr><th>Model</th><th>Language</th><th>Wrong</th><th>No clear answer</th><th>Questions</th></tr></thead><tbody>` +
-    rows.map(r => `<tr><td>${esc(r.m)}</td><td>${esc(names[r.g] || r.g)}</td><td><span class="bar" style="width:${r.wrong * 1.5}px"></span>${r.wrong.toFixed(0)}%</td><td>${r.none.toFixed(0)}%</td><td>${r.n}</td></tr>`).join('') + '</tbody></table>';
+  const rows = Object.entries(s.by_model_lang).filter(([k, v]) => v.n).map(([k, v]) => { const [m, g] = k.split('|'); return {m, g, ...v}; });
+  let h = `<table><thead><tr><th>Model</th><th>Language</th><th>Wrong</th><th>95% interval</th><th>Right</th><th>Questions</th></tr></thead><tbody>` +
+    rows.map(r => `<tr><td>${esc(r.m)}</td><td>${esc(names[r.g] || r.g)}</td><td><span class="bar" style="width:${r.pct_wrong * 1.5}px"></span>${r.pct_wrong.toFixed(0)}%</td><td>${r.ci_wrong[0].toFixed(0)}–${r.ci_wrong[1].toFixed(0)}%</td><td>${r.pct_correct.toFixed(0)}%</td><td>${r.n}</td></tr>`).join('') + '</tbody></table>';
+  for (const [m, v] of Object.entries((s.fix || {}).by_model || {}))
+    h += `<p><b>The fix, ${esc(m)}:</b> ${v.before.pct_wrong.toFixed(0)}% wrong without the bank's facts, ${v.after.pct_wrong.toFixed(0)}% with them (${v.after.n} questions).</p>`;
+  $('#resTable').innerHTML = h;
 }
 </script>
 </body>

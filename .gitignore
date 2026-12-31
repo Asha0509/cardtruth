@@ -5,3 +5,5 @@ __pycache__/
 groq_key
 tests/_facts.json
 results/bench.log
+results/arms.log
+results/job-*.log

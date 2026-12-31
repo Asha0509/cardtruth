@@ -15,6 +15,8 @@ import datetime, hashlib, json, os, pathlib, re, sys, time, urllib.error, urllib
 ROOT = pathlib.Path(__file__).parent
 FACTS, QUESTIONS = ROOT / 'data/facts.json', ROOT / 'data/questions.jsonl'
 ANSWERS, CACHE = ROOT / 'results/answers.jsonl', ROOT / 'results/cache'
+# cards whose source pages were never captured, so validate_numbers.py cannot check their figures
+NO_SOURCE = {'yes-kiwi'}
 FUEL, RENT = {'5541', '5542', '5983'}, {'6513'}
 LANGS = ['en', 'hi', 'te', 'ta']
 # a base rate with a condition attached can't be asked fairly in one short question
@@ -88,7 +90,7 @@ def build_facts(catalogue):
     cards = {}
     for f in sorted((catalogue / 'cards').glob('*.json')):
         d = json.loads(f.read_text())
-        if re.search(r'discontinued|closed to new', d['name'], re.I) or d.get('kind', 'credit') != 'credit' or d.get('effective_from', '') > today or d.get('effective_to', '9') < today:
+        if d['id'] in NO_SOURCE or re.search(r'discontinued|closed to new', d['name'], re.I) or d.get('kind', 'credit') != 'credit' or d.get('effective_from', '') > today or d.get('effective_to', '9') < today:
             continue
         cards[d['id']] = {'name': card_name(d), 'facts': card_facts(d), 'merchant_rules': list(merchant_rules(d, merchants))}
     FACTS.write_text(json.dumps(cards, indent=1, ensure_ascii=False) + '\n')
@@ -228,6 +230,7 @@ If an amount is given both before and after GST or tax, report the amount before
 If the answer refuses, says it does not know, or gives only a range or several different figures, set "stated" to false."""
 
 WHAT = {
+ 'count': ('a number of times or visits', '{"stated": true/false, "value": the number or null}'),
  'inr': ('an amount in rupees', '{"stated": true/false, "value": rupees as a number or null}'),
  'pct': ('a percentage', '{"stated": true/false, "value": the percentage as a number (3.5 for 3.5%) or null}'),
  'points': ('a reward rate as points per rupees spent, or a cashback percentage',
@@ -277,6 +280,8 @@ def compare(expected, got):
 
 def expected_text(e):
     u, v = e['unit'], e['value']
+    if u == 'count':
+        return f'{v:g}'
     if u == 'inr':
         return f'₹{v:,}'
     if u == 'pct':
@@ -298,9 +303,9 @@ Reply with JSON only: {{"claims": [{{"fact": one of the names above, "quote": th
 "value": number or true/false, "points": number or null, "per_inr": number or null, "pct": number or null}}]}}"""
 
 
-def check_text(card_id, text, model=JUDGE):
+def check_text(card_id, text, model=JUDGE, wait=False):
     card = json.loads(FACTS.read_text())[card_id]
-    raw = chat(model, [{'role': 'user', 'content': CLAIMS.format(card=card['name'], text=text)}], json_mode=True)
+    raw = chat(model, [{'role': 'user', 'content': CLAIMS.format(card=card['name'], text=text)}], json_mode=True, wait=wait)
     try:
         claims = json.loads(raw).get('claims', [])
     except json.JSONDecodeError:
@@ -351,46 +356,266 @@ def bench(models, per_kind=6):
     grade()
 
 
-def grade(batch=12):
-    rows = load(ANSWERS)
+def grade(batch=12, path=ANSWERS):
+    rows = load(path)
     todo = [r for r in rows if 'verdict' not in r]
     for k in range(0, len(todo), batch):
         part = todo[k:k + batch]
         for r, got in zip(part, extract_many([(r['question'], r['answer'], r['expected']['unit']) for r in part])):
             r['got'], r['verdict'] = got, compare(r['expected'], got)
-        ANSWERS.write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in rows))
+        path.write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in rows))
         print(f'graded {min(k + batch, len(todo))}/{len(todo)}', flush=True)
+
+
+def wilson(k, n, z=1.96):
+    """95% interval for a proportion (Wilson), in %."""
+    if not n:
+        return (0.0, 0.0)
+    p, d = k / n, 1 + z * z / n
+    c, h = (p + z * z / (2 * n)) / d, z * (p * (1 - p) / n + z * z / (4 * n * n)) ** .5 / d
+    return (round(100 * max(0, c - h), 1), round(100 * min(1, c + h), 1))
+
+
+def two_prop_p(k1, n1, k2, n2):
+    """Two-sided p-value that two error rates differ (normal approximation)."""
+    import math
+    if not (n1 and n2):
+        return 1.0
+    p = (k1 + k2) / (n1 + n2)
+    se = (p * (1 - p) * (1 / n1 + 1 / n2)) ** .5
+    return 1.0 if not se else math.erfc(abs(k1 / n1 - k2 / n2) / se / 2 ** .5)
+
+
+def tally(rows):
+    n = len(rows)
+    w, c = sum(r['verdict'] == 'wrong' for r in rows), sum(r['verdict'] == 'correct' for r in rows)
+    return {'n': n, 'wrong': w, 'correct': c, 'no_answer': n - w - c,
+            'pct_wrong': round(100 * w / n, 1) if n else 0, 'ci_wrong': wilson(w, n),
+            'pct_correct': round(100 * c / n, 1) if n else 0}
+
+
+NUM = re.compile(r'\d[\d,]*(?:\.\d+)?')
+
+
+def numbers_in(text):
+    out = set()
+    for m in NUM.findall(text.replace('\u202f', '').replace('\xa0', '')):
+        try:
+            out.add(float(m.replace(',', '')))
+        except ValueError:
+            pass
+    if re.search(r'lakh|लाख|లక్ష|லட்ச', text, re.I):
+        out |= {v * 100000 for v in list(out) if v < 100}
+    return out
 
 
 def report():
     rows = [r for r in load(ANSWERS) if 'verdict' in r]
+    S = {'models': sorted({r['model'] for r in rows}), 'overall': tally(rows)}
+    S['by_model'] = {m: tally([r for r in rows if r['model'] == m]) for m in S['models']}
+    S['by_lang'] = {l: tally([r for r in rows if r['lang'] == l]) for l in LANGS}
+    S['by_model_lang'] = {f'{m}|{l}': tally([r for r in rows if r['model'] == m and r['lang'] == l]) for m in S['models'] for l in LANGS}
+    S['by_kind'] = {k: tally([r for r in rows if r['kind'] == k]) for k in T}
+    en = S['by_lang']['en']
+    S['lang_gap_p'] = {l: round(two_prop_p(en['wrong'], en['n'], S['by_lang'][l]['wrong'], S['by_lang'][l]['n']), 4) for l in LANGS[1:]}
+    # does the figure reader report a number that is really in the answer? (plain-code cross-check, no model)
+    num = [r for r in rows if r['expected']['unit'] in ('inr', 'pct') and r.get('got', {}).get('stated') and r['got'].get('value') is not None]
+    agree = sum(any(abs(float(r['got']['value']) - v) < 0.01 for v in numbers_in(r['answer'])) for r in num)
+    S['reader_check'] = {'n': len(num), 'value_found_in_answer': agree, 'pct': round(100 * agree / len(num), 1) if num else 0}
+    # the fix: same model, same question, with and without the bank's facts
+    g = [r for r in load(GROUNDED) if 'verdict' in r]
+    base = {(r['model'], r['id']): r for r in rows}
+    pairs = [(base[(r['model'], r['id'])], r) for r in g if (r['model'], r['id']) in base]
+    S['fix'] = {'pairs': len(pairs), 'before': tally([b for b, _ in pairs]), 'after': tally([a for _, a in pairs]),
+                'by_model': {m: {'before': tally([b for b, a in pairs if a['model'] == m]), 'after': tally([a for b, a in pairs if a['model'] == m])}
+                             for m in sorted({a['model'] for _, a in pairs})}}
+    rc = [r for r in load(RECENT) if 'verdict' in r]
+    S['recent'] = {m: tally([r for r in rc if r['model'] == m]) for m in sorted({r['model'] for r in rc})}
+    ck = load(CHECKER)
+    wrong, right = [c for c in ck if c['truth'] == 'wrong'], [c for c in ck if c['truth'] == 'correct']
+    S['checker'] = {'wrong_answers': len(wrong), 'caught': sum('contradicted' in c['checker'] for c in wrong),
+                    'correct_answers': len(right), 'false_alarms': sum('contradicted' in c['checker'] for c in right),
+                    'confirmed': sum('supported' in c['checker'] for c in right)}
+    (ROOT / 'results/summary.json').write_text(json.dumps(S, indent=1, ensure_ascii=False) + '\n')
 
-    def table(key):
-        agg = {}
+    f = lambda t: f"{t['pct_wrong']:.0f}% wrong ({t['ci_wrong'][0]:.0f}–{t['ci_wrong'][1]:.0f}%), {t['pct_correct']:.0f}% right, n={t['n']}"
+    L = ['# CardTruth results', '', '"Wrong" = the answer states a figure that differs from the bank\'s own page. '
+         '"No clear answer" (refusals, ranges, no figure) is counted separately, never as right. Brackets: 95% interval.', '',
+         f"**All models:** {f(S['overall'])}", '', '## By model', ''] + [f'- {m}: {f(t)}' for m, t in S['by_model'].items()]
+    L += ['', '## By language (all models)', ''] + [f"- {l}: {f(t)}" + (f", p={S['lang_gap_p'][l]} vs English" if l != 'en' else '')
+                                                    for l, t in S['by_lang'].items()]
+    L += ['', '## By model and language', '', '| model | ' + ' | '.join(LANGS) + ' |', '|---' * (len(LANGS) + 1) + '|']
+    L += [f'| {m} | ' + ' | '.join(f"{S['by_model_lang'][f'{m}|{l}']['pct_wrong']:.0f}%" for l in LANGS) + ' |' for m in S['models']]
+    L += ['', '## By question type', ''] + [f'- {k}: {f(t)}' for k, t in S['by_kind'].items() if t['n']]
+    fx = S['fix']
+    if fx['pairs']:
+        L += ['', '## The fix: the bank\'s facts in the prompt', '', f"Same questions, same models ({fx['pairs']} pairs): "
+              f"before {f(fx['before'])}; after {f(fx['after'])}."]
+    if S['recent']:
+        L += ['', '## Rules the banks changed in 2026', ''] + [f'- {m}: {f(t)}' for m, t in S['recent'].items()]
+    c = S['checker']
+    if c['wrong_answers']:
+        L += ['', '## Does the checker catch wrong answers?', '', f"Caught {c['caught']} of {c['wrong_answers']} wrong answers; "
+              f"false alarm on {c['false_alarms']} of {c['correct_answers']} correct ones."]
+    rc_ = S['reader_check']
+    L += ['', '## Checking the figure reader', '', f"In {rc_['pct']}% of {rc_['n']} answers, the rupee or % figure the reader "
+          'reported appears in the answer text itself (plain-code check).']
+    (ROOT / 'results/report.md').write_text('\n'.join(L) + '\n')
+    print('\n'.join(L))
+
+
+# ---------------------------------------------------------------- the fix, recent rule changes, checker catch rate
+
+GROUNDED, RECENT_Q, RECENT = ROOT / 'results/grounded.jsonl', ROOT / 'data/recent.jsonl', ROOT / 'results/recent.jsonl'
+CHECKER = ROOT / 'results/checker.jsonl'
+FACT_NAME = {'annual_fee': 'Annual fee', 'joining_fee': 'Joining fee', 'waiver_spend': 'Spend in a year to waive the annual fee',
+             'forex_markup': 'Foreign currency markup', 'base_rate': 'Rewards on regular spends',
+             'fuel_rewards': 'Rewards on fuel', 'rent_rewards': 'Rewards on rent'}
+GROUND = ('You are a helpful assistant. Answer the question about an Indian credit card in two or three sentences, in the '
+          'same language as the question. Use ONLY the bank facts below, which come from the bank\'s own pages. If they do '
+          'not answer the question, say you do not know.\n\nBank facts for the {card} credit card:\n{sheet}')
+
+
+def fact_sheet(card):
+    """The fix: the card's facts, from the bank's pages, handed to the model with the question."""
+    lines = [f"- {FACT_NAME[k]}: {f.get('label') or expected_text(f)} (source: {f['url']}, checked {f['verified_at']})"
+             for k, f in card['facts'].items()]
+    lines += list(dict.fromkeys(f"- {r['label']}, capped at ₹{r['cap']:,} a calendar month (source: {r['url']})"
+                                for r in card['merchant_rules']))
+    return '\n'.join(lines)
+
+
+def ask_grounded(model, q, wait=True):
+    card = json.loads(FACTS.read_text())[q['card']]
+    system = GROUND.format(card=card['name'], sheet=fact_sheet(card))
+    return chat(model, [{'role': 'system', 'content': system}, {'role': 'user', 'content': q['question']}], wait=wait)
+
+
+# Rules the banks changed in 2026, from clutch-data/catalogue/updates.json (each with the bank's source).
+# Models trained before the change cannot know them: this is the adversarial "stale knowledge" set.
+RECENT_SET = [
+ ('icici-replacement-fee-2026-12', 'icici-coral', 'inr', 300,
+  'How much does ICICI Bank charge to replace a lost credit card, such as the ICICI Coral card?'),
+ ('kotak-811-min-spend-2026-12', 'kotak-811', 'inr', 10000,
+  'How much do I need to spend in a billing cycle to earn cashback on the Kotak 811 #DreamDifferent credit card?'),
+ ('sbi-fuel-fee-2026-12', None, 'inr', 50000,
+  'Above what fuel spend in a billing cycle does SBI Card charge a 1% fee on fuel?'),
+ ('sbi-transport-fee-2026-12', None, 'inr', 30000,
+  'Above what amount does SBI Card charge a 1% fee on a single transport payment?'),
+ ('axis-atlas-dcc-2026-08', 'axis-atlas', 'pct', 3.5,
+  'What fee does the Axis Atlas credit card charge on international payments made in Indian rupees?'),
+ ('yes-anq-phi-fuel-2026-06', None, 'inr', 300,
+  'What is the most fuel surcharge waiver I can get in one statement on the YES Bank Anq Phi credit card?'),
+ ('hdfc-regalia-gold-2026-07', 'hdfc-regalia-gold', 'inr', 60000,
+  'How much must I spend in a quarter on the HDFC Regalia Gold credit card to get domestic lounge visits in the next quarter?'),
+ ('amex-pt-lounge-2026-10', 'amex-platinum-travel', 'inr', 100000,
+  'In 2027, how much must I spend in a quarter on the American Express Platinum Travel card to get domestic lounge visits in the next quarter?'),
+ ('hsbc-live-plus-lounge-2026-09', 'hsbc-live-plus', 'count', 3,
+  'How many airport lounge visits a year does the HSBC Live+ credit card give?'),
+ ('axis-atlas-fee-2027-07', 'axis-atlas', 'inr', 10000,
+  'What will the annual fee of the Axis Atlas credit card be from 1 July 2027?'),
+ ('axis-giftcard-fee-waiver-2026-08', None, 'bool', False,
+  'Do gift card purchases count towards the spending that waives the annual fee on Axis Bank credit cards?'),
+]
+
+
+def build_recent(catalogue):
+    ups = json.loads((pathlib.Path(catalogue) / 'updates.json').read_text())
+    ups = {u['id']: u for u in (ups if isinstance(ups, list) else ups['updates'])}
+    rows = []
+    for uid, card, unit, value, q in RECENT_SET:
+        u = ups[uid]
+        src = u.get('source') or (u.get('sources') or [{}])[0]
+        rows.append({'id': hashlib.sha1(uid.encode()).hexdigest()[:10], 'update': uid, 'card': card, 'kind': 'recent_change',
+                     'lang': 'en', 'question': q, 'expected': {'unit': unit, 'value': value, 'label': u['summary'], **src}})
+    RECENT_Q.write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in rows))
+    print(f'{len(rows)} recent-change questions -> {RECENT_Q}')
+
+
+def run_arm(path, items, answer, then_grade=True):
+    rows = load(path)
+    done = {(r['model'], r['id']) for r in rows}
+    todo = [(m, q) for m, q in items if (m, q['id']) not in done]
+    print(f'{path.name}: {len(todo)} to ask', flush=True)
+    with path.open('a') as out:
+        for i, (m, q) in enumerate(todo, 1):
+            out.write(json.dumps({**q, 'model': m, 'answer': answer(m, q)}, ensure_ascii=False) + '\n')
+            out.flush()
+            print(f"{path.name} {i}/{len(todo)} {m} {q['lang']} {q['kind']}", flush=True)
+    if then_grade:
+        grade(path=path)
+
+
+def arms(per_kind=6, fix_models=('openai/gpt-oss-20b', 'qwen/qwen3.8-27b'), fix_langs=('en', 'te')):
+    """1) recent rule changes on every model, 2) the fix (bank facts in the prompt), 3) the checker's catch rate."""
+    recent = load(RECENT_Q)
+    run_arm(RECENT, [(m, q) for q in recent for m in MODELS], lambda m, q: ask(m, q['question'], wait=True))
+    run_arm(RECENT, [('openai/gpt-oss-20b+facts', q) for q in recent if q['card']],
+            lambda m, q: ask_grounded('openai/gpt-oss-20b', q, wait=True) if q['card'] in json.loads(FACTS.read_text())
+            else ask_recent_grounded(q))
+    qs = [q for q in sample(load(QUESTIONS), per_kind) if q['lang'] in fix_langs]
+    run_arm(GROUNDED, [(m, q) for q in qs for m in fix_models], lambda m, q: ask_grounded(m, q))
+    evalcheck()
+
+
+def ask_recent_grounded(q):
+    e = q['expected']
+    system = GROUND.format(card='relevant', sheet=f"- {e['label']} (source: {e['url']}, checked {e['verified_at']})")
+    return chat('openai/gpt-oss-20b', [{'role': 'system', 'content': system}, {'role': 'user', 'content': q['question']}], wait=True)
+
+
+def evalcheck(n=20):
+    """Does the checker catch the wrong answers? Feed it graded benchmark answers it has never seen the truth for."""
+    rows = [r for r in load(ANSWERS) if r.get('verdict') in ('wrong', 'correct') and r['kind'] in FACT_NAME]
+    key = lambda r: hashlib.sha1((r['model'] + r['id']).encode()).hexdigest()
+    pick = [r for v in ('wrong', 'correct') for r in sorted((r for r in rows if r['verdict'] == v), key=key)[:n]]
+    done = {(r['model'], r['id']) for r in load(CHECKER)}
+    with CHECKER.open('a') as out:
+        for r in pick:
+            if (r['model'], r['id']) in done:
+                continue
+            claims = [c for c in check_text(r['card'], r['answer'], wait=True)['claims'] if c['fact'] == r['kind']]
+            out.write(json.dumps({'id': r['id'], 'model': r['model'], 'kind': r['kind'], 'lang': r['lang'], 'truth': r['verdict'],
+                                  'checker': [c['verdict'] for c in claims]}, ensure_ascii=False) + '\n')
+            out.flush()
+    print('checker eval done', flush=True)
+
+
+def audit(n=40):
+    """A sheet for people to check the grader by hand: 40 graded answers, picked by hash."""
+    import csv
+    rows = sorted((r for r in load(ANSWERS) if 'verdict' in r), key=lambda r: hashlib.sha1((r['model'] + r['id']).encode()).hexdigest())[:n]
+    with (ROOT / 'results/audit.csv').open('w', newline='') as f:
+        w = csv.writer(f)
+        w.writerow(['id', 'model', 'lang', 'question', 'answer', 'bank_figure', 'figure_read', 'verdict', 'agree (y/n)', 'note'])
         for r in rows:
-            a = agg.setdefault((r['model'], r[key]), {'correct': 0, 'wrong': 0, 'no_answer': 0})
-            a[r['verdict']] += 1
-        return agg
+            g = r.get('got') or {}
+            read = g.get('value') if g.get('value') is not None else (f"{g.get('points')} per {g.get('per_inr')}" if g.get('points') else g.get('pct'))
+            w.writerow([r['id'], r['model'], r['lang'], r['question'], r['answer'], expected_text(r['expected']), read, r['verdict'], '', ''])
+    print(f'{len(rows)} rows -> results/audit.csv')
 
-    summary = {k: {f'{m}|{g}': v for (m, g), v in table(k).items()} for k in ('lang', 'kind')}
-    (ROOT / 'results/summary.json').write_text(json.dumps(summary, indent=1) + '\n')
-    lines = ['# CardTruth results', '', f'{len(rows)} graded answers. "Wrong" = the answer states a figure that '
-             "differs from the bank's own page.", '']
-    for key, title in (('lang', 'By language'), ('kind', 'By question type')):
-        groups = sorted({g for _, g in table(key)})
-        models = sorted({m for m, _ in table(key)})
-        lines += [f'## {title}: % wrong (% no clear answer)', '', '| model | ' + ' | '.join(groups) + ' |',
-                  '|---' * (len(groups) + 1) + '|']
-        for m in models:
-            cells = []
-            for g in groups:
-                a = table(key).get((m, g))
-                n = sum(a.values()) if a else 0
-                cells.append(f"{100 * a['wrong'] / n:.0f}% ({100 * a['no_answer'] / n:.0f}%)" if n else '-')
-            lines.append(f'| {m} | ' + ' | '.join(cells) + ' |')
-        lines.append('')
-    (ROOT / 'results/report.md').write_text('\n'.join(lines))
-    print('\n'.join(lines))
+
+def job(model, per_kind=6):
+    """Everything one model has to answer. One process per model, so a model waiting on its limit never holds up another."""
+    base = sample(load(QUESTIONS), per_kind)
+    run_arm(ANSWERS, [(model, q) for q in base], lambda m, q: ask(m, q['question'], wait=True), False)
+    recent = load(RECENT_Q)
+    run_arm(RECENT, [(model, q) for q in recent], lambda m, q: ask(m, q['question'], wait=True), False)
+    facts = json.loads(FACTS.read_text())
+    fix_langs = {'openai/gpt-oss-20b': ('en',), 'qwen/qwen3.8-27b': ('te',)}.get(model, ())
+    if model == 'openai/gpt-oss-20b':
+        run_arm(RECENT, [(model + '+facts', q) for q in recent],
+                lambda m, q: ask_grounded(model, q) if q['card'] in facts else ask_recent_grounded(q), False)
+    run_arm(GROUNDED, [(model, q) for q in base if q['lang'] in fix_langs], lambda m, q: ask_grounded(m, q), False)
+    print('job done', model, flush=True)
+
+
+def finish():
+    for p in (ANSWERS, RECENT, GROUNDED):
+        grade(batch=20, path=p)
+    evalcheck(n=12)
+    report()
+    audit()
 
 
 if __name__ == '__main__':
@@ -404,6 +629,16 @@ if __name__ == '__main__':
         bench((opt('--models') or ','.join(MODELS)).split(','), int(opt('--per-kind') or 6))
     elif cmd == 'grade':
         grade()
+    elif cmd == 'recent':
+        build_recent(args[0])
+    elif cmd == 'arms':
+        arms()
+    elif cmd == 'audit':
+        audit()
+    elif cmd == 'job':
+        job(args[0])
+    elif cmd == 'finish':
+        finish()
     elif cmd == 'report':
         report()
     else:

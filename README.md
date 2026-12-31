@@ -38,6 +38,8 @@ GHCI 27 Hackathon · Human-Centered AI · Problem Statement 3: *Break the Machin
 **[Watch the demo (4:54, MP4)](https://github.com/Asha0509/cardtruth/blob/main/docs/CardTruth-demo.mp4)**: the problem, the checker live in English and
 Hindi, the results, the two fixes and how the grading can be trusted. Narration is an AI voice (Indian English).
 
+**Presentation:** [PDF](docs/CardTruth-deck.pdf) · [PowerPoint](docs/CardTruth-deck.pptx) (18 slides; the last maps each point of the brief to where it is met).
+
 | 1. Paste a chatbot's answer | 2. Every claim checked against the bank | 3. Not sure what to ask? Pick a topic |
 |---|---|---|
 | <img src="docs/img/video/1-paste.jpg" alt="An English chatbot answer about the HDFC Millennia card pasted into CardTruth; the card name is spotted"> | <img src="docs/img/video/2-verdicts.jpg" alt="Three claims marked contradicted, each with the bank's figure, source link and date checked"> | <img src="docs/img/video/3-topics.jpg" alt="Guided topics in Hindi: the most-asked question about using the card abroad and three real chatbot answers"> |
@@ -182,7 +184,7 @@ cardtruth/
 │   ├── summary.json, report.md, audit.csv, audit-notes.md
 │   └── cache/              every model call, keyed by a hash of the request
 ├── tests/test_cardtruth.py offline tests of grading, GST, number formats, statistics, kappa
-├── docs/                   CardTruth-demo.mp4 (the demo video); img/ screenshots and video stills
+├── docs/                   CardTruth-demo.mp4 (demo video), CardTruth-deck.pdf/.pptx (presentation); img/ screenshots and video stills
 └── Dockerfile
 ```
 

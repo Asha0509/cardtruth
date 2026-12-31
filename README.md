@@ -33,7 +33,7 @@ GHCI 27 Hackathon · Human-Centered AI · Problem Statement 3: *Break the Machin
 
 ## Demo video
 
-[![Watch the CardTruth demo (3:21)](docs/img/video/play.jpg)](https://github.com/Asha0509/cardtruth/blob/main/docs/CardTruth-demo.mp4)
+[![Watch the CardTruth demo (3:21)](https://raw.githubusercontent.com/Asha0509/cardtruth/main/docs/img/video/play.jpg)](https://github.com/Asha0509/cardtruth/blob/main/docs/CardTruth-demo.mp4)
 
 **[Watch the demo (3:21, MP4, no sound)](https://github.com/Asha0509/cardtruth/blob/main/docs/CardTruth-demo.mp4)**: one continuous screen recording of the
 website. Guided topics and a real chatbot answer checked; a pasted answer checked; a question asked to Nemotron 3.5
@@ -41,17 +41,17 @@ Super live and its answer checked; the page in Telugu and Tamil; the register of
 
 | 1. Not sure what to ask? Pick a topic | 2. A pasted answer, every claim checked | 3. Ask a model live |
 |---|---|---|
-| <img src="docs/img/video/1-topics.jpg" alt="Guided topics: the most-asked question about the annual fee and three real chatbot answers, each with a Check this answer button"> | <img src="docs/img/video/2-own-answer.jpg" alt="A pasted English answer about the HDFC Millennia card: annual fee, forex markup and fuel rewards all contradicted, with the bank's figures and links"> | <img src="docs/img/video/3-ask-live.jpg" alt="Nemotron 3.5 Super asked about rent rewards on the Axis ACE card: the rent claim supported, its 0.5% base rate contradicted (the bank says 1.5%)"> |
+| <img src="https://raw.githubusercontent.com/Asha0509/cardtruth/main/docs/img/video/1-topics.jpg" alt="Guided topics: the most-asked question about the annual fee and three real chatbot answers, each with a Check this answer button"> | <img src="https://raw.githubusercontent.com/Asha0509/cardtruth/main/docs/img/video/2-own-answer.jpg" alt="A pasted English answer about the HDFC Millennia card: annual fee, forex markup and fuel rewards all contradicted, with the bank's figures and links"> | <img src="https://raw.githubusercontent.com/Asha0509/cardtruth/main/docs/img/video/3-ask-live.jpg" alt="Nemotron 3.5 Super asked about rent rewards on the Axis ACE card: the rent claim supported, its 0.5% base rate contradicted (the bank says 1.5%)"> |
 | **4. The whole page in Telugu** | **5. Register of errors** | **6. The fixes, frontier check and grader agreement** |
-| <img src="docs/img/video/4-telugu.jpg" alt="The interface in Telugu checking a Telugu answer about the Axis ACE card: fee and base rate supported, fuel rewards contradicted"> | <img src="docs/img/video/5-register-grid.jpg" alt="Heat grid of how often each model was wrong in each language"> | <img src="docs/img/video/6-fixes.jpg" alt="The two fixes, the ChatGPT and Gemini spot check, the second grader and the checker catch-rate"> |
+| <img src="https://raw.githubusercontent.com/Asha0509/cardtruth/main/docs/img/video/4-telugu.jpg" alt="The interface in Telugu checking a Telugu answer about the Axis ACE card: fee and base rate supported, fuel rewards contradicted"> | <img src="https://raw.githubusercontent.com/Asha0509/cardtruth/main/docs/img/video/5-register-grid.jpg" alt="Heat grid of how often each model was wrong in each language"> | <img src="https://raw.githubusercontent.com/Asha0509/cardtruth/main/docs/img/video/6-fixes.jpg" alt="The two fixes, the ChatGPT and Gemini spot check, the second grader and the checker catch-rate"> |
 
 **Presentation:** [PDF](docs/CardTruth-deck.pdf) · [PowerPoint](docs/CardTruth-deck.pptx) (18 slides; the last maps each point of the brief to where it is met).
 
 | 1. Paste a chatbot's answer | 2. Every claim checked against the bank | 3. Not sure what to ask? Pick a topic |
 |---|---|---|
-| <img src="docs/img/video/1-paste.jpg" alt="An English chatbot answer about the HDFC Millennia card pasted into CardTruth; the card name is spotted"> | <img src="docs/img/video/2-verdicts.jpg" alt="Three claims marked contradicted, each with the bank's figure, source link and date checked"> | <img src="docs/img/video/3-topics.jpg" alt="Guided topics in Hindi: the most-asked question about using the card abroad and three real chatbot answers"> |
+| <img src="https://raw.githubusercontent.com/Asha0509/cardtruth/main/docs/img/video/1-paste.jpg" alt="An English chatbot answer about the HDFC Millennia card pasted into CardTruth; the card name is spotted"> | <img src="https://raw.githubusercontent.com/Asha0509/cardtruth/main/docs/img/video/2-verdicts.jpg" alt="Three claims marked contradicted, each with the bank's figure, source link and date checked"> | <img src="https://raw.githubusercontent.com/Asha0509/cardtruth/main/docs/img/video/3-topics.jpg" alt="Guided topics in Hindi: the most-asked question about using the card abroad and three real chatbot answers"> |
 | **4. A real Hindi answer, caught** | **5. Register of errors in the app** | **6. Results by model and language** |
-| <img src="docs/img/video/4-hindi-check.jpg" alt="A Hindi answer claiming a 2.5% markup on the Axis ACE card, marked contradicted: the bank says 3.5%"> | <img src="docs/img/video/5-register.jpg" alt="Heat grid of how often each model was wrong in each language, live in the app"> | <img src="docs/img/video/6-results.jpg" alt="Slide: models got 46% of card facts wrong, by model and language, with 95% intervals"> |
+| <img src="https://raw.githubusercontent.com/Asha0509/cardtruth/main/docs/img/video/4-hindi-check.jpg" alt="A Hindi answer claiming a 2.5% markup on the Axis ACE card, marked contradicted: the bank says 3.5%"> | <img src="https://raw.githubusercontent.com/Asha0509/cardtruth/main/docs/img/video/5-register.jpg" alt="Heat grid of how often each model was wrong in each language, live in the app"> | <img src="https://raw.githubusercontent.com/Asha0509/cardtruth/main/docs/img/video/6-results.jpg" alt="Slide: models got 46% of card facts wrong, by model and language, with 95% intervals"> |
 
 ## Table of contents
 
@@ -102,11 +102,11 @@ comparison is plain code anyone can rerun.
    chosen language and real wrong and right chatbot answers from the benchmark. Tap **Check this answer** to see a
    mistake caught, or **Ask a model this** to try it live. Below them: **Or try your own.**
 
-   <img src="docs/img/guide.png" alt="Guided topics: eight question chips, the most-asked question for the chosen topic, and three real chatbot answers, each with a Check this answer button" width="640">
+   <img src="https://raw.githubusercontent.com/Asha0509/cardtruth/main/docs/img/guide.png" alt="Guided topics: eight question chips, the most-asked question for the chosen topic, and three real chatbot answers, each with a Check this answer button" width="640">
 
 | Check an answer | Register of errors |
 |---|---|
-| <img src="docs/img/check.png" alt="CardTruth checking a pasted Hindi chatbot answer about the SBI Cashback card: one claim contradicted, with the bank's figure and link" width="420"> | <img src="docs/img/results.png" alt="Register of errors: a heat grid of how often each model was wrong in each language, the two fixes, and the frontier chatbot check" width="420"> |
+| <img src="https://raw.githubusercontent.com/Asha0509/cardtruth/main/docs/img/check.png" alt="CardTruth checking a pasted Hindi chatbot answer about the SBI Cashback card: one claim contradicted, with the bank's figure and link" width="420"> | <img src="https://raw.githubusercontent.com/Asha0509/cardtruth/main/docs/img/results.png" alt="Register of errors: a heat grid of how often each model was wrong in each language, the two fixes, and the frontier chatbot check" width="420"> |
 
 The interface itself switches between English, Hindi, Telugu and Tamil.
 

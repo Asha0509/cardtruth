@@ -33,11 +33,12 @@ GHCI 27 Hackathon · Human-Centered AI · Problem Statement 3: *Break the Machin
 
 ## Demo video
 
-[![Watch the CardTruth demo (3:21)](https://raw.githubusercontent.com/Asha0509/cardtruth/main/docs/img/video/play.jpg)](https://github.com/Asha0509/cardtruth/blob/main/docs/CardTruth-demo.mp4)
+[![Watch the CardTruth demo (3:08)](https://raw.githubusercontent.com/Asha0509/cardtruth/main/docs/img/video/play.jpg)](https://github.com/Asha0509/cardtruth/blob/main/docs/CardTruth-demo.mp4)
 
-**[Watch the demo (3:21, MP4, no sound)](https://github.com/Asha0509/cardtruth/blob/main/docs/CardTruth-demo.mp4)**: one continuous screen recording of the
-website. Guided topics and a real chatbot answer checked; a pasted answer checked; a question asked to Nemotron 3.5
-Super live and its answer checked; the page in Telugu and Tamil; the register of errors.
+**[Watch the demo (3:08, MP4)](https://github.com/Asha0509/cardtruth/blob/main/docs/CardTruth-demo.mp4)**: a voiced screen recording of the website,
+one continuous take. Guided topics and a real chatbot answer checked; a pasted answer checked; models asked live in
+English and Hindi with their answers checked; the page in Telugu and Tamil; the register of errors. The narration is
+an AI voice (Indian English).
 
 | 1. Not sure what to ask? Pick a topic | 2. A pasted answer, every claim checked | 3. Ask a model live |
 |---|---|---|

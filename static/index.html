@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CardTruth: check what AI tells you about your credit card</title>
+<style>
+  :root { --ink:#1b2333; --ink2:#4a5468; --line:#e3e6ec; --bg:#f6f7f9; --navy:#14213d; --ok:#1f7a4d; --bad:#b3261e; --warn:#8a5a00; --acc:#f28c28; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:var(--navy); color:#fff; padding:22px 28px; }
+  header h1 { margin:0; font-size:26px; } header h1 span { color:var(--acc); }
+  header p { margin:4px 0 0; color:#c9d1e0; }
+  main { max-width:980px; margin:0 auto; padding:22px 20px 60px; }
+  .tabs { display:flex; gap:8px; margin-bottom:16px; }
+  .tabs button { border:1px solid var(--line); background:#fff; padding:8px 16px; border-radius:20px; cursor:pointer; font:inherit; }
+  .tabs button.on { background:var(--navy); color:#fff; border-color:var(--navy); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-bottom:16px; }
+  label { display:block; font-weight:600; margin:10px 0 6px; }
+  select, textarea, input { width:100%; font:inherit; padding:10px; border:1px solid #cfd4dd; border-radius:8px; background:#fff; }
+  textarea { min-height:110px; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; } .row > * { flex:1; min-width:220px; }
+  .go { margin-top:12px; background:var(--acc); color:#1b1b1b; border:0; padding:10px 20px; border-radius:8px; font-weight:700; cursor:pointer; font:inherit; font-weight:700; }
+  .go:disabled { opacity:.5; cursor:wait; }
+  .answer { white-space:pre-wrap; background:var(--bg); border-radius:8px; padding:12px; color:var(--ink2); }
+  .claim { display:grid; grid-template-columns:130px 1fr; gap:6px 14px; padding:12px 0; border-top:1px solid var(--line); }
+  .claim:first-child { border-top:0; }
+  .badge { font-weight:700; font-size:13px; padding:3px 10px; border-radius:12px; height:fit-content; text-align:center; }
+  .supported { background:#e3f3ea; color:var(--ok); } .contradicted { background:#fbe5e3; color:var(--bad); } .unverified { background:#fdf1d8; color:var(--warn); }
+  .muted { color:var(--ink2); font-size:14px; } a { color:#1d4ed8; }
+  .err { color:var(--bad); }
+  table { border-collapse:collapse; width:100%; font-size:14px; } th, td { padding:8px; border-bottom:1px solid var(--line); text-align:left; }
+  .bar { height:8px; border-radius:4px; background:var(--bad); display:inline-block; vertical-align:middle; margin-right:6px; }
+  .hide { display:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Card<span>Truth</span></h1>
+  <p>AI chatbots answer credit-card questions with confidence. We check every ₹ and % against the bank's own page.</p>
+</header>
+<main>
+  <div class="tabs">
+    <button class="on" data-tab="check">Check an answer</button>
+    <button data-tab="ask">Ask a model live</button>
+    <button data-tab="results">Benchmark results</button>
+  </div>
+
+  <section id="check" class="card">
+    <label for="card1">Your card</label>
+    <select id="card1" class="cards"></select>
+    <label for="text">Paste what a chatbot told you (any language)</label>
+    <textarea id="text" placeholder="e.g. The HDFC Millennia card has an annual fee of ₹500 and a 2% forex markup. You earn 5% cashback on fuel."></textarea>
+    <button class="go" id="checkBtn">Check it</button>
+  </section>
+
+  <section id="ask" class="card hide">
+    <div class="row">
+      <div><label for="card2">Card</label><select id="card2" class="cards"></select></div>
+      <div><label for="model">Model</label><select id="model"></select></div>
+    </div>
+    <label for="question">Question (English, हिन्दी, తెలుగు, தமிழ்)</label>
+    <input id="question" value="What is the annual fee and forex markup on this card?">
+    <button class="go" id="askBtn">Ask and check</button>
+  </section>
+
+  <section id="out" class="card hide" aria-live="polite"></section>
+
+  <section id="results" class="card hide">
+    <h2 style="margin-top:0">How often models get card facts wrong</h2>
+    <p class="muted">Each answer is compared with the bank's own figure. "Wrong" means the answer stated a different figure. Full numbers: <code>results/report.md</code>.</p>
+    <div id="resTable">Loading…</div>
+  </section>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cardName = {};
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  ['check','ask','results'].forEach(t => $('#'+t).classList.toggle('hide', t !== b.dataset.tab));
+  $('#out').classList.add('hide');
+  if (b.dataset.tab === 'results') loadResults();
+});
+fetch('/api/cards').then(r => r.json()).then(d => {
+  const opts = d.cards.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+  document.querySelectorAll('.cards').forEach(s => { s.innerHTML = opts; s.value = 'hdfc-millennia'; });
+  $('#model').innerHTML = d.models.map(m => `<option>${esc(m)}</option>`).join('');
+});
+const label = {annual_fee:'Annual fee', joining_fee:'Joining fee', waiver_spend:'Fee waiver spend', forex_markup:'Forex markup',
+               base_rate:'Rewards on regular spends', fuel_rewards:'Rewards on fuel', rent_rewards:'Rewards on rent'};
+function show(d) {
+  const out = $('#out'); out.classList.remove('hide');
+  if (d.error) { out.innerHTML = `<p class="err">${esc(d.error)}</p>`; return; }
+  let h = d.answer ? `<h3 style="margin-top:0">The model said</h3><div class="answer">${esc(d.answer)}</div><h3>Our check</h3>` : '<h3 style="margin-top:0">Our check</h3>';
+  if (!d.claims.length) h += '<p class="muted">No fee, rate or yes/no claim we track was found in this text.</p>';
+  h += d.claims.map(c => `<div class="claim"><span class="badge ${c.verdict}">${c.verdict}</span><div>
+      <b>${esc(label[c.fact] || c.fact)}</b>: “${esc(c.quote)}”<br>
+      ${c.truth ? `<span class="muted">Bank says <b>${esc(c.truth)}</b> · <a href="${esc(c.source)}" target="_blank" rel="noopener">source</a> · checked ${esc(c.checked)}</span>`
+                : `<span class="muted">${esc(c.note)}</span>`}</div></div>`).join('');
+  out.innerHTML = h;
+}
+async function post(url, body, btn) {
+  btn.disabled = true; $('#out').classList.remove('hide'); $('#out').innerHTML = '<p class="muted">Checking…</p>';
+  try { show(await (await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)})).json()); }
+  catch (e) { show({error: 'Could not reach the server.'}); }
+  btn.disabled = false;
+}
+$('#checkBtn').onclick = () => post('/api/check', {card: $('#card1').value, text: $('#text').value}, $('#checkBtn'));
+$('#askBtn').onclick = () => post('/api/ask', {card: $('#card2').value, model: $('#model').value,
+  question: $('#question').value + ' (Card: ' + $('#card2').selectedOptions[0].text + ')'}, $('#askBtn'));
+async function loadResults() {
+  const s = await (await fetch('/api/results')).json();
+  if (!s.lang) { $('#resTable').textContent = 'No benchmark run yet. Run: python cardtruth.py bench'; return; }
+  const names = {en:'English', hi:'Hindi', te:'Telugu', ta:'Tamil'};
+  const rows = Object.entries(s.lang).map(([k, v]) => { const [m, g] = k.split('|'); const n = v.correct + v.wrong + v.no_answer;
+    return {m, g, wrong: 100 * v.wrong / n, none: 100 * v.no_answer / n, n}; });
+  $('#resTable').innerHTML = `<table><thead><tr><th>Model</th><th>Language</th><th>Wrong</th><th>No clear answer</th><th>Questions</th></tr></thead><tbody>` +
+    rows.map(r => `<tr><td>${esc(r.m)}</td><td>${esc(names[r.g] || r.g)}</td><td><span class="bar" style="width:${r.wrong * 1.5}px"></span>${r.wrong.toFixed(0)}%</td><td>${r.none.toFixed(0)}%</td><td>${r.n}</td></tr>`).join('') + '</tbody></table>';
+}
+</script>
+</body>
+</html>

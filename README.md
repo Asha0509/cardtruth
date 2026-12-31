@@ -1,0 +1,88 @@
+# CardTruth
+
+**Catching the wrong money facts AI chatbots tell Indian credit-card holders.**
+GHCI 27 Hackathon · Human-Centered AI · Problem Statement 3.
+
+More and more people ask chatbots things like "what's the annual fee on this card?" or "do I get rewards on rent?".
+Banks change these rules every few months, and models answer with old or made-up figures, sounding just as sure.
+Whoever acts on a wrong answer pays for it, and people asking in their own language are the least likely to notice.
+
+CardTruth does two things:
+
+1. **A benchmark.** It asks AI models 1,436 card questions: 359 facts about 68 cards, each asked in English, Hindi,
+   Telugu and Tamil. Every expected answer comes from the bank's own page or terms PDF, with its link and the date it
+   was checked. **No model decides what is correct.**
+2. **A checker for any answer.** Paste what a chatbot told you, or ask a model live. CardTruth pulls out every ₹, %
+   and yes/no claim and marks each one **supported**, **contradicted** (with the bank's figure and link) or
+   **unverified**.
+
+## How it works
+
+```
+ bank pages / terms PDFs ──► data/facts.json  (figure + source URL + date checked)
+                                   │
+              ┌────────────────────┴───────────────────┐
+              ▼                                        ▼
+   question templates × 4 languages            user's pasted answer
+              │                                        │
+     model under test answers               GenAI extracts each claim
+              │                                        │
+   GenAI reads the stated figure ─────► plain-code comparison with the bank's figure
+                                                       │
+                              correct / wrong / no answer  ·  supported / contradicted / unverified
+```
+
+GenAI does two jobs: it is **the thing being tested**, and it **reads free text** (any of the four languages) to pull
+out the figure the answer states. The verdict itself is a plain comparison in code (`compare()`), so it can be checked
+and rerun by anyone.
+
+- **Models:** open models served by [Groq](https://groq.com) (Llama 3.3 70B, Llama 3.1 8B, GPT-OSS 20B).
+- **Code:** Python standard library only. No packages to install.
+- **Reproducible:** every model call is stored in `results/cache/`, so rerunning gives the same answers for free.
+
+## Run it
+
+```bash
+export GROQ_API_KEY=...                  # free key from console.groq.com
+python app.py                            # demo at http://localhost:8000
+python cardtruth.py bench --models llama-3.3-70b-versatile,llama-3.1-8b-instant
+python cardtruth.py report               # results/report.md
+python tests/test_cardtruth.py           # offline tests of the grading logic
+```
+
+Rebuilding the facts from the catalogue: `python cardtruth.py facts <path-to-clutch-data/catalogue>`, then
+`python cardtruth.py questions`.
+
+## Results
+
+See [`results/report.md`](results/report.md).
+
+## What counts as a fact
+
+Only what the bank states, and only where it can be asked fairly in one short question:
+- annual fee, joining fee, spend needed to waive the fee, forex markup;
+- base reward rate (left out when it comes with conditions, such as "on weekdays" or "offline only");
+- rewards on fuel and rent (yes/no, only where the bank's terms are explicit);
+- cashback on one purchase at a named shop, with the monthly cap applied.
+
+Discontinued cards are left out. Facts carry the date they were checked. A model that is right about a rule the bank
+has since changed is still marked wrong, because the person acting on it would lose money.
+
+## Where the data comes from
+
+`data/facts.json` is built from the author's public Indian credit-card catalogue
+([clutch-data](https://github.com/Asha0509/clutch-data)), which was made before this hackathon. Each fact links to the
+bank's own page. The benchmark, the multilingual questions, the checker, the demo and the results are new work for
+GHCI 27.
+
+## Limits
+
+- 68 cards from 14 banks; mostly the cards the team holds.
+- The Hindi, Telugu and Tamil questions are template translations checked by the team, not by professional translators.
+- The figure-reading step is itself a model, so it can misread an answer. Every stored answer is in
+  `results/answers.jsonl` for anyone to audit.
+- This is not financial advice.
+
+## Licence
+
+Code: MIT. Card facts are public information from the banks' websites.

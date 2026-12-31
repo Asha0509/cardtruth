@@ -1,0 +1,2626 @@
+{
+ "amex-mrcc": {
+  "name": "American Express Membership Rewards",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 4500,
+    "url": "https://www.americanexpress.com/in/credit-cards/membership-rewards-card/",
+    "verified_at": "2026-11-30"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 1000,
+    "url": "https://www.americanexpress.com/in/credit-cards/membership-rewards-card/",
+    "verified_at": "2026-11-30"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 150000,
+    "url": "https://www.americanexpress.com/in/credit-cards/membership-rewards-card/",
+    "verified_at": "2026-11-30"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 3.5,
+    "url": "https://www.americanexpress.com/in/credit-cards/membership-rewards-card/",
+    "verified_at": "2026-11-30"
+   },
+   "base_rate": {
+    "unit": "points",
+    "value": 1,
+    "per_inr": 50,
+    "label": "1 point per ₹50 (none on fuel, insurance, utilities)",
+    "url": "https://www.americanexpress.com/in/credit-cards/membership-rewards-card/",
+    "verified_at": "2026-11-30"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.americanexpress.com/in/credit-cards/membership-rewards-card/",
+    "verified_at": "2026-11-30"
+   }
+  },
+  "merchant_rules": []
+ },
+ "amex-platinum-travel": {
+  "name": "American Express Platinum Travel",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 5000,
+    "url": "https://www.americanexpress.com/in/credit-cards/platinum-travel-credit-card/",
+    "verified_at": "2026-12-01"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 5000,
+    "url": "https://www.americanexpress.com/in/credit-cards/platinum-travel-credit-card/",
+    "verified_at": "2026-12-01"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 3.5,
+    "url": "https://www.americanexpress.com/in/credit-cards/platinum-travel-credit-card/",
+    "verified_at": "2026-12-01"
+   },
+   "base_rate": {
+    "unit": "points",
+    "value": 1,
+    "per_inr": 50,
+    "label": "1 point per ₹50 (none on fuel, insurance, utilities)",
+    "url": "https://www.americanexpress.com/in/credit-cards/platinum-travel-credit-card/",
+    "verified_at": "2026-12-01"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.americanexpress.com/in/credit-cards/platinum-travel-credit-card/",
+    "verified_at": "2026-12-01"
+   }
+  },
+  "merchant_rules": []
+ },
+ "au-altura-plus": {
+  "name": "AU Altura Plus",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 499,
+    "url": "https://www.au.bank.in/credit-cards/mitc(with-schedule-of-charges).pdf",
+    "verified_at": "2026-12-03"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 499,
+    "url": "https://www.au.bank.in/credit-cards/mitc(with-schedule-of-charges).pdf",
+    "verified_at": "2026-12-03"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 80000,
+    "url": "https://www.au.bank.in/credit-cards/mitc(with-schedule-of-charges).pdf",
+    "verified_at": "2026-12-03"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 3.49,
+    "url": "https://www.au.bank.in/credit-cards/mitc(with-schedule-of-charges).pdf",
+    "verified_at": "2026-12-03"
+   }
+  },
+  "merchant_rules": []
+ },
+ "au-altura": {
+  "name": "AU Altura",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 199,
+    "url": "https://www.au.bank.in/credit-cards/mitc(with-schedule-of-charges).pdf",
+    "verified_at": "2026-12-03"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 199,
+    "url": "https://www.au.bank.in/credit-cards/mitc(with-schedule-of-charges).pdf",
+    "verified_at": "2026-12-03"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 40000,
+    "url": "https://www.au.bank.in/credit-cards/mitc(with-schedule-of-charges).pdf",
+    "verified_at": "2026-12-03"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 3.49,
+    "url": "https://www.au.bank.in/credit-cards/mitc(with-schedule-of-charges).pdf",
+    "verified_at": "2026-12-03"
+   },
+   "base_rate": {
+    "unit": "pct",
+    "value": 1,
+    "label": "1% cashback on other retail spends",
+    "url": "https://www.au.bank.in/personal-banking/credit-cards/altura-credit-card",
+    "verified_at": "2026-12-03"
+   }
+  },
+  "merchant_rules": []
+ },
+ "au-ca": {
+  "name": "AU CA",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 0,
+    "url": "https://www.au.bank.in/credit-cards/mitc(with-schedule-of-charges).pdf",
+    "verified_at": "2026-12-03"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 0,
+    "url": "https://www.au.bank.in/credit-cards/mitc(with-schedule-of-charges).pdf",
+    "verified_at": "2026-12-03"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 1.99,
+    "url": "https://www.au.bank.in/credit-cards/mitc(with-schedule-of-charges).pdf",
+    "verified_at": "2026-12-03"
+   },
+   "base_rate": {
+    "unit": "points",
+    "value": 2,
+    "per_inr": 100,
+    "label": "2 points per ₹100 on other retail spends",
+    "url": "https://www.au.bank.in/pdf/ca-credit-card/AU-CA-Credit-Card-Reward-Points-Terms-and-Conditions.pdf",
+    "verified_at": "2026-12-03"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.au.bank.in/credit-cards/mitc(with-schedule-of-charges).pdf",
+    "verified_at": "2026-12-03"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.au.bank.in/credit-cards/mitc(with-schedule-of-charges).pdf",
+    "verified_at": "2026-12-03"
+   }
+  },
+  "merchant_rules": []
+ },
+ "au-cheq": {
+  "name": "AU CheQ",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 0,
+    "url": "https://www.au.bank.in/credit-cards/mitc(with-schedule-of-charges).pdf",
+    "verified_at": "2026-12-03"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 0,
+    "url": "https://www.au.bank.in/credit-cards/mitc(with-schedule-of-charges).pdf",
+    "verified_at": "2026-12-03"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 3.49,
+    "url": "https://www.au.bank.in/credit-cards/mitc(with-schedule-of-charges).pdf",
+    "verified_at": "2026-12-03"
+   },
+   "base_rate": {
+    "unit": "pct",
+    "value": 1,
+    "label": "1% in CheQ points on other spends",
+    "url": "https://www.au.bank.in/pdf/credit-card/CheQ-Rewards-TnC.pdf",
+    "verified_at": "2026-12-03"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.au.bank.in/credit-cards/mitc(with-schedule-of-charges).pdf",
+    "verified_at": "2026-12-03"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.au.bank.in/credit-cards/mitc(with-schedule-of-charges).pdf",
+    "verified_at": "2026-12-03"
+   }
+  },
+  "merchant_rules": []
+ },
+ "au-instapay": {
+  "name": "AU InstaPay",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 0,
+    "url": "https://www.au.bank.in/credit-cards/mitc(with-schedule-of-charges).pdf",
+    "verified_at": "2026-12-03"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 0,
+    "url": "https://www.au.bank.in/credit-cards/mitc(with-schedule-of-charges).pdf",
+    "verified_at": "2026-12-03"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 3.49,
+    "url": "https://www.au.bank.in/credit-cards/mitc(with-schedule-of-charges).pdf",
+    "verified_at": "2026-12-03"
+   }
+  },
+  "merchant_rules": []
+ },
+ "au-prathama": {
+  "name": "AU Prathama",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 100,
+    "url": "https://www.au.bank.in/credit-cards/mitc(with-schedule-of-charges).pdf",
+    "verified_at": "2026-12-03"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 100,
+    "url": "https://www.au.bank.in/credit-cards/mitc(with-schedule-of-charges).pdf",
+    "verified_at": "2026-12-03"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 75000,
+    "url": "https://www.au.bank.in/credit-cards/mitc(with-schedule-of-charges).pdf",
+    "verified_at": "2026-12-03"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 3.49,
+    "url": "https://www.au.bank.in/credit-cards/mitc(with-schedule-of-charges).pdf",
+    "verified_at": "2026-12-03"
+   }
+  },
+  "merchant_rules": []
+ },
+ "au-spont": {
+  "name": "AU SPONT",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 299,
+    "url": "https://www.au.bank.in/credit-cards/mitc(with-schedule-of-charges).pdf",
+    "verified_at": "2026-12-03"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 299,
+    "url": "https://www.au.bank.in/credit-cards/mitc(with-schedule-of-charges).pdf",
+    "verified_at": "2026-12-03"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 3.49,
+    "url": "https://www.au.bank.in/credit-cards/mitc(with-schedule-of-charges).pdf",
+    "verified_at": "2026-12-03"
+   }
+  },
+  "merchant_rules": []
+ },
+ "axis-ace": {
+  "name": "Axis ACE",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 499,
+    "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card",
+    "verified_at": "2026-11-30"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 499,
+    "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card",
+    "verified_at": "2026-11-30"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 200000,
+    "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card",
+    "verified_at": "2026-11-30"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 3.5,
+    "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card",
+    "verified_at": "2026-11-30"
+   },
+   "base_rate": {
+    "unit": "pct",
+    "value": 1.5,
+    "label": "1.5% cashback on other spends",
+    "url": "https://www.axis.bank.in/docs/default-source/default-document-library/axis-bank-ace-credit-card-tncs.pdf",
+    "verified_at": "2026-11-30"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card",
+    "verified_at": "2026-11-30"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card",
+    "verified_at": "2026-11-30"
+   }
+  },
+  "merchant_rules": []
+ },
+ "axis-airtel": {
+  "name": "Axis Airtel",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 500,
+    "url": "https://www.axis.bank.in/cards/credit-card/airtel-axis-bank-credit-card",
+    "verified_at": "2026-12-01"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 500,
+    "url": "https://www.axis.bank.in/cards/credit-card/airtel-axis-bank-credit-card",
+    "verified_at": "2026-12-01"
+   },
+   "base_rate": {
+    "unit": "pct",
+    "value": 1,
+    "label": "1% base cashback on other spends",
+    "url": "https://www.axis.bank.in/cards/credit-card/airtel-axis-bank-credit-card",
+    "verified_at": "2026-12-01"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.axis.bank.in/cards/credit-card/airtel-axis-bank-credit-card",
+    "verified_at": "2026-12-01"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.axis.bank.in/cards/credit-card/airtel-axis-bank-credit-card",
+    "verified_at": "2026-12-01"
+   }
+  },
+  "merchant_rules": []
+ },
+ "axis-atlas": {
+  "name": "Axis Atlas",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 5000,
+    "url": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf",
+    "verified_at": "2026-12-01"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 5000,
+    "url": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf",
+    "verified_at": "2026-12-01"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 3.5,
+    "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-atlas-credit-card",
+    "verified_at": "2026-12-01"
+   },
+   "base_rate": {
+    "unit": "points",
+    "value": 2,
+    "per_inr": 100,
+    "label": "2 EDGE Miles per ₹100 on other spends",
+    "url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-of-features-of-axis-bank-atlas-credit-card.pdf",
+    "verified_at": "2026-12-01"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-atlas-credit-card",
+    "verified_at": "2026-12-01"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-atlas-credit-card",
+    "verified_at": "2026-12-01"
+   }
+  },
+  "merchant_rules": []
+ },
+ "axis-flipkart": {
+  "name": "Axis Flipkart",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 500,
+    "url": "https://www.axis.bank.in/cards/credit-card/flipkart-axisbank-credit-card",
+    "verified_at": "2026-11-30"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 500,
+    "url": "https://www.axis.bank.in/cards/credit-card/flipkart-axisbank-credit-card",
+    "verified_at": "2026-11-30"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 350000,
+    "url": "https://www.axis.bank.in/cards/credit-card/flipkart-axisbank-credit-card",
+    "verified_at": "2026-11-30"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 3.5,
+    "url": "https://www.axis.bank.in/cards/credit-card/flipkart-axisbank-credit-card",
+    "verified_at": "2026-11-30"
+   },
+   "base_rate": {
+    "unit": "pct",
+    "value": 1,
+    "label": "1% cashback on other spends",
+    "url": "https://www.axis.bank.in/docs/default-source/default-document-library/cashback-tncs---final.pdf",
+    "verified_at": "2026-11-30"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.axis.bank.in/cards/credit-card/flipkart-axisbank-credit-card",
+    "verified_at": "2026-11-30"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.axis.bank.in/cards/credit-card/flipkart-axisbank-credit-card",
+    "verified_at": "2026-11-30"
+   }
+  },
+  "merchant_rules": []
+ },
+ "axis-magnus": {
+  "name": "Axis Magnus",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 12500,
+    "url": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf",
+    "verified_at": "2026-12-21"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 12500,
+    "url": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf",
+    "verified_at": "2026-12-21"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 2500000,
+    "url": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf",
+    "verified_at": "2026-12-21"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 2,
+    "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card",
+    "verified_at": "2026-12-21"
+   },
+   "base_rate": {
+    "unit": "points",
+    "value": 12,
+    "per_inr": 200,
+    "label": "12 EDGE points per ₹200",
+    "url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-card-tnc/terms-and-conditions-for-magnus-credit-card.pdf",
+    "verified_at": "2026-12-21"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card",
+    "verified_at": "2026-12-21"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card",
+    "verified_at": "2026-12-21"
+   }
+  },
+  "merchant_rules": []
+ },
+ "axis-my-zone": {
+  "name": "Axis MY Zone",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 500,
+    "url": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf",
+    "verified_at": "2026-12-01"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 500,
+    "url": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf",
+    "verified_at": "2026-12-01"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 3.5,
+    "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-my-zone-credit-card",
+    "verified_at": "2026-12-01"
+   },
+   "base_rate": {
+    "unit": "points",
+    "value": 4,
+    "per_inr": 200,
+    "label": "4 EDGE REWARD points per ₹200 spent",
+    "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-my-zone-credit-card",
+    "verified_at": "2026-12-01"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-my-zone-credit-card",
+    "verified_at": "2026-12-01"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-my-zone-credit-card",
+    "verified_at": "2026-12-01"
+   }
+  },
+  "merchant_rules": []
+ },
+ "axis-neo": {
+  "name": "Axis Neo",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 250,
+    "url": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf",
+    "verified_at": "2026-12-01"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 250,
+    "url": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf",
+    "verified_at": "2026-12-01"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 3.5,
+    "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-neo-credit-card",
+    "verified_at": "2026-12-01"
+   },
+   "base_rate": {
+    "unit": "points",
+    "value": 1,
+    "per_inr": 200,
+    "label": "1 EDGE REWARD point per ₹200 spent",
+    "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-neo-credit-card",
+    "verified_at": "2026-12-01"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-neo-credit-card",
+    "verified_at": "2026-12-01"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-neo-credit-card",
+    "verified_at": "2026-12-01"
+   }
+  },
+  "merchant_rules": []
+ },
+ "federal-onecard": {
+  "name": "Federal OneCard",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 0,
+    "url": "https://www.getonecard.app/metal-credit-card/fees-and-charges/",
+    "verified_at": "2026-12-03"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 0,
+    "url": "https://www.getonecard.app/metal-credit-card/fees-and-charges/",
+    "verified_at": "2026-12-03"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 1,
+    "url": "https://www.getonecard.app/metal-credit-card/",
+    "verified_at": "2026-12-03"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.getonecard.app/metal-credit-card/",
+    "verified_at": "2026-12-03"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.getonecard.app/metal-credit-card/",
+    "verified_at": "2026-12-03"
+   }
+  },
+  "merchant_rules": []
+ },
+ "federal-scapia-rupay": {
+  "name": "Federal Scapia (RuPay)",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 0,
+    "url": "https://www.scapia.cards/",
+    "verified_at": "2026-12-10"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 0,
+    "url": "https://www.scapia.cards/",
+    "verified_at": "2026-12-10"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://res.cloudinary.com/scapiacards/raw/upload/v1774342764/spitha_prod_uploads/2026_03/Cardholderagreementv1027_02_26_1774342761664.pdf",
+    "verified_at": "2026-12-10"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://res.cloudinary.com/scapiacards/raw/upload/v1774342764/spitha_prod_uploads/2026_03/Cardholderagreementv1027_02_26_1774342761664.pdf",
+    "verified_at": "2026-12-10"
+   }
+  },
+  "merchant_rules": []
+ },
+ "federal-scapia": {
+  "name": "Federal Scapia (Visa)",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 0,
+    "url": "https://www.scapia.cards/",
+    "verified_at": "2026-12-10"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 0,
+    "url": "https://www.scapia.cards/",
+    "verified_at": "2026-12-10"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 0,
+    "url": "https://res.cloudinary.com/scapiacards/raw/upload/v1774342764/spitha_prod_uploads/2026_03/Cardholderagreementv1027_02_26_1774342761664.pdf",
+    "verified_at": "2026-12-10"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://res.cloudinary.com/scapiacards/raw/upload/v1774342764/spitha_prod_uploads/2026_03/Cardholderagreementv1027_02_26_1774342761664.pdf",
+    "verified_at": "2026-12-10"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://res.cloudinary.com/scapiacards/raw/upload/v1774342764/spitha_prod_uploads/2026_03/Cardholderagreementv1027_02_26_1774342761664.pdf",
+    "verified_at": "2026-12-10"
+   }
+  },
+  "merchant_rules": []
+ },
+ "hdfc-diners-black-metal": {
+  "name": "HDFC Diners Club Black Metal Edition",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 10000,
+    "url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card/fees-and-charges",
+    "verified_at": "2026-12-01"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 10000,
+    "url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card/fees-and-charges",
+    "verified_at": "2026-12-01"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 800000,
+    "url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card/fees-and-charges",
+    "verified_at": "2026-12-01"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 2,
+    "url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card",
+    "verified_at": "2026-12-01"
+   },
+   "base_rate": {
+    "unit": "points",
+    "value": 5,
+    "per_inr": 150,
+    "label": "5 points per ₹150 on other spends",
+    "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/diners-club-black-metal-edition-credit-card/diners-club-metal-tandc.pdf",
+    "verified_at": "2026-12-01"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card",
+    "verified_at": "2026-12-01"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card",
+    "verified_at": "2026-12-01"
+   }
+  },
+  "merchant_rules": []
+ },
+ "hdfc-freedom": {
+  "name": "HDFC Freedom",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 500,
+    "url": "https://www.hdfc.bank.in/credit-cards/freedom-credit-card",
+    "verified_at": "2026-12-01"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 500,
+    "url": "https://www.hdfc.bank.in/credit-cards/freedom-credit-card",
+    "verified_at": "2026-12-01"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 50000,
+    "url": "https://www.hdfc.bank.in/credit-cards/freedom-credit-card",
+    "verified_at": "2026-12-01"
+   },
+   "base_rate": {
+    "unit": "points",
+    "value": 1,
+    "per_inr": 200,
+    "label": "1 Reward Point per ₹200 on other spends",
+    "url": "https://www.hdfc.bank.in/credit-cards/freedom-credit-card",
+    "verified_at": "2026-12-01"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.hdfc.bank.in/credit-cards/freedom-credit-card",
+    "verified_at": "2026-12-01"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.hdfc.bank.in/credit-cards/freedom-credit-card",
+    "verified_at": "2026-12-01"
+   }
+  },
+  "merchant_rules": []
+ },
+ "hdfc-indianoil": {
+  "name": "HDFC IndianOil",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 500,
+    "url": "https://www.hdfc.bank.in/credit-cards/indianoil-hdfc-bank-credit-card",
+    "verified_at": "2026-12-21"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 500,
+    "url": "https://www.hdfc.bank.in/credit-cards/indianoil-hdfc-bank-credit-card",
+    "verified_at": "2026-12-21"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 50000,
+    "url": "https://www.hdfc.bank.in/credit-cards/indianoil-hdfc-bank-credit-card",
+    "verified_at": "2026-12-21"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 3.5,
+    "url": "https://www.hdfc.bank.in/credit-cards/indianoil-hdfc-bank-credit-card",
+    "verified_at": "2026-12-21"
+   },
+   "base_rate": {
+    "unit": "points",
+    "value": 1,
+    "per_inr": 150,
+    "label": "1 Fuel Point per ₹150",
+    "url": "https://www.hdfc.bank.in/credit-cards/indianoil-hdfc-bank-credit-card",
+    "verified_at": "2026-12-21"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.hdfc.bank.in/credit-cards/indianoil-hdfc-bank-credit-card",
+    "verified_at": "2026-12-21"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.hdfc.bank.in/credit-cards/indianoil-hdfc-bank-credit-card",
+    "verified_at": "2026-12-21"
+   }
+  },
+  "merchant_rules": []
+ },
+ "hdfc-infinia": {
+  "name": "HDFC Infinia Metal",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 12500,
+    "url": "https://www.hdfc.bank.in/credit-cards/infinia-credit-card",
+    "verified_at": "2026-12-01"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 12500,
+    "url": "https://www.hdfc.bank.in/credit-cards/infinia-credit-card",
+    "verified_at": "2026-12-01"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 1000000,
+    "url": "https://www.hdfc.bank.in/credit-cards/infinia-credit-card",
+    "verified_at": "2026-12-01"
+   },
+   "base_rate": {
+    "unit": "points",
+    "value": 5,
+    "per_inr": 150,
+    "label": "5 reward points per ₹150 spent",
+    "url": "https://www.hdfc.bank.in/credit-cards/infinia-credit-card",
+    "verified_at": "2026-12-01"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.hdfc.bank.in/credit-cards/infinia-credit-card",
+    "verified_at": "2026-12-01"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.hdfc.bank.in/credit-cards/infinia-credit-card",
+    "verified_at": "2026-12-01"
+   }
+  },
+  "merchant_rules": []
+ },
+ "hdfc-millennia": {
+  "name": "HDFC Millennia",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 1000,
+    "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/millennia-credit-card/pdf/faq-millennia.pdf",
+    "verified_at": "2026-11-30"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 1000,
+    "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/millennia-credit-card/pdf/faq-millennia.pdf",
+    "verified_at": "2026-11-30"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 100000,
+    "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/millennia-credit-card/pdf/faq-millennia.pdf",
+    "verified_at": "2026-11-30"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 3.5,
+    "url": "https://www.hdfc.bank.in/credit-cards/millennia-credit-card",
+    "verified_at": "2026-11-30"
+   },
+   "base_rate": {
+    "unit": "pct",
+    "value": 1,
+    "label": "1% cashback on other spends",
+    "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/millennia-credit-card/pdf/millennia-tnc-20th-jul26.pdf",
+    "verified_at": "2026-11-30"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.hdfc.bank.in/credit-cards/millennia-credit-card",
+    "verified_at": "2026-11-30"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.hdfc.bank.in/credit-cards/millennia-credit-card",
+    "verified_at": "2026-11-30"
+   }
+  },
+  "merchant_rules": [
+   {
+    "merchant": "Amazon",
+    "pct": 5,
+    "cap": 1000,
+    "label": "5% cashback on Amazon, Flipkart, Myntra, Swiggy, Zomato, Uber and 4 more",
+    "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/millennia-credit-card/pdf/millennia-tnc-20th-jul26.pdf",
+    "verified_at": "2026-11-30"
+   },
+   {
+    "merchant": "BookMyShow",
+    "pct": 5,
+    "cap": 1000,
+    "label": "5% cashback on Amazon, Flipkart, Myntra, Swiggy, Zomato, Uber and 4 more",
+    "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/millennia-credit-card/pdf/millennia-tnc-20th-jul26.pdf",
+    "verified_at": "2026-11-30"
+   }
+  ]
+ },
+ "hdfc-moneyback-plus": {
+  "name": "HDFC MoneyBack+",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 500,
+    "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+    "verified_at": "2026-12-01"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 500,
+    "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+    "verified_at": "2026-12-01"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 50000,
+    "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+    "verified_at": "2026-12-01"
+   },
+   "base_rate": {
+    "unit": "points",
+    "value": 2,
+    "per_inr": 200,
+    "label": "2 CashPoints per ₹200 on other spends",
+    "url": "https://www.hdfc.bank.in/credit-cards/moneyback-plus-credit-card",
+    "verified_at": "2026-12-01"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.hdfc.bank.in/credit-cards/moneyback-plus-credit-card",
+    "verified_at": "2026-12-01"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.hdfc.bank.in/credit-cards/moneyback-plus-credit-card",
+    "verified_at": "2026-12-01"
+   }
+  },
+  "merchant_rules": []
+ },
+ "hdfc-regalia-gold": {
+  "name": "HDFC Regalia Gold",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 2500,
+    "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+    "verified_at": "2026-12-01"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 2500,
+    "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+    "verified_at": "2026-12-01"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 400000,
+    "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+    "verified_at": "2026-12-01"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 2,
+    "url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card",
+    "verified_at": "2026-12-01"
+   },
+   "base_rate": {
+    "unit": "points",
+    "value": 5,
+    "per_inr": 200,
+    "label": "5 points per ₹200 on other spends",
+    "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdf/common/Credit-Cards/Regalia-Gold-Product-feature-change.pdf",
+    "verified_at": "2026-12-01"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card",
+    "verified_at": "2026-12-01"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card",
+    "verified_at": "2026-12-01"
+   }
+  },
+  "merchant_rules": []
+ },
+ "hdfc-swiggy": {
+  "name": "HDFC Swiggy",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 500,
+    "url": "https://www.hdfc.bank.in/credit-cards/swiggy-hdfc-bank-credit-card",
+    "verified_at": "2026-11-30"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 500,
+    "url": "https://www.hdfc.bank.in/credit-cards/swiggy-hdfc-bank-credit-card",
+    "verified_at": "2026-11-30"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 200000,
+    "url": "https://www.hdfc.bank.in/credit-cards/swiggy-hdfc-bank-credit-card",
+    "verified_at": "2026-11-30"
+   },
+   "base_rate": {
+    "unit": "pct",
+    "value": 1,
+    "label": "1% cashback on other spends",
+    "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/swiggy-hdfc-bank-credit-card/pdf/terms-and-conditions-swiggy-hdfc-bank-credit-card-18092026.pdf",
+    "verified_at": "2026-11-30"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.hdfc.bank.in/credit-cards/swiggy-hdfc-bank-credit-card",
+    "verified_at": "2026-11-30"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.hdfc.bank.in/credit-cards/swiggy-hdfc-bank-credit-card",
+    "verified_at": "2026-11-30"
+   }
+  },
+  "merchant_rules": []
+ },
+ "hdfc-tata-neu-infinity": {
+  "name": "HDFC Tata Neu Infinity",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 1499,
+    "url": "https://www.hdfc.bank.in/credit-cards/tata-neu-infinity-hdfc-bank-credit-card",
+    "verified_at": "2026-11-30"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 1499,
+    "url": "https://www.hdfc.bank.in/credit-cards/tata-neu-infinity-hdfc-bank-credit-card",
+    "verified_at": "2026-11-30"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 300000,
+    "url": "https://www.hdfc.bank.in/credit-cards/tata-neu-infinity-hdfc-bank-credit-card",
+    "verified_at": "2026-11-30"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 2,
+    "url": "https://www.hdfc.bank.in/credit-cards/tata-neu-infinity-hdfc-bank-credit-card",
+    "verified_at": "2026-11-30"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.hdfc.bank.in/credit-cards/tata-neu-infinity-hdfc-bank-credit-card",
+    "verified_at": "2026-11-30"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.hdfc.bank.in/credit-cards/tata-neu-infinity-hdfc-bank-credit-card",
+    "verified_at": "2026-11-30"
+   }
+  },
+  "merchant_rules": []
+ },
+ "hsbc-live-plus": {
+  "name": "HSBC Live+",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 999,
+    "url": "https://www.hsbc.bank.in/credit-cards/products/live-plus/",
+    "verified_at": "2026-12-01"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 999,
+    "url": "https://www.hsbc.bank.in/credit-cards/products/live-plus/",
+    "verified_at": "2026-12-01"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 200000,
+    "url": "https://www.hsbc.bank.in/credit-cards/products/live-plus/",
+    "verified_at": "2026-12-01"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 1.99,
+    "url": "https://www.hsbc.bank.in/credit-cards/products/live-plus/",
+    "verified_at": "2026-12-01"
+   },
+   "base_rate": {
+    "unit": "pct",
+    "value": 1.5,
+    "label": "1.5% cashback on other spends",
+    "url": "https://www.hsbc.bank.in/content/dam/hsbc/in/documents/credit-cards/live-plus-credit-card-services-guide.pdf",
+    "verified_at": "2026-12-01"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.hsbc.bank.in/credit-cards/products/live-plus/",
+    "verified_at": "2026-12-01"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.hsbc.bank.in/credit-cards/products/live-plus/",
+    "verified_at": "2026-12-01"
+   }
+  },
+  "merchant_rules": []
+ },
+ "hsbc-visa-platinum": {
+  "name": "HSBC Visa Platinum",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 0,
+    "url": "https://www.hsbc.bank.in/credit-cards/products/visa-platinum/",
+    "verified_at": "2026-12-03"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 0,
+    "url": "https://www.hsbc.bank.in/credit-cards/products/visa-platinum/",
+    "verified_at": "2026-12-03"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 3.5,
+    "url": "https://www.hsbc.bank.in/credit-cards/products/visa-platinum/",
+    "verified_at": "2026-12-03"
+   },
+   "base_rate": {
+    "unit": "points",
+    "value": 2,
+    "per_inr": 150,
+    "label": "2 points per ₹150 spent",
+    "url": "https://www.hsbc.bank.in/content/dam/hsbc/in/documents/platinum-ser-guide.pdf",
+    "verified_at": "2026-12-03"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.hsbc.bank.in/credit-cards/products/visa-platinum/",
+    "verified_at": "2026-12-03"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.hsbc.bank.in/credit-cards/products/visa-platinum/",
+    "verified_at": "2026-12-03"
+   }
+  },
+  "merchant_rules": []
+ },
+ "icici-amazonpay": {
+  "name": "ICICI Amazon Pay",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 0,
+    "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/mitc-cc-gk-t.pdf",
+    "verified_at": "2026-11-30"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 0,
+    "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/mitc-cc-gk-t.pdf",
+    "verified_at": "2026-11-30"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 1.99,
+    "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/amazon-pay-credit-card",
+    "verified_at": "2026-11-30"
+   },
+   "base_rate": {
+    "unit": "pct",
+    "value": 1,
+    "label": "1% back on other spends",
+    "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/tc-for-amazon-pay-credit-card.pdf",
+    "verified_at": "2026-11-30"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/amazon-pay-credit-card",
+    "verified_at": "2026-11-30"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/amazon-pay-credit-card",
+    "verified_at": "2026-11-30"
+   }
+  },
+  "merchant_rules": []
+ },
+ "icici-coral": {
+  "name": "ICICI Coral",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 500,
+    "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/coral-credit-card",
+    "verified_at": "2026-12-01"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 500,
+    "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/coral-credit-card",
+    "verified_at": "2026-12-01"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 150000,
+    "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/coral-credit-card",
+    "verified_at": "2026-12-01"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 3.5,
+    "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/coral-credit-card",
+    "verified_at": "2026-12-01"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/coral-credit-card",
+    "verified_at": "2026-12-01"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/coral-credit-card",
+    "verified_at": "2026-12-01"
+   }
+  },
+  "merchant_rules": []
+ },
+ "idbi-winnings-rupay-select": {
+  "name": "IDBI Winnings RuPay Select",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 899,
+    "url": "https://www.idbi.bank.in/winnings-credit-card.aspx",
+    "verified_at": "2026-12-03"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 0,
+    "url": "https://www.idbi.bank.in/winnings-credit-card.aspx",
+    "verified_at": "2026-12-03"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 90000,
+    "url": "https://www.idbi.bank.in/winnings-credit-card.aspx",
+    "verified_at": "2026-12-03"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 3.5,
+    "url": "https://www.idbi.bank.in/winnings-credit-card.aspx",
+    "verified_at": "2026-12-03"
+   },
+   "base_rate": {
+    "unit": "points",
+    "value": 2,
+    "per_inr": 100,
+    "label": "2 Delight Points per ₹100 on other spends",
+    "url": "https://www.idbi.bank.in/winnings-credit-card.aspx",
+    "verified_at": "2026-12-03"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.idbi.bank.in/winnings-credit-card.aspx",
+    "verified_at": "2026-12-03"
+   }
+  },
+  "merchant_rules": []
+ },
+ "idfc-first-classic": {
+  "name": "IDFC FIRST Classic",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 0,
+    "url": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/MITC-Document-Customer.pdf",
+    "verified_at": "2026-12-01"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 0,
+    "url": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/MITC-Document-Customer.pdf",
+    "verified_at": "2026-12-01"
+   }
+  },
+  "merchant_rules": []
+ },
+ "idfc-first-millennia": {
+  "name": "IDFC FIRST Millennia",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 0,
+    "url": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/MITC-Document-Customer.pdf",
+    "verified_at": "2026-11-30"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 0,
+    "url": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/MITC-Document-Customer.pdf",
+    "verified_at": "2026-11-30"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 0,
+    "url": "https://www.idfcfirst.bank.in/credit-card/millennia",
+    "verified_at": "2026-11-30"
+   },
+   "base_rate": {
+    "unit": "points",
+    "value": 3,
+    "per_inr": 200,
+    "label": "3 points per ₹200 on other spends",
+    "url": "https://www.idfcfirst.bank.in/credit-card/millennia",
+    "verified_at": "2026-11-30"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.idfcfirst.bank.in/credit-card/millennia",
+    "verified_at": "2026-11-30"
+   }
+  },
+  "merchant_rules": []
+ },
+ "idfc-first-select": {
+  "name": "IDFC FIRST Select",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 0,
+    "url": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/MITC-Document-Customer.pdf",
+    "verified_at": "2026-12-01"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 0,
+    "url": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/MITC-Document-Customer.pdf",
+    "verified_at": "2026-12-01"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 0,
+    "url": "https://www.idfcfirst.bank.in/credit-card/select",
+    "verified_at": "2026-12-01"
+   },
+   "base_rate": {
+    "unit": "points",
+    "value": 3,
+    "per_inr": 200,
+    "label": "3 points per ₹200 on other spends",
+    "url": "https://www.idfcfirst.bank.in/credit-card/select",
+    "verified_at": "2026-12-01"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.idfcfirst.bank.in/credit-card/select",
+    "verified_at": "2026-12-01"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": true,
+    "label": "3 points per ₹200 on rent, government, education and wallet loads (no 10X)",
+    "url": "https://www.idfcfirst.bank.in/credit-card/select",
+    "verified_at": "2026-12-01"
+   }
+  },
+  "merchant_rules": []
+ },
+ "indusind-legend": {
+  "name": "IndusInd Legend",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 0,
+    "url": "https://www.indusind.bank.in/content/dam/indusind-corporate/credit-cards/MITC_Premium.pdf",
+    "verified_at": "2026-12-03"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 5000,
+    "url": "https://www.indusind.bank.in/content/dam/indusind-corporate/credit-cards/MITC_Premium.pdf",
+    "verified_at": "2026-12-03"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 1.8,
+    "url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/legend-credit-card.html",
+    "verified_at": "2026-12-03"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/legend-credit-card.html",
+    "verified_at": "2026-12-03"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": true,
+    "label": "0.7 points per ₹100 on utilities, insurance, government, education and rent",
+    "url": "https://www.indusind.bank.in/in/en/personal/revision-indusInd-bank-credit-card-rewards-program.html",
+    "verified_at": "2026-12-03"
+   }
+  },
+  "merchant_rules": []
+ },
+ "indusind-platinum-rupay": {
+  "name": "IndusInd Platinum RuPay",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 0,
+    "url": "https://www.indusind.bank.in/content/dam/indusind-corporate/credit-cards/MITC_Premium.pdf",
+    "verified_at": "2026-12-01"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 3.5,
+    "url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/platinum-rupay-credit-card.html",
+    "verified_at": "2026-12-01"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/platinum-rupay-credit-card.html",
+    "verified_at": "2026-12-01"
+   }
+  },
+  "merchant_rules": []
+ },
+ "kotak-811": {
+  "name": "Kotak 811 #DreamDifferent",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 0,
+    "url": "https://www.kotak.bank.in/content/dam/Kotak/files/key-fact-statement/DreamDifferent.pdf",
+    "verified_at": "2026-12-01"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 424,
+    "url": "https://www.kotak.bank.in/content/dam/Kotak/files/key-fact-statement/DreamDifferent.pdf",
+    "verified_at": "2026-12-01"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 2,
+    "url": "https://www.kotak811.bank.in/credit-cards/811-dream-different-credit-card-against-fd",
+    "verified_at": "2026-12-01"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.kotak811.bank.in/credit-cards/811-dream-different-credit-card-against-fd",
+    "verified_at": "2026-12-01"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.kotak811.bank.in/credit-cards/811-dream-different-credit-card-against-fd",
+    "verified_at": "2026-12-01"
+   }
+  },
+  "merchant_rules": []
+ },
+ "kotak-league-platinum": {
+  "name": "Kotak League Platinum",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 499,
+    "url": "https://www.kotak.bank.in/content/dam/Kotak/files/key-fact-statement/key-fact-statement-kfs-league-platinum.pdf",
+    "verified_at": "2026-12-01"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 499,
+    "url": "https://www.kotak.bank.in/content/dam/Kotak/files/key-fact-statement/key-fact-statement-kfs-league-platinum.pdf",
+    "verified_at": "2026-12-01"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 50000,
+    "url": "https://www.kotak.bank.in/content/dam/Kotak/files/key-fact-statement/key-fact-statement-kfs-league-platinum.pdf",
+    "verified_at": "2026-12-01"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 3.5,
+    "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/league-platinum-card.html",
+    "verified_at": "2026-12-01"
+   },
+   "base_rate": {
+    "unit": "points",
+    "value": 4,
+    "per_inr": 150,
+    "label": "4 points per ₹150 on other spends",
+    "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/league-platinum-card/league-platinum-card-faqs.html",
+    "verified_at": "2026-12-01"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/league-platinum-card.html",
+    "verified_at": "2026-12-01"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/league-platinum-card.html",
+    "verified_at": "2026-12-01"
+   }
+  },
+  "merchant_rules": []
+ },
+ "sbi-bpcl-octane": {
+  "name": "SBI BPCL Octane",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 1499,
+    "url": "https://www.sbicard.com/en/most-important-terms-and-conditions.page",
+    "verified_at": "2026-12-01"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 1499,
+    "url": "https://www.sbicard.com/en/most-important-terms-and-conditions.page",
+    "verified_at": "2026-12-01"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 200000,
+    "url": "https://www.sbicard.com/en/most-important-terms-and-conditions.page",
+    "verified_at": "2026-12-01"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 3.5,
+    "url": "https://www.sbicard.com/en/personal/credit-cards/bpcl-sbi-card-octane.html",
+    "verified_at": "2026-12-01"
+   },
+   "base_rate": {
+    "unit": "points",
+    "value": 1,
+    "per_inr": 100,
+    "label": "1 point per ₹100 on other spends (not fuel)",
+    "url": "https://www.sbicard.com/json/templatedata/product/card/data/en/personal/bpcl-sbi-card-octane.json",
+    "verified_at": "2026-12-01"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.sbicard.com/en/personal/credit-cards/bpcl-sbi-card-octane.html",
+    "verified_at": "2026-12-01"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.sbicard.com/en/personal/credit-cards/bpcl-sbi-card-octane.html",
+    "verified_at": "2026-12-01"
+   }
+  },
+  "merchant_rules": []
+ },
+ "sbi-cashback": {
+  "name": "SBI Cashback",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 999,
+    "url": "https://www.sbicard.com/en/most-important-terms-and-conditions.page",
+    "verified_at": "2026-11-30"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 999,
+    "url": "https://www.sbicard.com/en/most-important-terms-and-conditions.page",
+    "verified_at": "2026-11-30"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 200000,
+    "url": "https://www.sbicard.com/en/most-important-terms-and-conditions.page",
+    "verified_at": "2026-11-30"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 3.5,
+    "url": "https://www.sbicard.com/en/personal/credit-cards/rewards/cashback-sbi-card.page",
+    "verified_at": "2026-11-30"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.sbicard.com/en/personal/credit-cards/rewards/cashback-sbi-card.page",
+    "verified_at": "2026-11-30"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.sbicard.com/en/personal/credit-cards/rewards/cashback-sbi-card.page",
+    "verified_at": "2026-11-30"
+   }
+  },
+  "merchant_rules": []
+ },
+ "sbi-elite": {
+  "name": "SBI ELITE",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 4999,
+    "url": "https://www.sbicard.com/en/most-important-terms-and-conditions.page",
+    "verified_at": "2026-12-01"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 4999,
+    "url": "https://www.sbicard.com/en/most-important-terms-and-conditions.page",
+    "verified_at": "2026-12-01"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 1000000,
+    "url": "https://www.sbicard.com/en/most-important-terms-and-conditions.page",
+    "verified_at": "2026-12-01"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 1.99,
+    "url": "https://www.sbicard.com/en/personal/credit-cards/lifestyle/sbi-card-elite.page",
+    "verified_at": "2026-12-01"
+   },
+   "base_rate": {
+    "unit": "points",
+    "value": 2,
+    "per_inr": 100,
+    "label": "2 points per ₹100 on other spends",
+    "url": "https://www.sbicard.com/json/templatedata/product/card/data/en/personal/sbi-card-elite.json",
+    "verified_at": "2026-12-01"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.sbicard.com/en/personal/credit-cards/lifestyle/sbi-card-elite.page",
+    "verified_at": "2026-12-01"
+   }
+  },
+  "merchant_rules": []
+ },
+ "sbi-prime": {
+  "name": "SBI PRIME",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 2999,
+    "url": "https://www.sbicard.com/en/most-important-terms-and-conditions.page",
+    "verified_at": "2026-12-21"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 2999,
+    "url": "https://www.sbicard.com/en/most-important-terms-and-conditions.page",
+    "verified_at": "2026-12-21"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 300000,
+    "url": "https://www.sbicard.com/en/most-important-terms-and-conditions.page",
+    "verified_at": "2026-12-21"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 3.5,
+    "url": "https://www.sbicard.com/json/templatedata/product/card/data/en/personal/sbi-card-prime.json",
+    "verified_at": "2026-12-21"
+   },
+   "base_rate": {
+    "unit": "points",
+    "value": 2,
+    "per_inr": 100,
+    "label": "2 points per ₹100 on other spends",
+    "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/ekit-tncs/prime-and-primepro/PRIMe-TnCekit.pdf",
+    "verified_at": "2026-12-21"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.sbicard.com/json/templatedata/product/card/data/en/personal/sbi-card-prime.json",
+    "verified_at": "2026-12-21"
+   }
+  },
+  "merchant_rules": []
+ },
+ "sbi-simplyclick": {
+  "name": "SBI SimplyCLICK",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 499,
+    "url": "https://www.sbicard.com/json/templatedata/product/card/data/en/personal/simplyclick-sbi-card.json",
+    "verified_at": "2026-11-30"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 499,
+    "url": "https://www.sbicard.com/json/templatedata/product/card/data/en/personal/simplyclick-sbi-card.json",
+    "verified_at": "2026-11-30"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 100000,
+    "url": "https://www.sbicard.com/json/templatedata/product/card/data/en/personal/simplyclick-sbi-card.json",
+    "verified_at": "2026-11-30"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 3.5,
+    "url": "https://www.sbicard.com/json/templatedata/product/card/data/en/personal/simplyclick-sbi-card.json",
+    "verified_at": "2026-11-30"
+   },
+   "base_rate": {
+    "unit": "points",
+    "value": 1,
+    "per_inr": 100,
+    "label": "1 point per ₹100 on other spends",
+    "url": "https://www.sbicard.com/json/templatedata/product/card/data/en/personal/simplyclick-sbi-card.json",
+    "verified_at": "2026-11-30"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.sbicard.com/json/templatedata/product/card/data/en/personal/simplyclick-sbi-card.json",
+    "verified_at": "2026-11-30"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.sbicard.com/json/templatedata/product/card/data/en/personal/simplyclick-sbi-card.json",
+    "verified_at": "2026-11-30"
+   }
+  },
+  "merchant_rules": []
+ },
+ "sbi-simplysave": {
+  "name": "SBI SimplySAVE",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 499,
+    "url": "https://www.sbicard.com/en/most-important-terms-and-conditions.page",
+    "verified_at": "2026-12-21"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 499,
+    "url": "https://www.sbicard.com/en/most-important-terms-and-conditions.page",
+    "verified_at": "2026-12-21"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 100000,
+    "url": "https://www.sbicard.com/en/most-important-terms-and-conditions.page",
+    "verified_at": "2026-12-21"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 3.5,
+    "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/SimplySAVE-TnC.pdf",
+    "verified_at": "2026-12-21"
+   },
+   "base_rate": {
+    "unit": "points",
+    "value": 1,
+    "per_inr": 150,
+    "label": "1 point per ₹150 on other spends",
+    "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/SimplySAVE-TnC.pdf",
+    "verified_at": "2026-12-21"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/SimplySAVE-TnC.pdf",
+    "verified_at": "2026-12-21"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/SimplySAVE-TnC.pdf",
+    "verified_at": "2026-12-21"
+   }
+  },
+  "merchant_rules": []
+ },
+ "sc-rewards": {
+  "name": "Standard Chartered Rewards",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 1000,
+    "url": "https://av.sc.bank.in/content/docs/in-rewards-most-important-terms-and-conditions.pdf",
+    "verified_at": "2026-12-03"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 0,
+    "url": "https://av.sc.bank.in/content/docs/in-rewards-most-important-terms-and-conditions.pdf",
+    "verified_at": "2026-12-03"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 150000,
+    "url": "https://av.sc.bank.in/content/docs/in-rewards-most-important-terms-and-conditions.pdf",
+    "verified_at": "2026-12-03"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 3.5,
+    "url": "https://www.sc.bank.in/credit-cards/rewards-credit-card/",
+    "verified_at": "2026-12-03"
+   },
+   "base_rate": {
+    "unit": "points",
+    "value": 4,
+    "per_inr": 150,
+    "label": "4 points per ₹150 on other spends",
+    "url": "https://av.sc.bank.in/content/docs/in-rewardscard-product-terms-and-conditions.pdf",
+    "verified_at": "2026-12-03"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.sc.bank.in/credit-cards/rewards-credit-card/",
+    "verified_at": "2026-12-03"
+   }
+  },
+  "merchant_rules": []
+ },
+ "yes-ace": {
+  "name": "YES ACE",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 499,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/ace-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 499,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/ace-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 50000,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/ace-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/ace-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/ace-credit-card",
+    "verified_at": "2026-12-03"
+   }
+  },
+  "merchant_rules": []
+ },
+ "yes-byoc-cashback": {
+  "name": "YES BYOC (Cashback perk)",
+  "facts": {
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/byoc-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/byoc-credit-card",
+    "verified_at": "2026-12-03"
+   }
+  },
+  "merchant_rules": []
+ },
+ "yes-byoc-rewards": {
+  "name": "YES BYOC (Rewards perk)",
+  "facts": {
+   "base_rate": {
+    "unit": "points",
+    "value": 8,
+    "per_inr": 200,
+    "label": "8 points per ₹200 spent",
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/byoc-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/byoc-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/byoc-credit-card",
+    "verified_at": "2026-12-03"
+   }
+  },
+  "merchant_rules": []
+ },
+ "yes-elite-plus": {
+  "name": "YES ELITE+",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 999,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/elite-plus-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 999,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/elite-plus-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 200000,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/elite-plus-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/elite-plus-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/elite-plus-credit-card",
+    "verified_at": "2026-12-03"
+   }
+  },
+  "merchant_rules": []
+ },
+ "yes-emi": {
+  "name": "YES EMI",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 499,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/emi-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 499,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/emi-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 3.5,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/emi-credit-card",
+    "verified_at": "2026-12-03"
+   }
+  },
+  "merchant_rules": []
+ },
+ "yes-essence": {
+  "name": "YES Essence",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 799,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/essence-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 799,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/essence-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 100000,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/essence-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/essence-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/essence-credit-card",
+    "verified_at": "2026-12-03"
+   }
+  },
+  "merchant_rules": []
+ },
+ "yes-finbooster": {
+  "name": "YES FinBooster (BankBazaar)",
+  "facts": {
+   "base_rate": {
+    "unit": "points",
+    "value": 2,
+    "per_inr": 200,
+    "label": "2 points per ₹200 on other spends",
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/finbooster-card",
+    "verified_at": "2026-12-03"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/finbooster-card",
+    "verified_at": "2026-12-03"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/finbooster-card",
+    "verified_at": "2026-12-03"
+   }
+  },
+  "merchant_rules": []
+ },
+ "yes-first-preferred": {
+  "name": "YES FIRST Preferred",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 999,
+    "url": "https://www.yes.bank.in/personal-banking/yes-first/cards/credit-card/yes-first-preferred-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 999,
+    "url": "https://www.yes.bank.in/personal-banking/yes-first/cards/credit-card/yes-first-preferred-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 250000,
+    "url": "https://www.yes.bank.in/personal-banking/yes-first/cards/credit-card/yes-first-preferred-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 1,
+    "url": "https://www.yes.bank.in/personal-banking/yes-first/cards/credit-card/yes-first-preferred-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "base_rate": {
+    "unit": "points",
+    "value": 16,
+    "per_inr": 200,
+    "label": "16 points per ₹200 on other spends",
+    "url": "https://www.yes.bank.in/personal-banking/yes-first/cards/credit-card/yes-first-preferred-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.yes.bank.in/personal-banking/yes-first/cards/credit-card/yes-first-preferred-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.yes.bank.in/personal-banking/yes-first/cards/credit-card/yes-first-preferred-credit-card",
+    "verified_at": "2026-12-03"
+   }
+  },
+  "merchant_rules": []
+ },
+ "yes-kiwi": {
+  "name": "YES Kiwi (Klick RuPay)",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 0,
+    "url": "https://www.yes.bank.in/sites/web/content/published/api/v1.1/assets/CONTAA57595B2EF245259C4C623B1F7D33B3/native/ybl_mitc_pdf.pdf",
+    "verified_at": "2026-12-01"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 0,
+    "url": "https://www.yes.bank.in/sites/web/content/published/api/v1.1/assets/CONTAA57595B2EF245259C4C623B1F7D33B3/native/ybl_mitc_pdf.pdf",
+    "verified_at": "2026-12-01"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 3.5,
+    "url": "https://gokiwi.in/cards/yesbank/",
+    "verified_at": "2026-12-01"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://gokiwi.in/cards/yesbank/",
+    "verified_at": "2026-12-01"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://gokiwi.in/cards/yesbank/",
+    "verified_at": "2026-12-01"
+   }
+  },
+  "merchant_rules": []
+ },
+ "yes-marquee": {
+  "name": "YES MARQUÉE",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 4999,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/marquee-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 9999,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/marquee-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 1000000,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/marquee-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 1,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/marquee-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/marquee-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/marquee-credit-card",
+    "verified_at": "2026-12-03"
+   }
+  },
+  "merchant_rules": []
+ },
+ "yes-max": {
+  "name": "YES Max",
+  "facts": {
+   "forex_markup": {
+    "unit": "pct",
+    "value": 3.5,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/max-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/max-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/max-credit-card",
+    "verified_at": "2026-12-03"
+   }
+  },
+  "merchant_rules": []
+ },
+ "yes-paisabazaar-paisasave-rupay": {
+  "name": "YES Paisabazaar PaisaSave RuPay (virtual)",
+  "facts": {
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/paisabazaar-rupay-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/paisabazaar-rupay-credit-card",
+    "verified_at": "2026-12-03"
+   }
+  },
+  "merchant_rules": []
+ },
+ "yes-paisabazaar-paisasave": {
+  "name": "YES Paisabazaar PaisaSave",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 499,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/paisabazaar-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 120000,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/paisabazaar-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/paisabazaar-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/paisabazaar-credit-card",
+    "verified_at": "2026-12-03"
+   }
+  },
+  "merchant_rules": []
+ },
+ "yes-private": {
+  "name": "YES Private",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 10000,
+    "url": "https://www.yes.bank.in/personal-banking/yes-private-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 50000,
+    "url": "https://www.yes.bank.in/personal-banking/yes-private-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 2500000,
+    "url": "https://www.yes.bank.in/personal-banking/yes-private-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 0.5,
+    "url": "https://www.yes.bank.in/personal-banking/yes-private-credit-card",
+    "verified_at": "2026-12-03"
+   }
+  },
+  "merchant_rules": []
+ },
+ "yes-reserv": {
+  "name": "YES RESERV",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 2499,
+    "url": "https://www.yes.bank.in/personal-banking/cards/credit-card/reserv-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 2499,
+    "url": "https://www.yes.bank.in/personal-banking/cards/credit-card/reserv-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 300000,
+    "url": "https://www.yes.bank.in/personal-banking/cards/credit-card/reserv-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 2,
+    "url": "https://www.yes.bank.in/personal-banking/cards/credit-card/reserv-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.yes.bank.in/personal-banking/cards/credit-card/reserv-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.yes.bank.in/personal-banking/cards/credit-card/reserv-credit-card",
+    "verified_at": "2026-12-03"
+   }
+  },
+  "merchant_rules": []
+ },
+ "yes-rupay": {
+  "name": "YES RuPay Credit Card (virtual)",
+  "facts": {
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/rupay-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/rupay-credit-card",
+    "verified_at": "2026-12-03"
+   }
+  },
+  "merchant_rules": []
+ },
+ "yes-select": {
+  "name": "YES SELECT",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 599,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/select-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 599,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/select-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 100000,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/select-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 3.5,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/select-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/select-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/select-credit-card",
+    "verified_at": "2026-12-03"
+   }
+  },
+  "merchant_rules": []
+ },
+ "yes-uni-rupay": {
+  "name": "YES Uni RuPay (virtual)",
+  "facts": {
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/uni-rupay-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/uni-rupay-credit-card",
+    "verified_at": "2026-12-03"
+   }
+  },
+  "merchant_rules": []
+ },
+ "yes-uni": {
+  "name": "YES Uni",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 499,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/uni-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "waiver_spend": {
+    "unit": "inr",
+    "value": 50000,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/uni-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "forex_markup": {
+    "unit": "pct",
+    "value": 0,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/uni-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/uni-credit-card",
+    "verified_at": "2026-12-03"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/uni-credit-card",
+    "verified_at": "2026-12-03"
+   }
+  },
+  "merchant_rules": []
+ },
+ "yes-wellness-plus": {
+  "name": "YES Wellness Plus",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 1499,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/wellness-plus-cards",
+    "verified_at": "2026-12-03"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 1499,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/wellness-plus-cards",
+    "verified_at": "2026-12-03"
+   },
+   "base_rate": {
+    "unit": "points",
+    "value": 6,
+    "per_inr": 200,
+    "label": "6 points per ₹200 on other spends",
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/wellness-plus-cards",
+    "verified_at": "2026-12-03"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/wellness-plus-cards",
+    "verified_at": "2026-12-03"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/wellness-plus-cards",
+    "verified_at": "2026-12-03"
+   }
+  },
+  "merchant_rules": []
+ },
+ "yes-wellness": {
+  "name": "YES Wellness",
+  "facts": {
+   "annual_fee": {
+    "unit": "inr",
+    "value": 499,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/wellness-cards",
+    "verified_at": "2026-12-03"
+   },
+   "joining_fee": {
+    "unit": "inr",
+    "value": 499,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/wellness-cards",
+    "verified_at": "2026-12-03"
+   },
+   "base_rate": {
+    "unit": "points",
+    "value": 4,
+    "per_inr": 200,
+    "label": "4 points per ₹200 on other spends",
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/wellness-cards",
+    "verified_at": "2026-12-03"
+   },
+   "fuel_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/wellness-cards",
+    "verified_at": "2026-12-03"
+   },
+   "rent_rewards": {
+    "unit": "bool",
+    "value": false,
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/wellness-cards",
+    "verified_at": "2026-12-03"
+   }
+  },
+  "merchant_rules": []
+ }
+}

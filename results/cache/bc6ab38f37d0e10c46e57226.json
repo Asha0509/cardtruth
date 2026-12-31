@@ -1,0 +1,1 @@
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "text": "{\"claims\": [{\"fact\": \"base_rate\", \"quote\": \"On regular (non-accelerated) spends, the IDFC FIRST Select credit card earns 3 reward points per ₹150 spent.\", \"value\": 3, \"points\": 3, \"per_inr\": 150, \"pct\": null}]}"}

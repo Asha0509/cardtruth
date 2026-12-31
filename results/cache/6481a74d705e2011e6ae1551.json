@@ -1,0 +1,1 @@
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "text": "{\"claims\": [{\"fact\": \"waiver_spend\", \"quote\": \"spend a minimum of ₹35,000 in a year\", \"value\": 35000, \"points\": null, \"per_inr\": null, \"pct\": null}]}"}

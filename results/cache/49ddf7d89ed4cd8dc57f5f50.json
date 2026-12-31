@@ -1,0 +1,1 @@
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "text": "{\"claims\": [{\"fact\": \"rent_rewards\", \"quote\": \"You get 1% cashback on the rent amount, capped at ₹1,000 per month.\", \"value\": true, \"points\": null, \"per_inr\": null, \"pct\": 1}]}"}

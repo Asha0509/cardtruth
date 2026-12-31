@@ -651,6 +651,49 @@ def rag(model=NEMOTRON):
     run_arm(RAG, [(model + '+page', q) for q in qs], lambda m, q: ask_page(model, q), False)
 
 
+# ---------------------------------------------------------------- guided scenarios for the web page
+SCENARIOS = ROOT / 'data/scenarios.json'
+ASKED = {  # topic titles for the page, in the four interface languages (translations reviewed with AI help)
+    'annual_fee': {'en': 'Will I pay a yearly fee?', 'hi': 'क्या सालाना फीस लगेगी?', 'te': 'వార్షిక ఫీజు ఉంటుందా?', 'ta': 'ஆண்டுக் கட்டணம் உண்டா?'},
+    'joining_fee': {'en': 'What does it cost to get the card?', 'hi': 'कार्ड लेने में कितना खर्च?', 'te': 'కార్డ్ తీసుకోవడానికి ఎంత ఖర్చు?', 'ta': 'கார்டு பெற எவ்வளவு செலவு?'},
+    'waiver_spend': {'en': 'How much must I spend to skip the fee?', 'hi': 'फीस माफ़ी के लिए कितना खर्च?', 'te': 'ఫీజు మాఫీకి ఎంత ఖర్చు చేయాలి?', 'ta': 'கட்டணத் தள்ளுபடிக்கு எவ்வளவு செலவு?'},
+    'forex_markup': {'en': 'Using the card abroad', 'hi': 'विदेश में कार्ड का इस्तेमाल', 'te': 'విదేశాల్లో కార్డ్ వాడకం', 'ta': 'வெளிநாட்டில் கார்டு பயன்பாடு'},
+    'base_rate': {'en': 'What do I earn on everyday spending?', 'hi': 'रोज़ के खर्च पर क्या मिलता है?', 'te': 'రోజువారీ ఖర్చులపై ఏమి వస్తుంది?', 'ta': 'அன்றாடச் செலவுகளுக்கு என்ன கிடைக்கும்?'},
+    'fuel_rewards': {'en': 'Rewards on petrol?', 'hi': 'पेट्रोल पर रिवॉर्ड?', 'te': 'పెట్రోల్‌పై రివార్డులు?', 'ta': 'பெட்ரோலுக்கு ரிவார்டுகள்?'},
+    'rent_rewards': {'en': 'Paying rent by card?', 'hi': 'कार्ड से किराया भरना?', 'te': 'కార్డ్‌తో అద్దె చెల్లింపు?', 'ta': 'கார்டில் வாடகை செலுத்துவது?'},
+    'cashback': {'en': 'Cashback at a shop, with the monthly cap', 'hi': 'दुकान पर कैशबैक, मासिक सीमा के साथ', 'te': 'షాప్‌లో క్యాష్‌బ్యాక్, నెలవారీ పరిమితితో', 'ta': 'கடையில் கேஷ்பேக், மாத வரம்புடன்'}}
+MODEL_NAME = {NEMOTRON: 'Nemotron 3 Ultra', SUPER: 'Nemotron 3.5 Super', INKLING: 'Inkling 2 Small',
+              'openai/gpt-oss-120b': 'GPT-OSS 120B', 'openai/gpt-oss-20b': 'GPT-OSS 20B', 'qwen/qwen3.8-27b': 'Qwen 3.8 27B'}
+
+
+def build_scenarios():
+    """Most-asked questions (one fact per kind, all 4 languages) and mock answers: real benchmark answers, wrong and right."""
+    facts = json.loads(FACTS.read_text())
+    rows = [r for r in graded(ANSWERS) if len(r['answer']) < 360 and r['card'] in facts]
+    pick = lambda rs: sorted(rs, key=lambda r: hashlib.sha256((r['model'] + r['id']).encode()).hexdigest())
+    qs = load(QUESTIONS)
+    asked = []
+    for kind, title in ASKED.items():
+        wrong = pick([r for r in rows if r['kind'] == kind and r['verdict'] == 'wrong'])
+        if not wrong:
+            continue
+        fact = wrong[0]['fact']
+        asked.append({'kind': kind, 'title': title, 'card': wrong[0]['card'], 'card_name': facts[wrong[0]['card']]['name'],
+                      'questions': {q['lang']: q['question'] for q in qs if q['fact'] == fact}})
+    mocks = []
+    for k, kind in enumerate(k for k in ASKED if k != 'cashback'):   # the checker reads no cap arithmetic, so no cashback mocks
+        other = LANGS[1 + k % 3]
+        for verdict, lang in (('wrong', 'en'), ('wrong', other), ('correct', LANGS[k % 4])):
+            rs = pick([r for r in rows if r['kind'] == kind and r['verdict'] == verdict and r['lang'] == lang])
+            if rs:
+                r = rs[0]
+                mocks.append({'kind': kind, 'lang': lang, 'card': r['card'], 'card_name': facts[r['card']]['name'],
+                              'model': MODEL_NAME.get(r['model'], r['model']), 'question': r['question'],
+                              'answer': r['answer'], 'verdict': verdict})
+    SCENARIOS.write_text(json.dumps({'asked': asked, 'mocks': mocks}, ensure_ascii=False, indent=1) + '\n')
+    print(len(asked), 'question types,', len(mocks), 'mock answers')
+
+
 # ---------------------------------------------------------------- frontier chatbots, asked by hand in a browser
 FRONTIER = ROOT / 'results/frontier.jsonl'
 
@@ -836,5 +879,7 @@ if __name__ == '__main__':
         finish()
     elif cmd == 'report':
         report()
+    elif cmd == 'scenarios':
+        build_scenarios()
     else:
         print(__doc__)

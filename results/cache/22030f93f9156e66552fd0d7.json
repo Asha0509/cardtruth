@@ -1,0 +1,1 @@
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "text": "{\"claims\": [{\"fact\": \"joining_fee\", \"quote\": \"The joining fee for the SBI BPCL Octane credit card is ₹999 plus applicable taxes.\", \"value\": 999, \"points\": null, \"per_inr\": null, \"pct\": null}]}"}

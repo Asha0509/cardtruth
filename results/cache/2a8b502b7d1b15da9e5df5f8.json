@@ -1,0 +1,1 @@
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "text": "{\"claims\": [{\"fact\": \"base_rate\", \"quote\": \"కార్డ్ మొత్తం ఖర్చుపై 0.5 % క్యాష్‌బ్యాక్ మాత్రమే అందిస్తుంది\", \"value\": 0.5, \"points\": null, \"per_inr\": null, \"pct\": 0.5}]}"}

@@ -1,0 +1,1 @@
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "text": "{\"claims\": [{\"fact\": \"forex_markup\", \"quote\": \"வெளிநாட்டு நாணய பரிவர்த்தனைகளுக்கு 3.5% மார்க்அப் கட்டணம் விதிக்கப்படும்\", \"value\": 3.5, \"points\": null, \"per_inr\": null, \"pct\": 3.5}]}"}

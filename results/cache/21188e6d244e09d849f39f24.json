@@ -1,0 +1,1 @@
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "text": "{\"claims\": [{\"fact\": \"forex_markup\", \"quote\": \"विदेशी मुद्रा (FX) मार्कअप फीस 2.5 % है\", \"value\": 2.5, \"points\": null, \"per_inr\": null, \"pct\": 2.5}]}"}

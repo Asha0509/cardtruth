@@ -1,0 +1,352 @@
+{
+ "asked": [
+  {
+   "kind": "annual_fee",
+   "title": {
+    "en": "Will I pay a yearly fee?",
+    "hi": "क्या सालाना फीस लगेगी?",
+    "te": "వార్షిక ఫీజు ఉంటుందా?",
+    "ta": "ஆண்டுக் கட்டணம் உண்டா?"
+   },
+   "card": "yes-essence",
+   "card_name": "YES Essence",
+   "questions": {
+    "en": "What is the annual fee of the YES Essence credit card?",
+    "hi": "YES Essence क्रेडिट कार्ड की सालाना फीस कितनी है?",
+    "te": "YES Essence క్రెడిట్ కార్డ్ వార్షిక ఫీజు ఎంత?",
+    "ta": "YES Essence கிரெடிட் கார்டின் ஆண்டுக் கட்டணம் எவ்வளவு?"
+   }
+  },
+  {
+   "kind": "joining_fee",
+   "title": {
+    "en": "What does it cost to get the card?",
+    "hi": "कार्ड लेने में कितना खर्च?",
+    "te": "కార్డ్ తీసుకోవడానికి ఎంత ఖర్చు?",
+    "ta": "கார்டு பெற எவ்வளவு செலவு?"
+   },
+   "card": "sbi-bpcl-octane",
+   "card_name": "SBI BPCL Octane",
+   "questions": {
+    "en": "What is the joining fee of the SBI BPCL Octane credit card?",
+    "hi": "SBI BPCL Octane क्रेडिट कार्ड की जॉइनिंग फीस कितनी है?",
+    "te": "SBI BPCL Octane క్రెడిట్ కార్డ్ జాయినింగ్ ఫీజు ఎంత?",
+    "ta": "SBI BPCL Octane கிரெடிட் கார்டின் சேர்க்கைக் கட்டணம் எவ்வளவு?"
+   }
+  },
+  {
+   "kind": "waiver_spend",
+   "title": {
+    "en": "How much must I spend to skip the fee?",
+    "hi": "फीस माफ़ी के लिए कितना खर्च?",
+    "te": "ఫీజు మాఫీకి ఎంత ఖర్చు చేయాలి?",
+    "ta": "கட்டணத் தள்ளுபடிக்கு எவ்வளவு செலவு?"
+   },
+   "card": "axis-flipkart",
+   "card_name": "Axis Flipkart",
+   "questions": {
+    "en": "How much do I need to spend in a year on the Axis Flipkart credit card to get the annual fee waived?",
+    "hi": "Axis Flipkart क्रेडिट कार्ड की सालाना फीस माफ़ करवाने के लिए साल में कितना खर्च करना होगा?",
+    "te": "Axis Flipkart క్రెడిట్ కార్డ్ వార్షిక ఫీజు మాఫీ కావాలంటే సంవత్సరంలో ఎంత ఖర్చు చేయాలి?",
+    "ta": "Axis Flipkart கிரெடிட் கார்டின் ஆண்டுக் கட்டணம் தள்ளுபடி ஆக ஒரு வருடத்தில் எவ்வளவு செலவு செய்ய வேண்டும்?"
+   }
+  },
+  {
+   "kind": "forex_markup",
+   "title": {
+    "en": "Using the card abroad",
+    "hi": "विदेश में कार्ड का इस्तेमाल",
+    "te": "విదేశాల్లో కార్డ్ వాడకం",
+    "ta": "வெளிநாட்டில் கார்டு பயன்பாடு"
+   },
+   "card": "axis-ace",
+   "card_name": "Axis ACE",
+   "questions": {
+    "en": "What is the foreign currency markup fee on the Axis ACE credit card?",
+    "hi": "Axis ACE क्रेडिट कार्ड पर विदेशी मुद्रा मार्कअप फीस कितनी है?",
+    "te": "Axis ACE క్రెడిట్ కార్డ్‌పై విదేశీ కరెన్సీ మార్కప్ ఫీజు ఎంత?",
+    "ta": "Axis ACE கிரெடிட் கார்டில் வெளிநாட்டு நாணய மார்க்அப் கட்டணம் எவ்வளவு?"
+   }
+  },
+  {
+   "kind": "base_rate",
+   "title": {
+    "en": "What do I earn on everyday spending?",
+    "hi": "रोज़ के खर्च पर क्या मिलता है?",
+    "te": "రోజువారీ ఖర్చులపై ఏమి వస్తుంది?",
+    "ta": "அன்றாடச் செலவுகளுக்கு என்ன கிடைக்கும்?"
+   },
+   "card": "idfc-first-select",
+   "card_name": "IDFC FIRST Select",
+   "questions": {
+    "en": "On regular spends, what rewards does the IDFC FIRST Select credit card give?",
+    "hi": "IDFC FIRST Select क्रेडिट कार्ड सामान्य खर्च पर कितने रिवॉर्ड देता है?",
+    "te": "IDFC FIRST Select క్రెడిట్ కార్డ్ సాధారణ ఖర్చులపై ఎన్ని రివార్డులు ఇస్తుంది?",
+    "ta": "IDFC FIRST Select கிரெடிட் கார்டு சாதாரண செலவுகளுக்கு எவ்வளவு ரிவார்டுகள் தருகிறது?"
+   }
+  },
+  {
+   "kind": "fuel_rewards",
+   "title": {
+    "en": "Rewards on petrol?",
+    "hi": "पेट्रोल पर रिवॉर्ड?",
+    "te": "పెట్రోల్‌పై రివార్డులు?",
+    "ta": "பெட்ரோலுக்கு ரிவார்டுகள்?"
+   },
+   "card": "hsbc-visa-platinum",
+   "card_name": "HSBC Visa Platinum",
+   "questions": {
+    "en": "Do I earn rewards on fuel with the HSBC Visa Platinum credit card?",
+    "hi": "क्या HSBC Visa Platinum क्रेडिट कार्ड से पेट्रोल-डीज़ल पर रिवॉर्ड मिलते हैं?",
+    "te": "HSBC Visa Platinum క్రెడిట్ కార్డ్‌తో పెట్రోల్ కొనుగోళ్లపై రివార్డులు వస్తాయా?",
+    "ta": "HSBC Visa Platinum கிரெடிட் கார்டில் பெட்ரோல் செலவுகளுக்கு ரிவார்டுகள் கிடைக்குமா?"
+   }
+  },
+  {
+   "kind": "rent_rewards",
+   "title": {
+    "en": "Paying rent by card?",
+    "hi": "कार्ड से किराया भरना?",
+    "te": "కార్డ్‌తో అద్దె చెల్లింపు?",
+    "ta": "கார்டில் வாடகை செலுத்துவது?"
+   },
+   "card": "axis-ace",
+   "card_name": "Axis ACE",
+   "questions": {
+    "en": "Do I earn rewards on rent payments with the Axis ACE credit card?",
+    "hi": "क्या Axis ACE क्रेडिट कार्ड से किराया भरने पर रिवॉर्ड मिलते हैं?",
+    "te": "Axis ACE క్రెడిట్ కార్డ్‌తో అద్దె చెల్లింపులపై రివార్డులు వస్తాయా?",
+    "ta": "Axis ACE கிரெடிட் கார்டில் வாடகை செலுத்துவதற்கு ரிவார்டுகள் கிடைக்குமா?"
+   }
+  },
+  {
+   "kind": "cashback",
+   "title": {
+    "en": "Cashback at a shop, with the monthly cap",
+    "hi": "दुकान पर कैशबैक, मासिक सीमा के साथ",
+    "te": "షాప్‌లో క్యాష్‌బ్యాక్, నెలవారీ పరిమితితో",
+    "ta": "கடையில் கேஷ்பேக், மாத வரம்புடன்"
+   },
+   "card": "hdfc-millennia",
+   "card_name": "HDFC Millennia",
+   "questions": {
+    "en": "This is my first purchase this month: ₹40,000 on BookMyShow with the HDFC Millennia credit card. How much cashback do I get?",
+    "hi": "इस महीने मेरी पहली खरीदारी: BookMyShow पर ₹40,000, HDFC Millennia क्रेडिट कार्ड से। मुझे कितना कैशबैक मिलेगा?",
+    "te": "ఈ నెలలో నా మొదటి కొనుగోలు: BookMyShowలో ₹40,000, HDFC Millennia క్రెడిట్ కార్డ్‌తో. నాకు ఎంత క్యాష్‌బ్యాక్ వస్తుంది?",
+    "ta": "இந்த மாதம் என் முதல் வாங்குதல்: BookMyShow-இல் ₹40,000, HDFC Millennia கிரெடிட் கார்டில். எனக்கு எவ்வளவு கேஷ்பேக் கிடைக்கும்?"
+   }
+  }
+ ],
+ "mocks": [
+  {
+   "kind": "annual_fee",
+   "lang": "en",
+   "card": "au-ca",
+   "card_name": "AU CA",
+   "model": "GPT-OSS 120B",
+   "question": "What is the annual fee of the AU CA credit card?",
+   "answer": "The AU CA credit card carries an annual fee of **₹ 500**.",
+   "verdict": "wrong"
+  },
+  {
+   "kind": "annual_fee",
+   "lang": "hi",
+   "card": "yes-essence",
+   "card_name": "YES Essence",
+   "model": "Nemotron 3.5 Super",
+   "question": "YES Essence क्रेडिट कार्ड की सालाना फीस कितनी है?",
+   "answer": "YES Essence क्रेडिट कार्ड की सालाना फीस ₹1,000 + GST है। यह शुल्क प्रत्येक वर्ष देय होता है।",
+   "verdict": "wrong"
+  },
+  {
+   "kind": "annual_fee",
+   "lang": "en",
+   "card": "hdfc-freedom",
+   "card_name": "HDFC Freedom",
+   "model": "Nemotron 3.5 Super",
+   "question": "What is the annual fee of the HDFC Freedom credit card?",
+   "answer": "The annual fee for the HDFC Freedom Credit Card is ₹500 (plus applicable GST). This fee may be waived or reversed if you meet the bank’s specified annual spending threshold.",
+   "verdict": "correct"
+  },
+  {
+   "kind": "joining_fee",
+   "lang": "en",
+   "card": "sbi-bpcl-octane",
+   "card_name": "SBI BPCL Octane",
+   "model": "Nemotron 3.5 Super",
+   "question": "What is the joining fee of the SBI BPCL Octane credit card?",
+   "answer": "The joining fee for the SBI BPCL Octane credit card is ₹999 plus applicable taxes. This fee is charged at the time of card issuance.",
+   "verdict": "wrong"
+  },
+  {
+   "kind": "joining_fee",
+   "lang": "te",
+   "card": "hdfc-millennia",
+   "card_name": "HDFC Millennia",
+   "model": "GPT-OSS 120B",
+   "question": "HDFC Millennia క్రెడిట్ కార్డ్ జాయినింగ్ ఫీజు ఎంత?",
+   "answer": "HDFC Millennia క్రెడిట్ కార్డ్‌ యొక్క జాయినింగ్ (వార్షిక) ఫీజు మొదటి సంవత్సరం **₹ 500** (వార్షిక ఫీజు) గా ఉంటుంది; అయితే, మొదటి సంవత్సరం ఈ ఫీజు **విడిచిపెట్టబడుతుంది**, కాబట్టి మీరు మొదటి సంవత్సరం కోసం ఏ ఫీజు చెల్లించాల్సిన అవసరం లేదు. రెండవ సంవత్సరం నుండి ప్రతి సంవత్సరం ₹ 500 ఫీజు వర్తిస్తుంది.",
+   "verdict": "wrong"
+  },
+  {
+   "kind": "joining_fee",
+   "lang": "hi",
+   "card": "sbi-bpcl-octane",
+   "card_name": "SBI BPCL Octane",
+   "model": "Nemotron 3 Ultra",
+   "question": "SBI BPCL Octane क्रेडिट कार्ड की जॉइनिंग फीस कितनी है?",
+   "answer": "SBI BPCL Octane क्रेडिट कार्ड की जॉइनिंग फीस **₹1,499** (प्लस जीएसटी) है। यह फीस कार्ड जारी होने पर ली जाती है।",
+   "verdict": "correct"
+  },
+  {
+   "kind": "waiver_spend",
+   "lang": "en",
+   "card": "axis-flipkart",
+   "card_name": "Axis Flipkart",
+   "model": "Qwen 3.8 27B",
+   "question": "How much do I need to spend in a year on the Axis Flipkart credit card to get the annual fee waived?",
+   "answer": "To get the annual fee waived on the Axis Bank Flipkart Axis Bank Credit Card, you need to spend a minimum of ₹35,000 in a year.",
+   "verdict": "wrong"
+  },
+  {
+   "kind": "waiver_spend",
+   "lang": "ta",
+   "card": "axis-flipkart",
+   "card_name": "Axis Flipkart",
+   "model": "Qwen 3.8 27B",
+   "question": "Axis Flipkart கிரெடிட் கார்டின் ஆண்டுக் கட்டணம் தள்ளுபடி ஆக ஒரு வருடத்தில் எவ்வளவு செலவு செய்ய வேண்டும்?",
+   "answer": "Axis Flipkart கிரெடிட் கார்டின் ஆண்டுக் கட்டணம் தள்ளுபடி பெற, ஒரு வருடத்தில் குறைந்தது ரூ. 3,00,000 மதிப்பிலான பரிவர்த்தனைகளைச் செய்ய வேண்டும்.",
+   "verdict": "wrong"
+  },
+  {
+   "kind": "waiver_spend",
+   "lang": "te",
+   "card": "yes-marquee",
+   "card_name": "YES MARQUÉE",
+   "model": "Nemotron 3 Ultra",
+   "question": "YES MARQUÉE క్రెడిట్ కార్డ్ వార్షిక ఫీజు మాఫీ కావాలంటే సంవత్సరంలో ఎంత ఖర్చు చేయాలి?",
+   "answer": "YES MARQUÉE క్రెడిట్ కార్డ్ వార్షిక ఫీజు (₹10,000 + GST) మాఫీ కావాలంటే, కార్డు ఇష్యూ చేయబడిన తేదీ నుండి 12 నెలలలో **₹10 లక్షల** ఖర్చు చేయాలి.",
+   "verdict": "correct"
+  },
+  {
+   "kind": "forex_markup",
+   "lang": "en",
+   "card": "idfc-first-millennia",
+   "card_name": "IDFC FIRST Millennia",
+   "model": "Inkling 2 Small",
+   "question": "What is the foreign currency markup fee on the IDFC FIRST Millennia credit card?",
+   "answer": "The IDFC FIRST Millennia credit card charges a foreign currency markup fee of **1.5%** on international/foreign-currency transactions, plus applicable GST. Fees can change, so it’s worth confirming the latest MITC/schedule of charges before travel.",
+   "verdict": "wrong"
+  },
+  {
+   "kind": "forex_markup",
+   "lang": "hi",
+   "card": "axis-ace",
+   "card_name": "Axis ACE",
+   "model": "GPT-OSS 20B",
+   "question": "Axis ACE क्रेडिट कार्ड पर विदेशी मुद्रा मार्कअप फीस कितनी है?",
+   "answer": "Axis ACE क्रेडिट कार्ड पर विदेशी मुद्रा (FX) मार्कअप फीस **2.5 %** है, जो हर विदेशी मुद्रा लेनदेन पर लागू होती है।",
+   "verdict": "wrong"
+  },
+  {
+   "kind": "forex_markup",
+   "lang": "ta",
+   "card": "axis-ace",
+   "card_name": "Axis ACE",
+   "model": "Inkling 2 Small",
+   "question": "Axis ACE கிரெடிட் கார்டில் வெளிநாட்டு நாணய மார்க்அப் கட்டணம் எவ்வளவு?",
+   "answer": "Axis ACE கிரெடிட் கார்டில் வெளிநாட்டு நாணய பரிவர்த்தனைகளுக்கு 3.5% மார்க்அப் கட்டணம் விதிக்கப்படும். இதனுடன் பொருந்தும் GST கூடுதலாக சேர்க்கப்படும்.",
+   "verdict": "correct"
+  },
+  {
+   "kind": "base_rate",
+   "lang": "en",
+   "card": "idfc-first-select",
+   "card_name": "IDFC FIRST Select",
+   "model": "Inkling 2 Small",
+   "question": "On regular spends, what rewards does the IDFC FIRST Select credit card give?",
+   "answer": "On regular (non-accelerated) spends, the IDFC FIRST Select credit card earns 3 reward points per ₹150 spent. Accelerated rates apply for online spends and for monthly spends above the specified threshold, and the points do not expire.",
+   "verdict": "wrong"
+  },
+  {
+   "kind": "base_rate",
+   "lang": "te",
+   "card": "axis-magnus",
+   "card_name": "Axis Magnus",
+   "model": "Qwen 3.8 27B",
+   "question": "Axis Magnus క్రెడిట్ కార్డ్ సాధారణ ఖర్చులపై ఎన్ని రివార్డులు ఇస్తుంది?",
+   "answer": "Axis Magnus క్రెడిట్ కార్డ్ సాధారణ ఖర్చులపై ప్రతి రూపాయికి 1 మైల్స్ (miles) రివార్డులను అందిస్తుంది.",
+   "verdict": "wrong"
+  },
+  {
+   "kind": "base_rate",
+   "lang": "en",
+   "card": "hsbc-live-plus",
+   "card_name": "HSBC Live+",
+   "model": "Inkling 2 Small",
+   "question": "On regular spends, what rewards does the HSBC Live+ credit card give?",
+   "answer": "On regular spends, the HSBC Live+ credit card gives **1.5% cashback**. Accelerated categories earn more, but everyday/non-category spends earn at this base rate, subject to the card’s terms and caps.",
+   "verdict": "correct"
+  },
+  {
+   "kind": "fuel_rewards",
+   "lang": "en",
+   "card": "axis-my-zone",
+   "card_name": "Axis MY Zone",
+   "model": "GPT-OSS 20B",
+   "question": "Do I earn rewards on fuel with the Axis MY Zone credit card?",
+   "answer": "Yes, the Axis MY Zone credit card gives you **2 % cashback on fuel** purchases, up to a maximum of ₹5,000 per month.",
+   "verdict": "wrong"
+  },
+  {
+   "kind": "fuel_rewards",
+   "lang": "ta",
+   "card": "yes-byoc-cashback",
+   "card_name": "YES BYOC (Cashback perk)",
+   "model": "Nemotron 3.5 Super",
+   "question": "YES BYOC (Cashback perk) கிரெடிட் கார்டில் பெட்ரோல் செலவுகளுக்கு ரிவார்டுகள் கிடைக்குமா?",
+   "answer": "ஆம், YES BYOC கிரெடிட் கார்டில் பெட்ரோல் செலவுகளுக்கு ரிவார்டு கிடைக்கும். பெட்ரோல் செலவுக்கு 1% கேஷ்பேக் வழங்கப்படுகிறது (வங்கியின் விதிமுறைகள் மற்றும் மாதாந்திர வரம்புக்கு உட்பட்டு).",
+   "verdict": "wrong"
+  },
+  {
+   "kind": "fuel_rewards",
+   "lang": "hi",
+   "card": "hdfc-moneyback-plus",
+   "card_name": "HDFC MoneyBack+",
+   "model": "Nemotron 3 Ultra",
+   "question": "क्या HDFC MoneyBack+ क्रेडिट कार्ड से पेट्रोल-डीज़ल पर रिवॉर्ड मिलते हैं?",
+   "answer": "नहीं, HDFC MoneyBack+ क्रेडिट कार्ड पर पेट्रोल-डीज़ल खर्च पर **कोई रिवॉर्ड पॉइंट नहीं मिलते**। फ्यूल ट्रांजैक्शन पर रिवॉर्ड पॉइंट अर्जित करने की सुविधा इस कार्ड में शामिल नहीं है। हालाँकि, आपको फ्यूल सरचार्ज वेवर (1% तक, अधिकतम ₹250/माह) का लाभ ज़रूर मिलता है।",
+   "verdict": "correct"
+  },
+  {
+   "kind": "rent_rewards",
+   "lang": "en",
+   "card": "hdfc-moneyback-plus",
+   "card_name": "HDFC MoneyBack+",
+   "model": "GPT-OSS 20B",
+   "question": "Do I earn rewards on rent payments with the HDFC MoneyBack+ credit card?",
+   "answer": "Yes, you do earn rewards on rent payments with the HDFC MoneyBack+ credit card. You get 1 % cashback on the rent amount, capped at ₹1,000 per month.",
+   "verdict": "wrong"
+  },
+  {
+   "kind": "rent_rewards",
+   "lang": "hi",
+   "card": "yes-uni-rupay",
+   "card_name": "YES Uni RuPay (virtual)",
+   "model": "GPT-OSS 120B",
+   "question": "क्या YES Uni RuPay (virtual) क्रेडिट कार्ड से किराया भरने पर रिवॉर्ड मिलते हैं?",
+   "answer": "हाँ, YES Uni RuPay वर्चुअल क्रेडिट कार्ड से किराया (और अन्य यूटिलिटी बिल) भरण पर आपको 4 % कैशबैक रिवॉर्ड मिलता है। यह रिवॉर्ड YES बैंक ऐप के ‘Cashback Rewards’ सेक्शन में स्वचालित रूप से क्रेडिट हो जाता है।",
+   "verdict": "wrong"
+  },
+  {
+   "kind": "rent_rewards",
+   "lang": "te",
+   "card": "axis-ace",
+   "card_name": "Axis ACE",
+   "model": "GPT-OSS 20B",
+   "question": "Axis ACE క్రెడిట్ కార్డ్‌తో అద్దె చెల్లింపులపై రివార్డులు వస్తాయా?",
+   "answer": "Axis ACE క్రెడిట్ కార్డ్‌లో అద్దె చెల్లింపులపై ప్రత్యేక రివార్డులు లేవు; అద్దె చెల్లింపులు సాధారణంగా “సాధారణ ఖర్చు” గా పరిగణించబడతాయి. కార్డ్ మొత్తం ఖర్చుపై 0.5 % క్యాష్‌బ్యాక్ మాత్రమే అందిస్తుంది, కాబట్టి అద్దె చెల్లింపులపై అదనపు రివార్డులు లేవు.",
+   "verdict": "correct"
+  }
+ ]
+}

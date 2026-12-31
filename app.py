@@ -4,7 +4,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import cardtruth as ct
 
 ROOT = pathlib.Path(__file__).parent
-MODELS = ct.MODELS
+MODELS = sorted(ct.MODELS, key=lambda m: not m.startswith('nvidia:'))   # NVIDIA first: no daily cap, so the demo's default never hits one
 LIMIT, WINDOW = int(os.environ.get('CARDTRUTH_LIMIT', 20)), 600   # model calls per visitor per 10 minutes
 _hits, _lock = {}, threading.Lock()
 CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
@@ -51,6 +51,8 @@ class H(BaseHTTPRequestHandler):
             cards = json.loads(ct.FACTS.read_text())
             return self.send(200, {'models': MODELS, 'cards': sorted(
                 ({'id': k, 'name': v['name']} for k, v in cards.items() if v['facts']), key=lambda c: c['name'])})
+        if self.path == '/api/scenarios':
+            return self.send(200, json.loads(ct.SCENARIOS.read_text()) if ct.SCENARIOS.exists() else {'asked': [], 'mocks': []})
         if self.path == '/api/results':
             f = ROOT / 'results/summary.json'
             return self.send(200, json.loads(f.read_text()) if f.exists() else {})

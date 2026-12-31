@@ -74,6 +74,12 @@ comparison is plain code anyone can rerun.
 2. **A checker (the verifier).** Paste what any chatbot told you, in any of the four languages, or ask a model live.
    Every ₹, % and yes/no claim is marked **supported**, **contradicted** (with the bank's figure and link) or
    **unverified**. Nothing without a source is shown as true.
+3. **Guided topics, for people who don't know what to ask.** Eight common questions (yearly fee, joining fee, fee
+   waiver, use abroad, everyday rewards, petrol, rent, cashback with a cap), each with the most-asked wording in the
+   chosen language and real wrong and right chatbot answers from the benchmark. Tap **Check this answer** to see a
+   mistake caught, or **Ask a model this** to try it live. Below them: **Or try your own.**
+
+   <img src="docs/img/guide.png" alt="Guided topics: eight question chips, the most-asked question for the chosen topic, and three real chatbot answers, each with a Check this answer button" width="640">
 
 | Check an answer | Register of errors |
 |---|---|
@@ -127,6 +133,7 @@ Run of 31 Dec 2026, temperature 0, 46 facts × 4 languages per model.
 
 ```mermaid
 flowchart LR
+  S[Not sure what to ask?<br/>Pick a topic: its most-asked question<br/>and real chatbot answers] --> C
   A[Card holder gets an answer<br/>from any chatbot] --> B[Opens CardTruth,<br/>picks the card or lets it spot the name]
   B --> C[Pastes the answer<br/>in any of 4 languages]
   C --> D[Each ₹, % and yes/no claim<br/>is read out of the text]
@@ -143,13 +150,14 @@ The **Ask a model live** tab does the same for a question you type, and **Regist
 ```
 cardtruth/
 ├── cardtruth.py            benchmark, grader, fixes, checker, statistics, report (one file, stdlib only)
-├── app.py                  web server: /api/check, /api/ask, /api/results, /healthz; rate limit, headers
+├── app.py                  web server: /api/check, /api/ask, /api/results, /api/scenarios, /healthz; rate limit, headers
 ├── static/index.html       the whole interface: HTML, CSS, JS; EN/HI/TE/TA
 ├── data/
 │   ├── facts.json          67 cards → 352 facts, each with source URL and date checked
 │   ├── questions.jsonl     1,416 questions (8 types × 4 languages)
 │   ├── recent.jsonl        11 rules the banks changed in 2026, with the bank's notice
-│   └── frontier_questions.json   the 24 questions typed into ChatGPT and Gemini
+│   ├── frontier_questions.json   the 24 questions typed into ChatGPT and Gemini
+│   └── scenarios.json      guided topics: most-asked question per type, 21 real chatbot answers to check
 ├── results/
 │   ├── answers.jsonl       every model answer (baseline)
 │   ├── grounded.jsonl      Fix 1 answers          rag.jsonl        Fix 2 answers
@@ -202,6 +210,7 @@ flowchart TB
 | `compare()` | correct / wrong / no_answer; GST-inclusive fees, points per ₹100, 1% tolerance |
 | `fact_sheet()`, `ask_grounded()` | Fix 1: the card's facts with sources in the system prompt |
 | `excerpts()`, `ask_page()` | Fix 2: top windows of the bank's captured pages by keyword overlap, nothing we wrote |
+| `build_scenarios()` | Guided topics: one question per type in 4 languages, and real wrong and right benchmark answers, picked by hash |
 | `check_text()` | The checker: claims with quotes → compare → supported / contradicted / unverified |
 | `graded()`, `grade()` | Merge verdicts and reviewed corrections into answers |
 | `wilson()`, `two_prop_p()`, `kappa()` | 95% intervals, language-gap tests, grader agreement |
@@ -214,6 +223,7 @@ flowchart TB
 | GET | `/healthz` | Health check |
 | GET | `/api/cards` | Card list for the picker |
 | GET | `/api/results` | `summary.json` |
+| GET | `/api/scenarios` | Guided topics and mock answers (`data/scenarios.json`) |
 | POST | `/api/check` | `{card, text}` → claims with verdicts, the bank's figures and links |
 | POST | `/api/ask` | `{card, question, model}` → a live answer, checked |
 
@@ -308,6 +318,7 @@ python tests/test_cardtruth.py           # offline tests, no key
 python cardtruth.py report               # regrade everything from the stored answers: no key, no cost
 python cardtruth.py job <model>          # run one model; paces itself to free-tier limits
 python cardtruth.py finish               # grade, checker catch-rate, report, audit sheet
+python cardtruth.py scenarios            # rebuild the guided topics from graded answers
 ```
 
 Keys can also go in `~/.config/cardtruth/nvidia_key` and `groq_key`.

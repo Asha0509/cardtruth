@@ -57,6 +57,20 @@ input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--i
 .go:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--sindoor)}
 .go:disabled{opacity:.55;cursor:progress}
 .examples{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.guide{margin:4px 0 22px;padding:14px 16px 6px;border:1px dashed #B9AE95;border-radius:6px;background:rgba(234,227,211,.35)}
+.guide h3,.own{font:600 18px/1.3 var(--serif);margin:0 0 10px}
+.topics{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.topics button{font:13px var(--sans);background:var(--khadi);border:1px solid #B9AE95;border-radius:999px;padding:5px 12px;cursor:pointer;color:var(--kajal)}
+.topics button.on{background:var(--kajal);color:var(--khadi);border-color:var(--kajal)}
+.tq{margin:0 0 12px}.tq p{margin:4px 0 8px;font-size:16px}
+.mocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 12px}
+.mock{background:var(--khadi);border:1px solid #DCD3BF;border-radius:6px;padding:10px 12px;display:flex;flex-direction:column}
+.mock .q{font-size:13px;color:var(--ink2);margin:4px 0}
+.mock blockquote{margin:4px 0 10px;padding-left:9px;border-left:3px solid var(--margin);font-size:14px;flex:1}
+.k{font:600 11px var(--mono);letter-spacing:.06em;color:var(--ink2);text-transform:uppercase}
+.mini{align-self:flex-start;font:600 13px var(--sans);background:transparent;color:var(--kajal);border:1px solid var(--kajal);border-radius:3px;padding:5px 10px;cursor:pointer}
+.mini:hover{background:var(--kajal);color:var(--khadi)}
+@media (max-width:720px){.mocks{grid-template-columns:1fr}}
 .examples button{font:13px var(--sans);background:var(--khadi2);border:1px dashed #B9AE95;border-radius:999px;padding:4px 12px;cursor:pointer;color:var(--ink2)}
 
 /* result */
@@ -140,6 +154,12 @@ table.ledger{width:100%;border-collapse:collapse;margin-top:6px}
   <section id="check" class="page">
     <h2 data-t="h1">What did the chatbot tell you?</h2>
     <p class="sub" data-t="s1">Paste the answer in any language. We mark each fee, rate and yes/no against the bank's own figure.</p>
+    <div class="guide">
+      <h3 data-t="g_h">Not sure what to ask? Pick a topic</h3>
+      <div class="topics" id="topics"></div>
+      <div id="topic"></div>
+    </div>
+    <h3 class="own" data-t="g_own">Or try your own</h3>
     <label for="text" data-t="l_answer">Chatbot answer</label>
     <textarea id="text" placeholder="e.g. The HDFC Millennia card has an annual fee of ₹500 and a forex markup of 2%…"></textarea>
     <div class="examples"><button data-ex="0">HDFC Millennia, English</button><button data-ex="1">SBI Cashback, हिन्दी</button><button data-ex="2">Axis ACE, తెలుగు</button></div>
@@ -176,22 +196,23 @@ table.ledger{width:100%;border-collapse:collapse;margin-top:6px}
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const I18N = {
-  hi:{tagline:'AI चैटबॉट क्रेडिट कार्ड के सवालों का जवाब पूरे भरोसे से देते हैं। हम हर ₹ और % को बैंक के अपने पेज से मिलाते हैं।',tab1:'जवाब जाँचें',tab2:'मॉडल से पूछें',tab3:'गलतियों का रजिस्टर',
+  hi:{g_nomock:'चेकर फीस, फॉरेक्स और रिवॉर्ड नियम पढ़ता है। मासिक सीमा वाला कैशबैक बेंचमार्क में जाँचा जाता है: मॉडल से पूछें।',g_h:'क्या पूछें, पता नहीं? एक विषय चुनें',g_own:'या खुद आज़माएँ',g_most:'सबसे ज़्यादा पूछा गया',g_askthis:'यह मॉडल से पूछें →',g_mock:'हमारे टेस्ट से चैटबॉट के असली जवाब। सही या गलत?',g_checkthis:'यह जवाब जाँचें',g_hint:'{m} का असली जवाब। सही या गलत? नीचे बटन दबाएँ।',tagline:'AI चैटबॉट क्रेडिट कार्ड के सवालों का जवाब पूरे भरोसे से देते हैं। हम हर ₹ और % को बैंक के अपने पेज से मिलाते हैं।',tab1:'जवाब जाँचें',tab2:'मॉडल से पूछें',tab3:'गलतियों का रजिस्टर',
       h1:'चैटबॉट ने आपको क्या बताया?',s1:'किसी भी भाषा में जवाब चिपकाएँ। हम हर फीस, दर और हाँ/ना को बैंक के आँकड़े से मिलाते हैं।',l_answer:'चैटबॉट का जवाब',l_card:'कार्ड',b_check:'बैंक से जाँचें',
       h2:'मॉडल से पूछें, फिर जाँचें',s2:'मॉडल चैटबॉट की तरह जवाब देता है। फिर CardTruth हर आँकड़ा जाँचता है।',l_model:'मॉडल',l_q:'सवाल',b_ask:'पूछें और जाँचें',h3:'गलतियों का रजिस्टर',s3:'हर मॉडल ने कितनी बार ऐसा आँकड़ा बताया जिसे बैंक का पेज गलत कहता है।',
       supported:'सही',contradicted:'गलत',unverified:'अपुष्ट'},
-  te:{tagline:'AI చాట్‌బాట్‌లు క్రెడిట్ కార్డ్ ప్రశ్నలకు నమ్మకంగా జవాబిస్తాయి. ప్రతి ₹, % ని బ్యాంక్ పేజీతో మేము సరిచూస్తాం.',tab1:'జవాబు తనిఖీ',tab2:'మోడల్‌ను అడగండి',tab3:'తప్పుల రిజిస్టర్',
+  te:{g_nomock:'చెకర్ ఫీజులు, ఫారెక్స్, రివార్డ్ నియమాలను చదువుతుంది. నెలవారీ పరిమితితో క్యాష్‌బ్యాక్‌ను బెంచ్‌మార్క్‌లో పరీక్షిస్తాం: మోడల్‌ను అడగండి.',g_h:'ఏమి అడగాలో తెలియదా? ఒక అంశం ఎంచుకోండి',g_own:'లేదా మీరే ప్రయత్నించండి',g_most:'ఎక్కువగా అడిగేది',g_askthis:'ఇది మోడల్‌ను అడగండి →',g_mock:'మా పరీక్షలోని చాట్‌బాట్ నిజమైన జవాబులు. సరైనదా, తప్పా?',g_checkthis:'ఈ జవాబు తనిఖీ చేయండి',g_hint:'{m} ఇచ్చిన నిజమైన జవాబు. సరైనదా, తప్పా? కింది బటన్ నొక్కండి.',tagline:'AI చాట్‌బాట్‌లు క్రెడిట్ కార్డ్ ప్రశ్నలకు నమ్మకంగా జవాబిస్తాయి. ప్రతి ₹, % ని బ్యాంక్ పేజీతో మేము సరిచూస్తాం.',tab1:'జవాబు తనిఖీ',tab2:'మోడల్‌ను అడగండి',tab3:'తప్పుల రిజిస్టర్',
       h1:'చాట్‌బాట్ మీకు ఏం చెప్పింది?',s1:'ఏ భాషలోనైనా జవాబు అతికించండి. ప్రతి ఫీజు, రేటు, అవును/కాదు ని బ్యాంక్ లెక్కతో సరిచూస్తాం.',l_answer:'చాట్‌బాట్ జవాబు',l_card:'కార్డ్',b_check:'బ్యాంక్‌తో తనిఖీ చేయండి',
       h2:'మోడల్‌ను అడిగి, తనిఖీ చేయండి',s2:'మోడల్ చాట్‌బాట్ లాగా జవాబిస్తుంది. తర్వాత CardTruth ప్రతి సంఖ్యను తనిఖీ చేస్తుంది.',l_model:'మోడల్',l_q:'ప్రశ్న',b_ask:'అడిగి తనిఖీ చేయండి',h3:'తప్పుల రిజిస్టర్',s3:'బ్యాంక్ పేజీ ఖండించే సంఖ్యను ప్రతి మోడల్ ఎంత తరచుగా చెప్పింది.',
       supported:'సరైనది',contradicted:'తప్పు',unverified:'ధృవీకరించలేదు'},
-  ta:{tagline:'AI சாட்பாட்கள் கிரெடிட் கார்டு கேள்விகளுக்கு உறுதியாகப் பதில் சொல்கின்றன. ஒவ்வொரு ₹, % ஐயும் வங்கியின் பக்கத்துடன் சரிபார்க்கிறோம்.',tab1:'பதிலைச் சரிபார்',tab2:'மாடலிடம் கேள்',tab3:'பிழைப் பதிவேடு',
+  ta:{g_nomock:'சரிபார்ப்பி கட்டணங்கள், ஃபாரெக்ஸ், ரிவார்டு விதிகளைப் படிக்கும். மாத வரம்புடன் கேஷ்பேக் பெஞ்ச்மார்க்கில் சோதிக்கப்படுகிறது: மாடலிடம் கேளுங்கள்.',g_h:'என்ன கேட்பது எனத் தெரியவில்லையா? ஒரு தலைப்பைத் தேர்ந்தெடுங்கள்',g_own:'அல்லது நீங்களே முயலுங்கள்',g_most:'அதிகம் கேட்கப்படுவது',g_askthis:'இதை மாடலிடம் கேள் →',g_mock:'எங்கள் சோதனையில் சாட்பாட்களின் உண்மையான பதில்கள். சரியா, தவறா?',g_checkthis:'இந்தப் பதிலைச் சரிபார்',g_hint:'{m} தந்த உண்மையான பதில். சரியா, தவறா? கீழே உள்ள பொத்தானை அழுத்துங்கள்.',tagline:'AI சாட்பாட்கள் கிரெடிட் கார்டு கேள்விகளுக்கு உறுதியாகப் பதில் சொல்கின்றன. ஒவ்வொரு ₹, % ஐயும் வங்கியின் பக்கத்துடன் சரிபார்க்கிறோம்.',tab1:'பதிலைச் சரிபார்',tab2:'மாடலிடம் கேள்',tab3:'பிழைப் பதிவேடு',
       h1:'சாட்பாட் உங்களிடம் என்ன சொன்னது?',s1:'எந்த மொழியிலும் பதிலை ஒட்டுங்கள். ஒவ்வொரு கட்டணம், விகிதம், ஆம்/இல்லை வங்கியின் எண்ணுடன் ஒப்பிடப்படும்.',l_answer:'சாட்பாட் பதில்',l_card:'கார்டு',b_check:'வங்கியுடன் சரிபார்',
       h2:'மாடலிடம் கேட்டு, சரிபார்',s2:'மாடல் சாட்பாட் போலப் பதில் சொல்லும். பிறகு CardTruth ஒவ்வொரு எண்ணையும் சரிபார்க்கும்.',l_model:'மாடல்',l_q:'கேள்வி',b_ask:'கேட்டுச் சரிபார்',h3:'பிழைப் பதிவேடு',s3:'வங்கியின் பக்கம் மறுக்கும் எண்ணை ஒவ்வொரு மாடலும் எத்தனை முறை சொன்னது.',
       supported:'சரி',contradicted:'தவறு',unverified:'உறுதியில்லை'}};
-const EN = {}; $$('[data-t]').forEach(e => EN[e.dataset.t] = e.textContent); Object.assign(EN, {supported:'Supported', contradicted:'Contradicted', unverified:'Unverified'});
+const EN = {}; $$('[data-t]').forEach(e => EN[e.dataset.t] = e.textContent); Object.assign(EN, {supported:'Supported', contradicted:'Contradicted', unverified:'Unverified', g_most:'Most asked', g_askthis:'Ask a model this →',
+  g_mock:'Real chatbot answers from our test. Right or wrong?', g_checkthis:'Check this answer', g_hint:'Real answer from {m}. Right or wrong? Press the button below.', g_nomock:'The checker reads fees, forex and reward rules. Cashback with a monthly cap is tested in the benchmark: ask a model and compare with the register of errors.'});
 let lang = 'en'; const t = k => (I18N[lang] || {})[k] || EN[k];
 $$('.langs button').forEach(b => b.onclick = () => { lang = b.dataset.l; document.documentElement.lang = lang;
-  $$('.langs button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); $$('[data-t]').forEach(e => e.textContent = t(e.dataset.t)); });
+  $$('.langs button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); $$('[data-t]').forEach(e => e.textContent = t(e.dataset.t)); renderGuide(); });
 $('#serial').textContent = 'Fact register · ' + new Date().toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'});
 
 $$('nav.tabs button').forEach(b => b.onclick = () => {
@@ -221,6 +242,27 @@ const EX = [
   ['Axis ACE క్రెడిట్ కార్డ్ వార్షిక ఫీజు ₹499. సాధారణ ఖర్చులపై 1.5% క్యాష్‌బ్యాక్ వస్తుంది. పెట్రోల్‌పై కూడా రివార్డులు వస్తాయి.', 'Axis ACE']];
 $$('[data-ex]').forEach(b => b.onclick = () => { const [x, c] = EX[b.dataset.ex]; $('#text').value = x; $('#card1').value = c; $('#hint1').textContent = ''; });
 $$('[data-q]').forEach(b => b.onclick = () => $('#question').value = b.dataset.q);
+
+// guided scenarios: pick a topic → its most-asked question (ask a model) and real chatbot answers (check them)
+const LANGNAME = {en:'English', hi:'हिन्दी', te:'తెలుగు', ta:'தமிழ்'};
+let SC = {asked: [], mocks: []}, topic = null;
+function renderGuide() {
+  $('#topics').innerHTML = SC.asked.map(a => `<button data-k="${a.kind}" class="${a.kind === topic ? 'on' : ''}">${esc(a.title[lang] || a.title.en)}</button>`).join('');
+  $$('#topics button').forEach(b => b.onclick = () => { topic = b.dataset.k; renderGuide(); });
+  const a = SC.asked.find(x => x.kind === topic);
+  if (!a) { $('#topic').innerHTML = ''; return; }
+  const q = a.questions[lang] || a.questions.en, ms = SC.mocks.filter(m => m.kind === topic);
+  $('#topic').innerHTML = `<div class="tq"><span class="k">${t('g_most')}</span><p>${esc(q)}</p><button class="mini" id="askThis">${t('g_askthis')}</button></div>
+    ${ms.length ? '' : `<p class="sub">${t('g_nomock')}</p>`}<span class="k" ${ms.length ? '' : 'hidden'}>${t('g_mock')}</span><div class="mocks">${ms.map((m, i) => `<div class="mock">
+      <span class="k">${esc(m.model)} · ${LANGNAME[m.lang]}</span><div class="q">${esc(m.question)}</div>
+      <blockquote>${esc(md(m.answer))}</blockquote><button class="mini" data-m="${i}">${t('g_checkthis')}</button></div>`).join('')}</div>`;
+  $('#askThis').onclick = () => { $('nav.tabs button[data-tab="ask"]').click(); $('#card2').value = a.card_name; $('#question').value = q;
+    $('#askBtn').scrollIntoView({behavior: 'smooth', block: 'center'}); $('#askBtn').focus({preventScroll: true}); };
+  $$('#topic [data-m]').forEach(b => b.onclick = () => { const m = ms[b.dataset.m];
+    $('#text').value = md(m.answer); $('#card1').value = m.card_name; $('#hint1').textContent = t('g_hint').replace('{m}', m.model);
+    $('#checkBtn').scrollIntoView({behavior: 'smooth', block: 'center'}); $('#checkBtn').focus({preventScroll: true}); });
+}
+fetch('/api/scenarios').then(r => r.json()).then(d => { SC = d; topic = (d.asked[0] || {}).kind; renderGuide(); });
 
 const LABEL = {annual_fee:'Annual fee', joining_fee:'Joining fee', waiver_spend:'Spend to waive the fee', forex_markup:'Forex markup',
   base_rate:'Rewards on regular spends', fuel_rewards:'Rewards on fuel', rent_rewards:'Rewards on rent'};

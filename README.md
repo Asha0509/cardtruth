@@ -31,8 +31,22 @@ GHCI 27 Hackathon · Human-Centered AI · Problem Statement 3: *Break the Machin
 | The checker on answers whose verdict we knew | caught **27 of 30** wrong; false alarm on **1 of 30** right |
 | ChatGPT and Gemini with web search, 24 questions each, typed by hand | **24 of 24** right each |
 
+## Demo video
+
+[![Watch the CardTruth demo (4:54)](docs/img/video/play.jpg)](https://github.com/Asha0509/cardtruth/blob/main/docs/CardTruth-demo.mp4)
+
+**[Watch the demo (4:54, MP4)](https://github.com/Asha0509/cardtruth/blob/main/docs/CardTruth-demo.mp4)**: the problem, the checker live in English and
+Hindi, the results, the two fixes and how the grading can be trusted. Narration is an AI voice (Indian English).
+
+| 1. Paste a chatbot's answer | 2. Every claim checked against the bank | 3. Not sure what to ask? Pick a topic |
+|---|---|---|
+| <img src="docs/img/video/1-paste.jpg" alt="An English chatbot answer about the HDFC Millennia card pasted into CardTruth; the card name is spotted"> | <img src="docs/img/video/2-verdicts.jpg" alt="Three claims marked contradicted, each with the bank's figure, source link and date checked"> | <img src="docs/img/video/3-topics.jpg" alt="Guided topics in Hindi: the most-asked question about using the card abroad and three real chatbot answers"> |
+| **4. A real Hindi answer, caught** | **5. Register of errors in the app** | **6. Results by model and language** |
+| <img src="docs/img/video/4-hindi-check.jpg" alt="A Hindi answer claiming a 2.5% markup on the Axis ACE card, marked contradicted: the bank says 3.5%"> | <img src="docs/img/video/5-register.jpg" alt="Heat grid of how often each model was wrong in each language, live in the app"> | <img src="docs/img/video/6-results.jpg" alt="Slide: models got 46% of card facts wrong, by model and language, with 95% intervals"> |
+
 ## Table of contents
 
+- [Demo video](#demo-video)
 - [Problem statement](#problem-statement)
 - [Solution](#solution)
 - [Results](#results)
@@ -168,7 +182,7 @@ cardtruth/
 │   ├── summary.json, report.md, audit.csv, audit-notes.md
 │   └── cache/              every model call, keyed by a hash of the request
 ├── tests/test_cardtruth.py offline tests of grading, GST, number formats, statistics, kappa
-├── docs/img/               screenshots
+├── docs/                   CardTruth-demo.mp4 (the demo video); img/ screenshots and video stills
 └── Dockerfile
 ```
 

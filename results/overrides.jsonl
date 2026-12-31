@@ -1,0 +1,1 @@
+{"arm": "frontier", "model": "gemini-web", "id": "9e225a6150", "got": {"stated": true, "value": false}, "why": "Answer opens with இல்லை ('No') and says no cashback or rewards on rent; the grader read it as yes.", "reviewer": "Claude (AI assistant), 2026-12-31"}

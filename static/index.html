@@ -25,7 +25,7 @@ a{color:var(--indigo)}
 .cover{background:var(--kajal);color:var(--khadi);position:relative;overflow:hidden}
 .cover::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:repeating-linear-gradient(90deg,var(--sindoor) 0 18px,var(--haldi) 18px 36px,var(--neem) 36px 54px)}
 .cover .in{max-width:1080px;margin:0 auto;padding:26px 24px 30px;display:flex;gap:24px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
-.brand{font:800 44px/1 var(--serif);letter-spacing:-.02em}
+.brand{font:800 44px/1 var(--serif);letter-spacing:-.02em;margin:0}
 .brand i{font-style:normal;color:var(--kesar)}
 .tagline{margin:8px 0 0;color:#C9C3D6;max-width:560px}
 .serial{font:500 12px/1.6 var(--mono);color:#A9A2BB;text-align:right;text-transform:uppercase;letter-spacing:.08em}
@@ -102,6 +102,16 @@ table.ledger{width:100%;border-collapse:collapse;margin-top:6px}
 @media (max-width:720px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:110px repeat(4,1fr)}.cell small{display:none}}
 .legend{font-size:13px;color:var(--ink3);margin-top:10px}
 
+@media (max-width:720px){
+  .cover .in{padding:18px 18px 22px}.brand{font-size:34px}.tagline{font-size:14px}.serial{text-align:left}.langs{justify-content:flex-start}
+  main{padding:18px 12px 60px} nav.tabs button{padding:10px 8px 9px;font-size:14px}
+  .ledger thead{display:none}.ledger tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;border-bottom:1px solid var(--rule);padding:12px 0}
+  .ledger td{border:0;padding:2px 0}.ledger td:first-child{grid-column:1/-1}
+  .ledger td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font:600 10px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink3)}
+  .ledger td[data-l=Status]{grid-column:1/-1}
+  .grid{grid-template-columns:repeat(4,1fr)}.grid .m{grid-column:1/-1;margin-top:8px}.grid>div:first-child{display:none}.grid .h{font-size:9px}
+  .cell{padding:8px 6px;min-height:48px}.cell b{font-size:17px}.hero b{font-size:34px}
+}
 @keyframes draw{from{transform:scaleY(0)}}
 @keyframes stamp{0%{opacity:0;transform:scale(1.9) rotate(-14deg)}70%{opacity:1}100%{opacity:.95;transform:scale(1) rotate(-6deg)}}
 @keyframes strike{to{transform:rotate(-4deg) scaleX(1)}}
@@ -113,7 +123,7 @@ table.ledger{width:100%;border-collapse:collapse;margin-top:6px}
 </head>
 <body>
 <header class="cover"><div class="in">
-  <div><div class="brand">Card<i>Truth</i></div>
+  <div><h1 class="brand">Card<i>Truth</i></h1>
     <p class="tagline" data-t="tagline">AI chatbots answer credit-card questions with confidence. We check every ₹ and % against the bank's own page.</p></div>
   <div><div class="serial" id="serial">Fact register · No. 0001</div>
     <div class="langs" role="group" aria-label="Language">
@@ -122,16 +132,16 @@ table.ledger{width:100%;border-collapse:collapse;margin-top:6px}
 
 <main>
   <nav class="tabs" role="tablist">
-    <button role="tab" class="on" data-tab="check" data-t="tab1">Check an answer</button>
-    <button role="tab" data-tab="ask" data-t="tab2">Ask a model live</button>
-    <button role="tab" data-tab="results" data-t="tab3">Register of errors</button>
+    <button role="tab" aria-selected="true" class="on" data-tab="check" data-t="tab1">Check an answer</button>
+    <button role="tab" aria-selected="false" data-tab="ask" data-t="tab2">Ask a model live</button>
+    <button role="tab" aria-selected="false" data-tab="results" data-t="tab3">Register of errors</button>
   </nav>
 
   <section id="check" class="page">
     <h2 data-t="h1">What did the chatbot tell you?</h2>
     <p class="sub" data-t="s1">Paste the answer in any language. We mark each fee, rate and yes/no against the bank's own figure.</p>
     <label for="text" data-t="l_answer">Chatbot answer</label>
-    <textarea id="text" placeholder="The HDFC Millennia card has an annual fee of ₹500 and a forex markup of 2%. You also earn rewards on fuel."></textarea>
+    <textarea id="text" placeholder="e.g. The HDFC Millennia card has an annual fee of ₹500 and a forex markup of 2%…"></textarea>
     <div class="examples"><button data-ex="0">HDFC Millennia, English</button><button data-ex="1">SBI Cashback, हिन्दी</button><button data-ex="2">Axis ACE, తెలుగు</button></div>
     <label for="card1" data-t="l_card">Card</label>
     <input id="card1" list="cardlist" autocomplete="off" placeholder="Start typing: HDFC Millennia">
@@ -181,14 +191,15 @@ const I18N = {
 const EN = {}; $$('[data-t]').forEach(e => EN[e.dataset.t] = e.textContent); Object.assign(EN, {supported:'Supported', contradicted:'Contradicted', unverified:'Unverified'});
 let lang = 'en'; const t = k => (I18N[lang] || {})[k] || EN[k];
 $$('.langs button').forEach(b => b.onclick = () => { lang = b.dataset.l; document.documentElement.lang = lang;
-  $$('.langs button').forEach(x => x.classList.toggle('on', x === b)); $$('[data-t]').forEach(e => e.textContent = t(e.dataset.t)); });
+  $$('.langs button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); $$('[data-t]').forEach(e => e.textContent = t(e.dataset.t)); });
 $('#serial').textContent = 'Fact register · ' + new Date().toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'});
 
 $$('nav.tabs button').forEach(b => b.onclick = () => {
-  $$('nav.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  $$('nav.tabs button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
   ['check','ask','results'].forEach(id => $('#'+id).classList.toggle('hide', id !== b.dataset.tab));
   $('#out').classList.add('hide'); if (b.dataset.tab === 'results') loadResults();
 });
+const deep = $(`nav.tabs button[data-tab="${location.hash.slice(1)}"]`); if (deep) deep.click();   // link straight to a tab: /#results
 
 let cards = [], byName = {};
 fetch('/api/cards').then(r => r.json()).then(d => {
@@ -232,10 +243,10 @@ function show(d, sourceText) {
   h += `<div class="summary"><span style="color:var(--sindoor)">${n('contradicted')} ${t('contradicted')}</span><span style="color:var(--neem)">${n('supported')} ${t('supported')}</span><span style="color:var(--haldi)">${n('unverified')} ${t('unverified')}</span></div>`;
   if (!d.claims.length) h += '<p class="sub">No fee, rate or yes/no that we track was found in this text.</p>';
   else h += `<table class="ledger"><thead><tr><th>Particulars</th><th>Claimed</th><th>Bank says</th><th>Status</th></tr></thead><tbody>` +
-    d.claims.map((c, i) => `<tr><td><b>${esc(LABEL[c.fact] || c.fact)}</b><div class="quote">“${esc(md(c.quote))}”</div></td>
-      <td><span class="fig claimed ${c.verdict === 'contradicted' ? 'strike' : ''}">${esc(c.claimed || claimedFig(c))}</span></td>
-      <td>${c.truth ? `<span class="truth" style="animation-delay:${.75 + i * .25}s">${esc(c.truth)}</span><div class="src"><a href="${esc(c.source)}" target="_blank" rel="noopener">bank source</a> · checked ${esc(c.checked)}</div>` : `<span class="src">${esc(c.note)}</span>`}</td>
-      <td><span class="stamp ${c.verdict}" style="animation-delay:${.2 + i * .25}s">${t(c.verdict)}${lang !== 'en' ? `<small>${EN[c.verdict]}</small>` : ''}</span></td></tr>`).join('') + '</tbody></table>';
+    d.claims.map((c, i) => `<tr><td data-l="Particulars"><b>${esc(LABEL[c.fact] || c.fact)}</b><div class="quote">“${esc(md(c.quote))}”</div></td>
+      <td data-l="Claimed"><span class="fig claimed ${c.verdict === 'contradicted' ? 'strike' : ''}">${esc(c.claimed || claimedFig(c))}</span></td>
+      <td data-l="Bank says">${c.truth ? `<span class="truth" style="animation-delay:${.75 + i * .25}s">${esc(c.truth)}</span><div class="src"><a href="${esc(c.source)}" target="_blank" rel="noopener">bank source</a> · checked ${esc(c.checked)}</div>` : `<span class="src">${esc(c.note)}</span>`}</td>
+      <td data-l="Status"><span class="stamp ${c.verdict}" style="animation-delay:${.2 + i * .25}s">${t(c.verdict)}${lang !== 'en' ? `<small>${EN[c.verdict]}</small>` : ''}</span></td></tr>`).join('') + '</tbody></table>';
   out.innerHTML = h; out.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
 }
 function claimedFig(c) {
@@ -257,7 +268,7 @@ $('#askBtn').onclick = () => { const id = cardId($('#card2').value);
   post('/api/ask', {card:id, model:$('#model').value, question:$('#question').value + ' (Card: ' + $('#card2').value + ')'}, $('#askBtn')); };
 
 // register of errors: a heat grid, the fix, changed rules
-const NAME = {'openai/gpt-oss-120b':'GPT-OSS 120B','openai/gpt-oss-20b':'GPT-OSS 20B','qwen/qwen3.8-27b':'Qwen 3.8 27B','nvidia:nvidia/nemotron-3-ultra-550b-a55b':'Nemotron 3 Ultra'};
+const NAME = {'openai/gpt-oss-120b':'GPT-OSS 120B','openai/gpt-oss-20b':'GPT-OSS 20B','qwen/qwen3.8-27b':'Qwen 3.8 27B','nvidia:nvidia/nemotron-3-ultra-550b-a55b':'Nemotron 3 Ultra','nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b':'Nemotron 3.5 Super','nvidia:thinkingmachines/inkling-2-small':'Inkling 2 Small','chatgpt-web':'ChatGPT (web search)','gemini-web':'Gemini (web)'};
 const nm = m => NAME[m] || m.replace('nvidia:', '');
 const tint = p => `color-mix(in oklab, var(--sindoor) ${Math.round(8 + p * .82)}%, #FBF8F1)`;
 async function loadResults() {
@@ -266,8 +277,10 @@ async function loadResults() {
   const L = [['en','English'],['hi','Hindi'],['te','Telugu'],['ta','Tamil']];
   const o = s.overall, en = s.by_lang.en, ind = ['hi','te','ta'].map(l => s.by_lang[l]);
   const indw = ind.reduce((a, v) => a + v.pct_wrong * v.n, 0) / ind.reduce((a, v) => a + v.n, 0);
+  const gap = Object.entries(s.model_lang_gap || {}).filter(([, v]) => v.p < .05 && v.indian > v.en).sort((a, b) => (b[1].indian - b[1].en) - (a[1].indian - a[1].en))[0];
   let h = `<div class="hero"><div><b>${Math.round(o.pct_wrong)}%</b><span>of ${o.n} answers stated a figure the bank's own page contradicts</span></div>
-    <div><b>${Math.round(en.pct_wrong)}% → ${Math.round(indw)}%</b><span>wrong in English → wrong in Hindi, Telugu and Tamil</span></div></div>`;
+    ${gap ? `<div><b>${Math.round(gap[1].en)}% → ${Math.round(gap[1].indian)}%</b><span>${esc(nm(gap[0]))}: wrong in English → wrong in Hindi, Telugu and Tamil (p ${gap[1].p < .001 ? '< 0.001' : '= ' + gap[1].p.toFixed(3)})</span></div>`
+          : `<div><b>${Math.round(en.pct_wrong)}% → ${Math.round(indw)}%</b><span>wrong in English → wrong in Hindi, Telugu and Tamil</span></div>`}</div>`;
   h += `<div class="grid"><div></div>${L.map(([, n]) => `<div class="h">${n}</div>`).join('')}`;
   let k = 0;
   for (const m of s.models) { h += `<div class="m">${esc(nm(m))}</div>`;
@@ -275,9 +288,16 @@ async function loadResults() {
       h += v.n ? `<div class="cell" style="background:${tint(v.pct_wrong)};animation-delay:${(k++) * .04}s"><b>${v.pct_wrong.toFixed(0)}%</b><small>wrong · ${v.ci_wrong[0].toFixed(0)}–${v.ci_wrong[1].toFixed(0)}% · n=${v.n}</small></div>` : '<div class="cell" style="background:var(--khadi2)"><small>not run</small></div>'; } }
   h += '</div><p class="legend">Cells: share of answers that stated a figure the bank contradicts, 95% interval, number of questions. "No clear answer" is never counted as right.</p>';
   const fx = (s.fix || {}).by_model || {};
-  if (Object.keys(fx).length) { h += '<h2 style="margin-top:26px">The fix: give the model the bank\'s facts</h2>';
-    for (const [m, v] of Object.entries(fx)) h += `<div class="fixrow"><div class="m">${esc(nm(m))}</div><div><div class="slope">
+  if (Object.keys(fx).length) { h += '<h2 style="margin-top:26px">The fix: answer from the bank\'s own words</h2>';
+    for (const [m, v] of Object.entries(fx)) h += `<div class="fixrow"><div class="m">Fix 1 · ${esc(nm(m))}</div><div><div class="slope">
       <i style="left:0;width:${v.before.pct_wrong}%;background:var(--sindoor);opacity:.8"></i></div><small>${v.before.pct_wrong.toFixed(0)}% wrong without → <b style="color:var(--neem)">${v.after.pct_wrong.toFixed(0)}% with the bank's facts</b> · n=${v.after.n}</small></div></div>`; }
+  const fp = s.fix_page || {};
+  if (fp.pairs) h += `<div class="fixrow"><div class="m">Fix 2 · ${esc(nm('nvidia:nvidia/nemotron-3-ultra-550b-a55b'))}</div><div><div class="slope">
+      <i style="left:0;width:${fp.before.pct_wrong}%;background:var(--sindoor);opacity:.8"></i></div><small>${fp.before.pct_wrong.toFixed(0)}% wrong without → <b style="color:var(--neem)">${fp.after.pct_wrong.toFixed(0)}% with excerpts of the bank's own pages</b> · n=${fp.after.n}</small></div></div>`;
+  const fr = Object.entries(s.frontier || {});
+  if (fr.length) h += `<h2 style="margin-top:26px">Frontier chatbots with web search</h2><p class="sub">${fr.map(([m, v]) => `<b>${esc(nm(m))}</b>: ${v.correct} of ${v.n} right`).join(' · ')}. Typed by hand on 31 Dec 2026. With search they are right; the models above, without it, are not. Gemini often cited card blogs rather than the bank.</p>`;
+  const sg = s.second_grader || {};
+  if (sg.n) h += `<p class="sub"><b>Second grader:</b> ${esc(nm(sg.grader))} re-read ${sg.n} answers and gave the same verdict on ${sg.pct_agree}% (Cohen's kappa ${sg.kappa}).</p>`;
   const c = s.checker || {};
   if (c.wrong_answers) h += `<p class="sub" style="margin-top:18px"><b>Checker catch-rate:</b> flagged ${c.caught} of ${c.wrong_answers} wrong answers; wrongly flagged ${c.false_alarms} of ${c.correct_answers} correct ones.</p>`;
   reg.innerHTML = h;

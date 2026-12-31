@@ -9,3 +9,5 @@ results/arms.log
 results/job-*.log
 results/finish.log
 results/app.log
+results/crossgrade.log
+results/rag.log

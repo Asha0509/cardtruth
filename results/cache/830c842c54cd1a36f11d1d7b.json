@@ -1,0 +1,1 @@
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "text": "{\n  \"claims\": [\n    {\n      \"fact\": \"annual_fee\",\n      \"quote\": \"The annual fee is somewhere between ₹500 and ₹1,000.\",\n      \"value\": null,\n      \"points\": null,\n      \"per_inr\": null,\n      \"pct\": null\n    }\n  ]\n}"}

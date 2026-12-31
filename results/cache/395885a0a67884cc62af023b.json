@@ -1,0 +1,1 @@
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "text": "{\"claims\": [{\"fact\": \"annual_fee\", \"quote\": \"The HDFC Millennia annual fee is ₹1,180 including GST.\", \"value\": 1180, \"points\": null, \"per_inr\": null, \"pct\": null}]}"}

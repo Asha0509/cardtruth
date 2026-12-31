@@ -70,6 +70,10 @@ class H(BaseHTTPRequestHandler):
             card = req.get('card')
             if card not in json.loads(ct.FACTS.read_text()):
                 return self.send(400, {'error': 'Pick a card from the list.'})
+            if self.path == '/api/check' and not str(req.get('text', '')).strip():
+                return self.send(400, {'error': 'Paste the chatbot\'s answer first.'})
+            if self.path == '/api/ask' and not str(req.get('question', '')).strip():
+                return self.send(400, {'error': 'Type a question first.'})
             if self.path == '/api/ask':
                 model = req.get('model') if req.get('model') in MODELS else MODELS[0]
                 q = str(req.get('question', ''))[:1000]

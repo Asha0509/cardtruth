@@ -36,6 +36,16 @@ def test_cashback_cap():
     assert ct.cashback_cases(r) == [(2000, 100), (40000, 1000)]
 
 
+def test_inr():
+    assert ct.inr(300000) == '3,00,000' and ct.inr(1000) == '1,000' and ct.inr(999) == '999' and ct.inr(12500000) == '1,25,00,000' and ct.inr(1.5) == '1.50'
+
+
+def test_gst():
+    fee = {'unit': 'inr', 'value': 1000}
+    assert ct.compare(fee, {'stated': True, 'value': 1180}, 'annual_fee') == 'correct'
+    assert ct.compare(fee, {'stated': True, 'value': 1180}, 'waiver_spend') == 'wrong'
+
+
 def test_compare():
     pts = {'unit': 'points', 'value': 1, 'per_inr': 200}
     assert ct.compare(pts, {'stated': True, 'points': 1, 'per_inr': 100}) == 'wrong'
@@ -82,6 +92,11 @@ def test_stats():
     assert ct.numbers_in('₹1,000 + GST') == {1000.0}
     assert 150000.0 in ct.numbers_in('1.5 लाख रुपये')
     assert ct.compare({'unit': 'count', 'value': 3}, {'stated': True, 'value': 3}) == 'correct'
+
+
+def test_kappa():
+    assert ct.kappa([('a', 'a'), ('b', 'b')] * 5) == 1.0
+    assert ct.kappa([('a', 'a'), ('b', 'b'), ('a', 'b'), ('a', 'a')]) == 0.5
 
 
 if __name__ == '__main__':

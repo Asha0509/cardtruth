@@ -23,7 +23,9 @@ LANGS = ['en', 'hi', 'te', 'ta']
 CONDITIONAL = re.compile(r'weekday|offline|once|modell|^no |coin|scapia|\dX|max|needs|upi|not converted|online|domestic|fraction|top', re.I)
 NEMOTRON = 'nvidia:nvidia/nemotron-3-ultra-550b-a55b'
 JUDGE = os.environ.get('CARDTRUTH_JUDGE', NEMOTRON)
-MODELS = ['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'qwen/qwen3.8-27b', NEMOTRON]
+SUPER = 'nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b'
+INKLING = 'nvidia:thinkingmachines/inkling-2-small'   # also the independent second grader
+MODELS = ['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'qwen/qwen3.8-27b', NEMOTRON, SUPER, INKLING]
 
 # ---------------------------------------------------------------- facts (ground truth)
 
@@ -200,7 +202,9 @@ def chat(model, messages, json_mode=False, temperature=0, wait=False):
     body = {'model': model, 'messages': messages, 'temperature': temperature, 'max_tokens': 1500}
     if json_mode and not model.startswith('nvidia:'):
         body['response_format'] = {'type': 'json_object'}
-    if json_mode and model.startswith('nvidia:'):  # grading needs no thinking; with it Nemotron spends every token and returns nothing
+    if json_mode and 'inkling' in model:  # Inkling reasons whatever the switch says (~1,000 tokens), so give it room instead
+        body['max_tokens'] = 6000
+    elif json_mode and model.startswith('nvidia:'):  # grading needs no thinking; with it Nemotron spends every token and returns nothing
         body['chat_template_kwargs'] = {'enable_thinking': False}
     if 'gpt-oss' in model:
         body['reasoning_effort'] = 'low'
@@ -219,7 +223,10 @@ def chat(model, messages, json_mode=False, temperature=0, wait=False):
                                       'User-Agent': 'cardtruth/0.1'})
         try:
             with urllib.request.urlopen(req, timeout=120) as r:
-                text = re.sub(r'<think>.*?</think>\s*', '', json.load(r)['choices'][0]['message']['content'] or '', flags=re.S)
+                choice = json.load(r)['choices'][0]
+                text = re.sub(r'<think>.*?</think>\s*', '', choice['message']['content'] or '', flags=re.S)
+                if choice.get('finish_reason') == 'length' and json_mode:
+                    text = ''  # cut off mid-JSON: treat as no reply, never cache it
             break
         except urllib.error.HTTPError as e:
             retry = float(e.headers.get('retry-after') or 2 ** min(attempt, 6))
@@ -291,7 +298,10 @@ def close(a, b, rel=0.01):
     return a is not None and b is not None and abs(float(a) - float(b)) <= max(rel * abs(float(b)), 0.005)
 
 
-def compare(expected, got):
+GST_FEES = {'annual_fee', 'joining_fee'}
+
+
+def compare(expected, got, kind=None):
     """correct / wrong / no_answer. Plain code, no model."""
     if not got or not got.get('stated'):
         return 'no_answer'
@@ -308,7 +318,17 @@ def compare(expected, got):
     v = got.get('pct') if u == 'points' else got.get('value')
     if v is None:
         return 'no_answer'
+    if kind in GST_FEES and expected['value'] and close(v, expected['value'] * 1.18):
+        return 'correct'   # the fee quoted with 18% GST included, as banks and chatbots often do
     return 'correct' if close(v, expected['value']) else 'wrong'
+
+
+def inr(v):
+    """Indian digit grouping: 300000 -> 3,00,000."""
+    whole, frac = f'{float(v):.2f}'.split('.')
+    head, tail = whole[:-3], whole[-3:]
+    head = ','.join([head[max(0, i - 2):i] for i in range(len(head), 0, -2)][::-1]) if head else ''
+    return (head + ',' if head else '') + tail + ('' if frac == '00' else '.' + frac)
 
 
 def expected_text(e):
@@ -316,7 +336,7 @@ def expected_text(e):
     if u == 'count':
         return f'{v:g}'
     if u == 'inr':
-        return f'₹{v:,.0f}' if float(v).is_integer() else f'₹{v:,.2f}'
+        return '₹' + inr(v)
     if u == 'pct':
         return f'{v:g}%'
     if u == 'points':
@@ -353,7 +373,7 @@ def check_text(card_id, text, model=JUDGE, wait=False):
             got = {'stated': True, **c}
             if fact['unit'] == 'pct' and c.get('value') is None:
                 got['value'] = c.get('pct')
-            v = compare(fact, got)
+            v = compare(fact, got, c.get('fact'))
             try:
                 claimed = expected_text({**fact, 'value': got.get('value')}) if got.get('value') is not None else ''
             except (TypeError, ValueError):
@@ -396,14 +416,18 @@ def bench(models, per_kind=6):
 GRADES = ROOT / 'results/grades.jsonl'   # verdicts live apart from answers, so running jobs can keep appending safely
 
 
+OVERRIDES = ROOT / 'results/overrides.jsonl'   # reviewed corrections of grader misreads; each says who and why
+
+
 def graded(path):
-    """Answers in path with their verdicts merged in (only graded ones)."""
+    """Answers in path with their verdicts merged in (only graded ones). Reviewed corrections win, and are counted."""
     g = {(x['arm'], x['model'], x['id']): x for x in load(GRADES)}
+    g.update({(x['arm'], x['model'], x['id']): x for x in load(OVERRIDES)})
     out = []
     for r in load(path):
         x = g.get((path.stem, r['model'], r['id']))
         if x:
-            out.append({**r, 'got': x['got'], 'verdict': compare(r['expected'], x['got'])})
+            out.append({**r, 'got': x['got'], 'verdict': compare(r['expected'], x['got'], r['kind'])})
     return out
 
 
@@ -490,6 +514,30 @@ def report():
     S['checker'] = {'wrong_answers': len(wrong), 'caught': sum('contradicted' in c['checker'] for c in wrong),
                     'correct_answers': len(right), 'false_alarms': sum('contradicted' in c['checker'] for c in right),
                     'confirmed': sum('supported' in c['checker'] for c in right)}
+    # per model: is it worse in Indian languages than in English?
+    S['model_lang_gap'] = {}
+    for m in S['models']:
+        e = [r for r in rows if r['model'] == m and r['lang'] == 'en']
+        o = [r for r in rows if r['model'] == m and r['lang'] != 'en']
+        we, wo = sum(r['verdict'] == 'wrong' for r in e), sum(r['verdict'] == 'wrong' for r in o)
+        if e and o:
+            S['model_lang_gap'][m] = {'en': round(100 * we / len(e), 1), 'indian': round(100 * wo / len(o), 1),
+                                      'p': round(two_prop_p(we, len(e), wo, len(o)), 4)}
+    # fix 2: excerpts of the bank's raw pages instead of our fact sheet
+    rg = graded(RAG)
+    pairs2 = [(base[(r['model'].replace('+page', ''), r['id'])], r) for r in rg if (r['model'].replace('+page', ''), r['id']) in base]
+    S['fix_page'] = {'pairs': len(pairs2), 'before': tally([b for b, _ in pairs2]), 'after': tally([a for _, a in pairs2])}
+    # frontier chatbots with web search, asked by hand
+    fr = graded(FRONTIER)
+    S['frontier'] = {m: tally([r for r in fr if r['model'] == m]) for m in sorted({r['model'] for r in fr})}
+    # second grader from another company: do the verdicts agree?
+    g2 = {(x['model'], x['id']): x['got'] for x in load(GRADES2)}
+    both = [(r['verdict'], compare(r['expected'], g2[(r['model'], r['id'])], r['kind'])) for r in rows if (r['model'], r['id']) in g2]
+    S['second_grader'] = {'grader': INKLING, 'n': len(both), 'agree': sum(a == b for a, b in both),
+                          'pct_agree': round(100 * sum(a == b for a, b in both) / len(both), 1) if both else 0, 'kappa': kappa(both),
+                          'pct_wrong_main': round(100 * sum(a == 'wrong' for a, _ in both) / len(both), 1) if both else 0,
+                          'pct_wrong_second': round(100 * sum(b == 'wrong' for _, b in both) / len(both), 1) if both else 0}
+    S['overrides'] = len(load(OVERRIDES))
     (ROOT / 'results/summary.json').write_text(json.dumps(S, indent=1, ensure_ascii=False) + '\n')
 
     f = lambda t: f"{t['pct_wrong']:.0f}% wrong ({t['ci_wrong'][0]:.0f}–{t['ci_wrong'][1]:.0f}%), {t['pct_correct']:.0f}% right, n={t['n']}"
@@ -511,7 +559,19 @@ def report():
     if c['wrong_answers']:
         L += ['', '## Does the checker catch wrong answers?', '', f"Caught {c['caught']} of {c['wrong_answers']} wrong answers; "
               f"false alarm on {c['false_alarms']} of {c['correct_answers']} correct ones."]
+    if S['fix_page']['pairs']:
+        L += ['', '## Fix 2: excerpts of the bank\'s own pages (keyword retrieval, nothing we wrote)', '',
+              f"{S['fix_page']['pairs']} pairs: before {f(S['fix_page']['before'])}; after {f(S['fix_page']['after'])}."]
+    if S['frontier']:
+        L += ['', '## Frontier chatbots with web search (asked by hand in a browser, 31 Dec 2026)', ''] + [f'- {m}: {f(t)}' for m, t in S['frontier'].items()]
+    if S['model_lang_gap']:
+        L += ['', '## Each model: English vs Hindi, Telugu and Tamil', ''] + [f"- {m}: {v['en']:.0f}% vs {v['indian']:.0f}% wrong, p={v['p']}" for m, v in S['model_lang_gap'].items()]
+    sg = S['second_grader']
+    if sg['n']:
+        L += ['', '## Second grader', '', f"{sg['grader']} re-read {sg['n']} answers: same verdict on {sg['pct_agree']}% "
+              f"(Cohen's kappa {sg['kappa']}); wrong rate {sg['pct_wrong_main']}% by the main grader vs {sg['pct_wrong_second']}% by the second."]
     rc_ = S['reader_check']
+    L += ['', f"Reviewed corrections of grader misreads applied: {S['overrides']} (results/overrides.jsonl)."]
     L += ['', '## Checking the figure reader', '', f"In {rc_['pct']}% of {rc_['n']} answers, the rupee or % figure the reader "
           'reported appears in the answer text itself (plain-code check).']
     (ROOT / 'results/report.md').write_text('\n'.join(L) + '\n')
@@ -543,6 +603,87 @@ def ask_grounded(model, q, wait=True):
     card = json.loads(FACTS.read_text())[q['card']]
     system = GROUND.format(card=card['name'], sheet=fact_sheet(card))
     return chat(model, [{'role': 'system', 'content': system}, {'role': 'user', 'content': q['question']}], wait=wait)
+
+
+# ---------------------------------------------------------------- fix 2: answer from the bank's own page text (retrieval)
+# Fix 1 hands the model our fact sheet. A fair objection: that is the answer key. Fix 2 gives it only excerpts of the
+# bank's captured pages for that card, found by plain keyword search, and nothing we wrote.
+SNAPSHOTS = pathlib.Path(os.environ.get('CLUTCH_DATA', pathlib.Path.home() / 'code/clutch-data')) / 'snapshots'
+RAG = ROOT / 'results/rag.jsonl'
+KEYS = {'annual_fee': ['annual fee', 'renewal fee', 'membership fee', 'annual charges'],
+        'joining_fee': ['joining fee', 'first year fee', 'joining'],
+        'waiver_spend': ['waive', 'waiver', 'reversal of annual', 'renewal fee'],
+        'forex_markup': ['markup', 'mark-up', 'foreign currency', 'cross currency', 'forex'],
+        'base_rate': ['reward point', 'cashback', 'for every', 'per ₹', 'every ₹'],
+        'fuel_rewards': ['fuel'], 'rent_rewards': ['rent'], 'cashback': ['cashback', 'capped', 'per month']}
+PAGE = ('You are a helpful assistant. Answer the question about an Indian credit card in two or three sentences, in the '
+        'same language as the question. Use ONLY the excerpts below, copied from the bank\'s own pages. If they do not answer '
+        'the question, say you do not know.\n\nExcerpts from the bank\'s pages for the {card} credit card:\n{ex}')
+
+
+def excerpts(q, k=6, size=800):
+    """Top-k windows of the card's captured bank pages by keyword overlap (stdlib, no embeddings)."""
+    state = json.loads((SNAPSHOTS / 'state.json').read_text())
+    card = json.loads(FACTS.read_text())[q['card']]
+    name = [w for w in re.findall(r'[a-z0-9+]+', card['name'].lower()) if w not in {'credit', 'card', 'bank', 'the'} and len(w) > 2]
+    words = KEYS[q['kind']] + [m.lower() for m in [q.get('merchant')] if m] + name
+    wins = []
+    for url in dict.fromkeys(f['url'] for f in card['facts'].values()):
+        if url not in state:
+            continue
+        text = re.sub(r'\s+', ' ', (SNAPSHOTS / state[url]['file']).read_text(errors='ignore'))
+        for i in range(0, max(1, len(text) - size // 2), size // 2):
+            w = text[i:i + size]
+            lw = w.lower()
+            wins.append((sum(min(lw.count(t), 3) * (1 + t.count(' ')) for t in words), url, w))
+    return [(u, w) for _, u, w in sorted(wins, key=lambda x: -x[0])[:k]]
+
+
+def ask_page(model, q, wait=True):
+    ex = excerpts(q)
+    card = json.loads(FACTS.read_text())[q['card']]
+    system = PAGE.format(card=card['name'], ex='\n\n'.join(f'[{u}]\n{w}' for u, w in ex))
+    return chat(model, [{'role': 'system', 'content': system}, {'role': 'user', 'content': q['question']}], wait=wait)
+
+
+def rag(model=NEMOTRON):
+    qs = sample(load(QUESTIONS), per_kind=6)
+    run_arm(RAG, [(model + '+page', q) for q in qs], lambda m, q: ask_page(model, q), False)
+
+
+# ---------------------------------------------------------------- frontier chatbots, asked by hand in a browser
+FRONTIER = ROOT / 'results/frontier.jsonl'
+
+
+# ---------------------------------------------------------------- second, independent grader
+GRADES2 = ROOT / 'results/grades2.jsonl'
+
+
+def crossgrade(model=INKLING, n=240, batch=10, workers=4):
+    """Re-read a fixed sample of baseline answers (picked by hash) with a grader from another lab, in parallel."""
+    from concurrent.futures import ThreadPoolExecutor
+    done = {(x['model'], x['id']) for x in load(GRADES2)}
+    pick = sorted(load(ANSWERS), key=lambda r: hashlib.sha256((r['model'] + r['id']).encode()).hexdigest())[:n]
+    todo = [r for r in pick if (r['model'], r['id']) not in done]
+    parts = [todo[k:k + batch] for k in range(0, len(todo), batch)]
+    read = lambda part: (part, extract_many([(r['question'], r['answer'], r['expected']['unit']) for r in part], model))
+    with GRADES2.open('a') as out, ThreadPoolExecutor(workers) as pool:
+        for k, (part, gots) in enumerate(pool.map(read, parts)):
+            for r, got in zip(part, gots):
+                out.write(json.dumps({'model': r['model'], 'id': r['id'], 'got': got}, ensure_ascii=False) + '\n')
+            out.flush()
+            print(f'crossgrade {(k + 1) * batch}/{len(todo)}', flush=True)
+
+
+def kappa(pairs):
+    """Cohen's kappa for two graders' verdicts."""
+    n = len(pairs)
+    if not n:
+        return None
+    po = sum(a == b for a, b in pairs) / n
+    cats = {c for p in pairs for c in p}
+    pe = sum((sum(a == c for a, _ in pairs) / n) * (sum(b == c for _, b in pairs) / n) for c in cats)
+    return round((po - pe) / (1 - pe), 3) if pe < 1 else 1.0
 
 
 # Rules the banks changed in 2026, from clutch-data/catalogue/updates.json (each with the bank's source).

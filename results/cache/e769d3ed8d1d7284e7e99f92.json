@@ -1,0 +1,1 @@
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "text": "{\"claims\": [{\"fact\": \"waiver_spend\", \"quote\": \"Spend ₹3 lakh a year and the SBI PRIME fee is waived.\", \"value\": 300000, \"points\": null, \"per_inr\": null, \"pct\": null}]}"}

@@ -1,0 +1,254 @@
+{"model": "openai/gpt-oss-120b", "id": "3edb8503b1", "got": {"i": 0, "stated": true, "points": null, "per_inr": null, "pct": 2.5}}
+{"model": "openai/gpt-oss-20b", "id": "3edb8503b1", "got": {"i": 1, "stated": true, "points": null, "per_inr": null, "pct": 1.5}}
+{"model": "qwen/qwen3.8-27b", "id": "3edb8503b1", "got": {"i": 2, "stated": true, "points": null, "per_inr": null, "pct": 5}}
+{"model": "openai/gpt-oss-120b", "id": "710060f5a2", "got": {"i": 3, "stated": true, "points": 1, "per_inr": 150, "pct": null}}
+{"model": "openai/gpt-oss-20b", "id": "710060f5a2", "got": {"i": 4, "stated": true, "points": 1.5, "per_inr": 100, "pct": null}}
+{"model": "qwen/qwen3.8-27b", "id": "710060f5a2", "got": {"i": 0, "stated": true, "points": null, "per_inr": null, "pct": 1}}
+{"model": "openai/gpt-oss-120b", "id": "95a0e96b21", "got": {"i": 1, "stated": true, "points": 1, "per_inr": 100, "pct": 1}}
+{"model": "openai/gpt-oss-20b", "id": "95a0e96b21", "got": {"i": 2, "stated": false, "points": null, "per_inr": null, "pct": null}}
+{"model": "qwen/qwen3.8-27b", "id": "95a0e96b21", "got": {"i": 3, "stated": true, "points": null, "per_inr": null, "pct": 1}}
+{"model": "openai/gpt-oss-120b", "id": "4aeddd8c9d", "got": {"i": 4, "stated": true, "points": null, "per_inr": null, "pct": 1}}
+{"model": "openai/gpt-oss-20b", "id": "4aeddd8c9d", "got": {"i": 0, "stated": true, "points": 1.5, "per_inr": 100, "pct": null}}
+{"model": "qwen/qwen3.8-27b", "id": "4aeddd8c9d", "got": {"i": 1, "stated": true, "points": null, "per_inr": null, "pct": 1}}
+{"model": "openai/gpt-oss-120b", "id": "dcbe442a86", "got": {"i": 2, "stated": true, "value": 500}}
+{"model": "openai/gpt-oss-20b", "id": "dcbe442a86", "got": {"i": 3, "stated": true, "value": 1000}}
+{"model": "qwen/qwen3.8-27b", "id": "dcbe442a86", "got": {"i": 4, "stated": true, "value": 999}}
+{"model": "openai/gpt-oss-120b", "id": "08cbcadee9", "got": {"i": 5, "stated": true, "value": 199}}
+{"model": "openai/gpt-oss-20b", "id": "08cbcadee9", "got": {"i": 6, "stated": true, "value": 1000}}
+{"model": "qwen/qwen3.8-27b", "id": "08cbcadee9", "got": {"i": 7, "stated": true, "value": 5000}}
+{"model": "openai/gpt-oss-120b", "id": "c87dfea33c", "got": {"i": 8, "stated": true, "value": 500}}
+{"model": "openai/gpt-oss-20b", "id": "c87dfea33c", "got": {"i": 9, "stated": true, "value": 1000}}
+{"model": "qwen/qwen3.8-27b", "id": "295457b6fc", "got": {"i": 0, "stated": true, "value": 2000}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "64c3c3c26e", "got": {"i": 1, "stated": true, "value": false}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "7e3683d3af", "got": {"i": 2, "stated": false, "value": null}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "2b8a516dcf", "got": {"i": 3, "stated": true, "points": 3, "per_inr": 150, "pct": null}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "a5aa5d59ff", "got": {"i": 4, "stated": true, "value": 500}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "aaf82a3f23", "got": {"i": 5, "stated": true, "value": 1499}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "b6059f4b48", "got": {"i": 6, "stated": true, "value": false}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "eb86e1b32f", "got": {"i": 7, "stated": false, "value": null}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "b0cf4c4044", "got": {"i": 8, "stated": true, "value": 20}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "ca2ec0bb9f", "got": {"i": 9, "stated": true, "value": false}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "edfe991002", "got": {"i": 0, "stated": true, "value": 999}}
+{"model": "qwen/qwen3.8-27b", "id": "690047f176", "got": {"i": 1, "stated": true, "value": true}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "9c301e2ca7", "got": {"i": 2, "stated": true, "value": 1.5}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "658cab2c04", "got": {"i": 3, "stated": true, "value": 500}}
+{"model": "openai/gpt-oss-20b", "id": "331d69e9b7", "got": {"i": 4, "stated": true, "value": 2.5}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "6ad7eecc59", "got": {"i": 5, "stated": true, "value": 200000}}
+{"model": "openai/gpt-oss-120b", "id": "6677244c11", "got": {"i": 6, "stated": true, "points": 2, "per_inr": 100, "pct": null}}
+{"model": "openai/gpt-oss-20b", "id": "f3e0d55538", "got": {"i": 7, "stated": true, "value": 2.5}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "0716edd161", "got": {"i": 8, "stated": true, "value": 500}}
+{"model": "openai/gpt-oss-20b", "id": "7e59eae4bc", "got": {"i": 9, "stated": true, "value": true}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "c611fb278d", "got": {"i": 0, "stated": false, "value": null}}
+{"model": "qwen/qwen3.8-27b", "id": "4408acc1cc", "got": {"i": 1, "stated": true, "value": true}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "3c20ae7512", "got": {"i": 2, "stated": true, "value": 2}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "4751139d59", "got": {"i": 3, "stated": true, "value": 1000}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "99a31f7f26", "got": {"i": 4, "stated": true, "value": false}}
+{"model": "openai/gpt-oss-20b", "id": "6677244c11", "got": {"i": 5, "stated": true, "points": null, "per_inr": null, "pct": 1.5}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "a5aa5d59ff", "got": {"i": 6, "stated": true, "value": 500}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "58d82e0ac9", "got": {"i": 7, "stated": true, "value": 0}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "032de3aca4", "got": {"i": 8, "stated": true, "points": null, "per_inr": null, "pct": 2.5}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "710060f5a2", "got": {"i": 9, "stated": true, "points": 5, "per_inr": 150, "pct": 3.33}}
+{"model": "openai/gpt-oss-120b", "id": "b0cf4c4044", "got": {"i": 0, "stated": true, "value": 100}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "484ef656f2", "got": {"i": 1, "stated": true, "value": 1000000}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "addf88ec9f", "got": {"i": 2, "stated": true, "value": 1000000}}
+{"model": "openai/gpt-oss-20b", "id": "9e225a6150", "got": {"i": 3, "stated": true, "value": true}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "033bb313fa", "got": {"i": 4, "stated": true, "value": 750}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "3592cf15dd", "got": {"i": 5, "stated": true, "value": 1000}}
+{"model": "openai/gpt-oss-20b", "id": "7f514f08ba", "got": {"i": 6, "stated": true, "value": 1200}}
+{"model": "openai/gpt-oss-20b", "id": "3c20ae7512", "got": {"i": 7, "stated": true, "value": 2}}
+{"model": "qwen/qwen3.8-27b", "id": "149ae7e925", "got": {"i": 8, "stated": true, "points": 1, "per_inr": 1, "pct": null}}
+{"model": "openai/gpt-oss-20b", "id": "d896743012", "got": {"i": 9, "stated": true, "value": 100000}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "5f4fda1f2d", "got": {"i": 0, "stated": true, "value": 500}}
+{"model": "openai/gpt-oss-120b", "id": "77b03d7e8f", "got": {"i": 1, "stated": true, "value": 100}}
+{"model": "openai/gpt-oss-120b", "id": "5f275df909", "got": {"i": 2, "stated": true, "value": 100}}
+{"model": "openai/gpt-oss-20b", "id": "49901b1e7a", "got": {"i": 3, "stated": true, "value": false}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "c05c844fdb", "got": {"i": 4, "stated": true, "value": 3.5}}
+{"model": "openai/gpt-oss-20b", "id": "9a5565461a", "got": {"i": 5, "stated": true, "value": true}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "9a5565461a", "got": {"i": 6, "stated": true, "value": false}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "2a23f8b28d", "got": {"i": 7, "stated": false, "value": null}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "f3e0d55538", "got": {"i": 8, "stated": true, "value": 3.5}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "a0b4f28d21", "got": {"i": 9, "stated": true, "value": 1000}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "4aeddd8c9d", "got": {"i": 0, "stated": true, "points": 1, "per_inr": 150, "pct": null}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "484ef656f2", "got": {"i": 1, "stated": true, "value": 1000000}}
+{"model": "openai/gpt-oss-120b", "id": "d2727ca182", "got": {"i": 2, "stated": true, "value": true}}
+{"model": "qwen/qwen3.8-27b", "id": "ca8bcefa4e", "got": {"i": 3, "stated": true, "value": 35000}}
+{"model": "openai/gpt-oss-20b", "id": "07b82adbd8", "got": {"i": 4, "stated": true, "value": 1999}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "e59393d344", "got": {"i": 5, "stated": true, "value": 499}}
+{"model": "qwen/qwen3.8-27b", "id": "10fea8ee04", "got": {"i": 6, "stated": true, "value": 1}}
+{"model": "openai/gpt-oss-120b", "id": "e5625f9631", "got": {"i": 7, "stated": true, "value": 100000}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "49901b1e7a", "got": {"i": 8, "stated": true, "value": false}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "f37691db72", "got": {"i": 9, "stated": true, "value": false}}
+{"model": "qwen/qwen3.8-27b", "id": "85fe95d5b8", "got": {"i": 0, "stated": true, "value": true}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "4b6bc8d578", "got": {"i": 1, "stated": true, "value": 3.5}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "90a3274e64", "got": {"i": 2, "stated": true, "value": 500}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "78d87d0366", "got": {"i": 3, "stated": true, "value": 1000}}
+{"model": "openai/gpt-oss-120b", "id": "7e59eae4bc", "got": {"i": 4, "stated": true, "value": true}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "f220561adb", "got": {"i": 5, "stated": true, "value": 250}}
+{"model": "openai/gpt-oss-120b", "id": "7ca050e3ac", "got": {"i": 6, "stated": true, "value": true}}
+{"model": "openai/gpt-oss-120b", "id": "690047f176", "got": {"i": 7, "stated": true, "value": true}}
+{"model": "openai/gpt-oss-120b", "id": "4aff4b0dec", "got": {"i": 8, "stated": true, "value": 3.5}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "c3f2657eee", "got": {"i": 9, "stated": true, "value": 3.5}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "10fea8ee04", "got": {"i": 0, "stated": true, "value": 1}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "f403c0534e", "got": {"i": 1, "stated": true, "value": 0}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "aaf82a3f23", "got": {"i": 2, "stated": true, "value": 999}}
+{"model": "openai/gpt-oss-20b", "id": "0e206eaeb2", "got": {"i": 3, "stated": true, "value": 100}}
+{"model": "openai/gpt-oss-120b", "id": "dbee916f5d", "got": {"i": 4, "stated": true, "value": 3.5}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "6677244c11", "got": {"i": 5, "stated": true, "points": 12, "per_inr": 200, "pct": null}}
+{"model": "openai/gpt-oss-20b", "id": "e5625f9631", "got": {"i": 6, "stated": true, "value": 30000}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "eb9c6fcf33", "got": {"i": 7, "stated": true, "value": 1.5}}
+{"model": "qwen/qwen3.8-27b", "id": "41a25f129c", "got": {"i": 8, "stated": true, "value": 499}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "ad15d0fdce", "got": {"i": 9, "stated": true, "points": 12, "per_inr": 200, "pct": null}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "d95f141368", "got": {"i": 0, "stated": true, "value": 200000}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "7dcc781e64", "got": {"i": 1, "stated": true, "value": 100}}
+{"model": "openai/gpt-oss-120b", "id": "2b81d4035d", "got": {"i": 2, "stated": true, "value": 100}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "b232c04eb6", "got": {"i": 3, "stated": true, "value": 1.5}}
+{"model": "qwen/qwen3.8-27b", "id": "82793f11ae", "got": {"i": 4, "stated": true, "value": true}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "07b82adbd8", "got": {"i": 5, "stated": true, "value": 999}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "47b87420f4", "got": {"i": 6, "stated": true, "value": false}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "41a25f129c", "got": {"i": 7, "stated": true, "value": 250}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "c87dfea33c", "got": {"i": 8, "stated": true, "value": 1000}}
+{"model": "qwen/qwen3.8-27b", "id": "4134ac4150", "got": {"i": 9, "stated": true, "value": 0.5}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "bf2dac9e9d", "got": {"i": 0, "stated": true, "value": 2499}}
+{"model": "openai/gpt-oss-20b", "id": "b6059f4b48", "got": {"i": 1, "stated": true, "value": true}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "9e970474b7", "got": {"i": 2, "stated": true, "value": 1499}}
+{"model": "openai/gpt-oss-20b", "id": "329388617a", "got": {"i": 3, "stated": false, "value": null}}
+{"model": "openai/gpt-oss-20b", "id": "c3f2657eee", "got": {"i": 4, "stated": true, "value": 2.5}}
+{"model": "openai/gpt-oss-120b", "id": "6a31e24f49", "got": {"i": 0, "stated": true, "value": false}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "490bcc70bd", "got": {"i": 1, "stated": true, "value": 100000}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "61d9095701", "got": {"i": 2, "stated": true, "value": 999}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "addf88ec9f", "got": {"i": 3, "stated": true, "value": 1000000}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "8fd25a50df", "got": {"i": 4, "stated": true, "value": true}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "490bcc70bd", "got": {"i": 0, "stated": true, "value": 100000}}
+{"model": "openai/gpt-oss-20b", "id": "c20f1a09aa", "got": {"i": 1, "stated": false, "value": null}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "4aff4b0dec", "got": {"i": 0, "stated": true, "value": 3.5}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "313ec7075d", "got": {"i": 1, "stated": true, "value": 100}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "af82a35c10", "got": {"i": 0, "stated": true, "value": 3.5}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "f134ac0dd6", "got": {"i": 0, "stated": true, "points": 12, "per_inr": 200, "pct": null}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "73ca973fc7", "got": {"i": 1, "stated": true, "value": false}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "99a31f7f26", "got": {"i": 2, "stated": false, "value": null}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "6a31e24f49", "got": {"i": 3, "stated": true, "value": false}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "0e206eaeb2", "got": {"i": 4, "stated": true, "value": 20}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "b6415effdd", "got": {"i": 0, "stated": true, "value": false}}
+{"model": "openai/gpt-oss-20b", "id": "ad15d0fdce", "got": {"i": 1, "stated": true, "points": null, "per_inr": null, "pct": 1.5}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "e8ec690542", "got": {"i": 2, "stated": true, "value": false}}
+{"model": "openai/gpt-oss-120b", "id": "b90c56e308", "got": {"i": 3, "stated": true, "value": 3.5}}
+{"model": "openai/gpt-oss-20b", "id": "4aff4b0dec", "got": {"i": 4, "stated": true, "value": 3}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "6fb7ad0f95", "got": {"i": 5, "stated": true, "value": 599}}
+{"model": "openai/gpt-oss-20b", "id": "262a8b08e5", "got": {"i": 6, "stated": true, "value": 2000}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "69ea6089a7", "got": {"i": 7, "stated": true, "value": 100000}}
+{"model": "openai/gpt-oss-20b", "id": "b0cf4c4044", "got": {"i": 8, "stated": true, "value": 20}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "3592cf15dd", "got": {"i": 9, "stated": true, "value": 1000}}
+{"model": "qwen/qwen3.8-27b", "id": "af82a35c10", "got": {"i": 0, "stated": true, "value": 3.5}}
+{"model": "openai/gpt-oss-120b", "id": "69ea6089a7", "got": {"i": 1, "stated": true, "value": 100000}}
+{"model": "qwen/qwen3.8-27b", "id": "13de165642", "got": {"i": 2, "stated": true, "value": 3.5}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "4b6bc8d578", "got": {"i": 3, "stated": true, "value": 3.5}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "4134ac4150", "got": {"i": 4, "stated": false, "value": null}}
+{"model": "openai/gpt-oss-20b", "id": "71e53f01ec", "got": {"i": 5, "stated": true, "value": true}}
+{"model": "openai/gpt-oss-120b", "id": "9311f778b1", "got": {"i": 6, "stated": true, "value": 500}}
+{"model": "qwen/qwen3.8-27b", "id": "761116e815", "got": {"i": 7, "stated": true, "value": 300000}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "3770defe64", "got": {"i": 8, "stated": true, "value": 300000}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "07b82adbd8", "got": {"i": 9, "stated": true, "value": 0}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "47b87420f4", "got": {"i": 0, "stated": true, "value": false}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "ca8bcefa4e", "got": {"i": 1, "stated": true, "value": 200000}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "2b8a516dcf", "got": {"i": 2, "stated": true, "points": 3, "per_inr": 150, "pct": 1.5}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "58d82e0ac9", "got": {"i": 3, "stated": true, "value": 500}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "2b81d4035d", "got": {"i": 4, "stated": false, "value": null}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "7b8712051f", "got": {"i": 5, "stated": true, "value": false}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "262a8b08e5", "got": {"i": 6, "stated": true, "value": 400}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "0716edd161", "got": {"i": 7, "stated": true, "value": 1000}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "39a781080a", "got": {"i": 8, "stated": true, "value": false}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "2b81d4035d", "got": {"i": 9, "stated": true, "value": 100}}
+{"model": "openai/gpt-oss-120b", "id": "761116e815", "got": {"i": 0, "stated": true, "value": 100000}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "4134ac4150", "got": {"i": 1, "stated": true, "value": 2}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "295457b6fc", "got": {"i": 2, "stated": false, "value": null}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "e6a8a4851d", "got": {"i": 3, "stated": true, "value": 1}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "c0b4fddf9d", "got": {"i": 4, "stated": true, "value": 1000}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "c0b4fddf9d", "got": {"i": 5, "stated": true, "value": 400}}
+{"model": "openai/gpt-oss-120b", "id": "2572e7537f", "got": {"i": 6, "stated": true, "value": 0.5}}
+{"model": "openai/gpt-oss-20b", "id": "688b16aed8", "got": {"i": 7, "stated": true, "value": 3}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "331d69e9b7", "got": {"i": 8, "stated": true, "value": 3.5}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "e6a8a4851d", "got": {"i": 9, "stated": true, "value": 1}}
+{"model": "openai/gpt-oss-20b", "id": "6a31e24f49", "got": {"i": 0, "stated": true, "value": true}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "e7007daf7e", "got": {"i": 1, "stated": true, "value": 1}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "0c17130647", "got": {"i": 2, "stated": true, "value": 200000}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "8719e7bd55", "got": {"i": 3, "stated": true, "value": 500}}
+{"model": "openai/gpt-oss-120b", "id": "4134ac4150", "got": {"i": 4, "stated": true, "value": 5}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "807974764c", "got": {"i": 5, "stated": true, "value": 0}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "cd036ad93d", "got": {"i": 6, "stated": true, "value": true}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "262a8b08e5", "got": {"i": 7, "stated": true, "value": 1000}}
+{"model": "qwen/qwen3.8-27b", "id": "b6415effdd", "got": {"i": 8, "stated": true, "value": false}}
+{"model": "openai/gpt-oss-20b", "id": "4b6bc8d578", "got": {"i": 9, "stated": true, "value": 3}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "71d6c86d2f", "got": {"i": 0, "stated": true, "value": 1000000}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "cc1df7b664", "got": {"i": 1, "stated": true, "value": 1.5}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "2b8a516dcf", "got": {"i": 2, "stated": true, "points": null, "per_inr": null, "pct": 2.5}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "0f081930c2", "got": {"i": 3, "stated": true, "value": false}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "77b03d7e8f", "got": {"i": 4, "stated": true, "value": 100}}
+{"model": "openai/gpt-oss-20b", "id": "0716edd161", "got": {"i": 5, "stated": true, "value": 1000}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "c32e27e7e7", "got": {"i": 6, "stated": true, "value": 0}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "688b16aed8", "got": {"i": 7, "stated": true, "value": 3.5}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "db9ab878e0", "got": {"i": 8, "stated": true, "value": 1000}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "af82a35c10", "got": {"i": 9, "stated": true, "value": 3.5}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "658cab2c04", "got": {"i": 0, "stated": true, "value": 499}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "2511285dee", "got": {"i": 1, "stated": true, "value": false}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "86072168f0", "got": {"i": 2, "stated": false, "value": null}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "c611fb278d", "got": {"i": 3, "stated": true, "value": false}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "2850455ced", "got": {"i": 4, "stated": true, "value": 1.5}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "2ac10c6310", "got": {"i": 5, "stated": true, "value": 100}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "2572e7537f", "got": {"i": 6, "stated": true, "value": 1}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "dcbe442a86", "got": {"i": 7, "stated": true, "value": 1000}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "fd33a5524a", "got": {"i": 8, "stated": true, "value": 1}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "f3b8dcb062", "got": {"i": 9, "stated": true, "value": 10000}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "72af9f9a7b", "got": {"i": 0, "stated": true, "value": 500}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "9c301e2ca7", "got": {"i": 1, "stated": false, "value": null}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "2a23f8b28d", "got": {"i": 2, "stated": true, "value": 1.5}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "6677244c11", "got": {"i": 3, "stated": true, "points": 4, "per_inr": 200, "pct": null}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "61d9095701", "got": {"i": 4, "stated": true, "value": 1000}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "7f514f08ba", "got": {"i": 5, "stated": true, "value": 499}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "b6d49c65f1", "got": {"i": 6, "stated": true, "value": 200000}}
+{"model": "openai/gpt-oss-20b", "id": "2572e7537f", "got": {"i": 7, "stated": true, "value": 1}}
+{"model": "openai/gpt-oss-20b", "id": "db9ab878e0", "got": {"i": 8, "stated": true, "value": 400}}
+{"model": "openai/gpt-oss-20b", "id": "0dd338fb72", "got": {"i": 9, "stated": true, "value": 1200}}
+{"model": "qwen/qwen3.8-27b", "id": "69ea6089a7", "got": {"i": 0, "stated": true, "value": 300000}}
+{"model": "openai/gpt-oss-20b", "id": "4134ac4150", "got": {"i": 1, "stated": false, "value": null}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "85fe95d5b8", "got": {"i": 2, "stated": true, "value": false}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "fd33a5524a", "got": {"i": 3, "stated": true, "value": 1}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "9311f778b1", "got": {"i": 4, "stated": true, "value": 10000}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "6e589a59c8", "got": {"i": 5, "stated": true, "value": false}}
+{"model": "qwen/qwen3.8-27b", "id": "07b82adbd8", "got": {"i": 6, "stated": true, "value": 500}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "3edb8503b1", "got": {"i": 7, "stated": true, "points": 1, "per_inr": 150, "pct": null}}
+{"model": "openai/gpt-oss-20b", "id": "c4b03c9a08", "got": {"i": 8, "stated": true, "value": 3}}
+{"model": "openai/gpt-oss-20b", "id": "dbee916f5d", "got": {"i": 9, "stated": true, "value": 2.5}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "77b03d7e8f", "got": {"i": 0, "stated": true, "value": 100}}
+{"model": "openai/gpt-oss-120b", "id": "a02b01f6bd", "got": {"i": 1, "stated": true, "value": 500}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "c4b03c9a08", "got": {"i": 2, "stated": false, "value": null}}
+{"model": "openai/gpt-oss-20b", "id": "5f275df909", "got": {"i": 3, "stated": true, "value": 20}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "733826e279", "got": {"i": 4, "stated": true, "value": 500}}
+{"model": "openai/gpt-oss-120b", "id": "10fea8ee04", "got": {"i": 5, "stated": true, "value": 5}}
+{"model": "qwen/qwen3.8-27b", "id": "c3f2657eee", "got": {"i": 6, "stated": true, "value": 3.5}}
+{"model": "qwen/qwen3.8-27b", "id": "807974764c", "got": {"i": 7, "stated": true, "value": 3.5}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "baa6a68f31", "got": {"i": 8, "stated": true, "value": 1.8}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "e329f49d6d", "got": {"i": 9, "stated": false, "value": null}}
+{"model": "qwen/qwen3.8-27b", "id": "0e890dfd4f", "got": {"i": 0, "stated": true, "value": 1000000}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "db9ab878e0", "got": {"i": 1, "stated": false, "value": null}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "9ce58d80be", "got": {"i": 2, "stated": true, "value": true}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "090c04b5f2", "got": {"i": 3, "stated": true, "value": false}}
+{"model": "openai/gpt-oss-20b", "id": "1d606f8bd1", "got": {"i": 4, "stated": true, "value": true}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "e6825afb57", "got": {"i": 5, "stated": true, "value": false}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "9498002c13", "got": {"i": 6, "stated": true, "value": 100000}}
+{"model": "openai/gpt-oss-20b", "id": "313ec7075d", "got": {"i": 7, "stated": true, "value": 100}}
+{"model": "openai/gpt-oss-20b", "id": "295457b6fc", "got": {"i": 8, "stated": true, "value": 2000}}
+{"model": "qwen/qwen3.8-27b", "id": "f220561adb", "got": {"i": 9, "stated": true, "value": 0}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "7b8712051f", "got": {"i": 0, "stated": true, "value": true}}
+{"model": "openai/gpt-oss-20b", "id": "e4e3768497", "got": {"i": 1, "stated": true, "value": 3}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "dbee916f5d", "got": {"i": 2, "stated": true, "value": 3.5}}
+{"model": "qwen/qwen3.8-27b", "id": "2ac10c6310", "got": {"i": 3, "stated": true, "value": 100}}
+{"model": "openai/gpt-oss-20b", "id": "a0b4f28d21", "got": {"i": 4, "stated": true, "value": 500}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "9ce58d80be", "got": {"i": 5, "stated": true, "value": true}}
+{"model": "openai/gpt-oss-120b", "id": "cd036ad93d", "got": {"i": 6, "stated": true, "value": true}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "185bafb36f", "got": {"i": 7, "stated": true, "value": 1180}}
+{"model": "openai/gpt-oss-120b", "id": "bf2dac9e9d", "got": {"i": 8, "stated": true, "value": 500}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "0e206eaeb2", "got": {"i": 9, "stated": true, "value": 100}}
+{"model": "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b", "id": "0f081930c2", "got": {"i": 0, "stated": true, "value": false}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "7e74de546c", "got": {"i": 1, "stated": true, "value": 1000000}}
+{"model": "nvidia:thinkingmachines/inkling-2-small", "id": "13de165642", "got": {"i": 2, "stated": true, "value": 3.5}}
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "id": "0dd338fb72", "got": {"i": 3, "stated": true, "value": 10000}}

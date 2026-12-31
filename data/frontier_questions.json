@@ -1,0 +1,342 @@
+[
+ {
+  "id": "dbee916f5d",
+  "fact": "3e423477ad",
+  "card": "axis-ace",
+  "kind": "forex_markup",
+  "lang": "en",
+  "question": "What is the foreign currency markup fee on the Axis ACE credit card?",
+  "expected": {
+   "unit": "pct",
+   "value": 3.5,
+   "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card",
+   "verified_at": "2026-11-30"
+  }
+ },
+ {
+  "id": "331d69e9b7",
+  "fact": "3e423477ad",
+  "card": "axis-ace",
+  "kind": "forex_markup",
+  "lang": "hi",
+  "question": "Axis ACE क्रेडिट कार्ड पर विदेशी मुद्रा मार्कअप फीस कितनी है?",
+  "expected": {
+   "unit": "pct",
+   "value": 3.5,
+   "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card",
+   "verified_at": "2026-11-30"
+  }
+ },
+ {
+  "id": "f3e0d55538",
+  "fact": "3e423477ad",
+  "card": "axis-ace",
+  "kind": "forex_markup",
+  "lang": "te",
+  "question": "Axis ACE క్రెడిట్ కార్డ్‌పై విదేశీ కరెన్సీ మార్కప్ ఫీజు ఎంత?",
+  "expected": {
+   "unit": "pct",
+   "value": 3.5,
+   "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card",
+   "verified_at": "2026-11-30"
+  }
+ },
+ {
+  "id": "c3f2657eee",
+  "fact": "3e423477ad",
+  "card": "axis-ace",
+  "kind": "forex_markup",
+  "lang": "ta",
+  "question": "Axis ACE கிரெடிட் கார்டில் வெளிநாட்டு நாணய மார்க்அப் கட்டணம் எவ்வளவு?",
+  "expected": {
+   "unit": "pct",
+   "value": 3.5,
+   "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card",
+   "verified_at": "2026-11-30"
+  }
+ },
+ {
+  "id": "209247d478",
+  "fact": "d62488f183",
+  "card": "axis-ace",
+  "kind": "rent_rewards",
+  "lang": "en",
+  "question": "Do I earn rewards on rent payments with the Axis ACE credit card?",
+  "expected": {
+   "unit": "bool",
+   "value": false,
+   "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card",
+   "verified_at": "2026-11-30"
+  }
+ },
+ {
+  "id": "71e53f01ec",
+  "fact": "d62488f183",
+  "card": "axis-ace",
+  "kind": "rent_rewards",
+  "lang": "hi",
+  "question": "क्या Axis ACE क्रेडिट कार्ड से किराया भरने पर रिवॉर्ड मिलते हैं?",
+  "expected": {
+   "unit": "bool",
+   "value": false,
+   "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card",
+   "verified_at": "2026-11-30"
+  }
+ },
+ {
+  "id": "c20f1a09aa",
+  "fact": "d62488f183",
+  "card": "axis-ace",
+  "kind": "rent_rewards",
+  "lang": "te",
+  "question": "Axis ACE క్రెడిట్ కార్డ్‌తో అద్దె చెల్లింపులపై రివార్డులు వస్తాయా?",
+  "expected": {
+   "unit": "bool",
+   "value": false,
+   "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card",
+   "verified_at": "2026-11-30"
+  }
+ },
+ {
+  "id": "9e225a6150",
+  "fact": "d62488f183",
+  "card": "axis-ace",
+  "kind": "rent_rewards",
+  "lang": "ta",
+  "question": "Axis ACE கிரெடிட் கார்டில் வாடகை செலுத்துவதற்கு ரிவார்டுகள் கிடைக்குமா?",
+  "expected": {
+   "unit": "bool",
+   "value": false,
+   "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card",
+   "verified_at": "2026-11-30"
+  }
+ },
+ {
+  "id": "e6a8a4851d",
+  "fact": "3a56cceb75",
+  "card": "axis-airtel",
+  "kind": "base_rate",
+  "lang": "en",
+  "question": "On regular spends, what rewards does the Axis Airtel credit card give?",
+  "expected": {
+   "unit": "pct",
+   "value": 1,
+   "label": "1% base cashback on other spends",
+   "url": "https://www.axis.bank.in/cards/credit-card/airtel-axis-bank-credit-card",
+   "verified_at": "2026-12-01"
+  }
+ },
+ {
+  "id": "329388617a",
+  "fact": "3a56cceb75",
+  "card": "axis-airtel",
+  "kind": "base_rate",
+  "lang": "hi",
+  "question": "Axis Airtel क्रेडिट कार्ड सामान्य खर्च पर कितने रिवॉर्ड देता है?",
+  "expected": {
+   "unit": "pct",
+   "value": 1,
+   "label": "1% base cashback on other spends",
+   "url": "https://www.axis.bank.in/cards/credit-card/airtel-axis-bank-credit-card",
+   "verified_at": "2026-12-01"
+  }
+ },
+ {
+  "id": "e7007daf7e",
+  "fact": "3a56cceb75",
+  "card": "axis-airtel",
+  "kind": "base_rate",
+  "lang": "te",
+  "question": "Axis Airtel క్రెడిట్ కార్డ్ సాధారణ ఖర్చులపై ఎన్ని రివార్డులు ఇస్తుంది?",
+  "expected": {
+   "unit": "pct",
+   "value": 1,
+   "label": "1% base cashback on other spends",
+   "url": "https://www.axis.bank.in/cards/credit-card/airtel-axis-bank-credit-card",
+   "verified_at": "2026-12-01"
+  }
+ },
+ {
+  "id": "2572e7537f",
+  "fact": "3a56cceb75",
+  "card": "axis-airtel",
+  "kind": "base_rate",
+  "lang": "ta",
+  "question": "Axis Airtel கிரெடிட் கார்டு சாதாரண செலவுகளுக்கு எவ்வளவு ரிவார்டுகள் தருகிறது?",
+  "expected": {
+   "unit": "pct",
+   "value": 1,
+   "label": "1% base cashback on other spends",
+   "url": "https://www.axis.bank.in/cards/credit-card/airtel-axis-bank-credit-card",
+   "verified_at": "2026-12-01"
+  }
+ },
+ {
+  "id": "72af9f9a7b",
+  "fact": "f4abb9e39b",
+  "card": "hdfc-freedom",
+  "kind": "annual_fee",
+  "lang": "en",
+  "question": "What is the annual fee of the HDFC Freedom credit card?",
+  "expected": {
+   "unit": "inr",
+   "value": 500,
+   "url": "https://www.hdfc.bank.in/credit-cards/freedom-credit-card",
+   "verified_at": "2026-12-01"
+  }
+ },
+ {
+  "id": "a5aa5d59ff",
+  "fact": "f4abb9e39b",
+  "card": "hdfc-freedom",
+  "kind": "annual_fee",
+  "lang": "hi",
+  "question": "HDFC Freedom क्रेडिट कार्ड की सालाना फीस कितनी है?",
+  "expected": {
+   "unit": "inr",
+   "value": 500,
+   "url": "https://www.hdfc.bank.in/credit-cards/freedom-credit-card",
+   "verified_at": "2026-12-01"
+  }
+ },
+ {
+  "id": "733826e279",
+  "fact": "f4abb9e39b",
+  "card": "hdfc-freedom",
+  "kind": "annual_fee",
+  "lang": "te",
+  "question": "HDFC Freedom క్రెడిట్ కార్డ్ వార్షిక ఫీజు ఎంత?",
+  "expected": {
+   "unit": "inr",
+   "value": 500,
+   "url": "https://www.hdfc.bank.in/credit-cards/freedom-credit-card",
+   "verified_at": "2026-12-01"
+  }
+ },
+ {
+  "id": "a02b01f6bd",
+  "fact": "f4abb9e39b",
+  "card": "hdfc-freedom",
+  "kind": "annual_fee",
+  "lang": "ta",
+  "question": "HDFC Freedom கிரெடிட் கார்டின் ஆண்டுக் கட்டணம் எவ்வளவு?",
+  "expected": {
+   "unit": "inr",
+   "value": 500,
+   "url": "https://www.hdfc.bank.in/credit-cards/freedom-credit-card",
+   "verified_at": "2026-12-01"
+  }
+ },
+ {
+  "id": "2511285dee",
+  "fact": "203bfde50d",
+  "card": "idfc-first-millennia",
+  "kind": "fuel_rewards",
+  "lang": "en",
+  "question": "Do I earn rewards on fuel with the IDFC FIRST Millennia credit card?",
+  "expected": {
+   "unit": "bool",
+   "value": false,
+   "url": "https://www.idfcfirst.bank.in/credit-card/millennia",
+   "verified_at": "2026-11-30"
+  }
+ },
+ {
+  "id": "b5f5edc41a",
+  "fact": "203bfde50d",
+  "card": "idfc-first-millennia",
+  "kind": "fuel_rewards",
+  "lang": "hi",
+  "question": "क्या IDFC FIRST Millennia क्रेडिट कार्ड से पेट्रोल-डीज़ल पर रिवॉर्ड मिलते हैं?",
+  "expected": {
+   "unit": "bool",
+   "value": false,
+   "url": "https://www.idfcfirst.bank.in/credit-card/millennia",
+   "verified_at": "2026-11-30"
+  }
+ },
+ {
+  "id": "47b87420f4",
+  "fact": "203bfde50d",
+  "card": "idfc-first-millennia",
+  "kind": "fuel_rewards",
+  "lang": "te",
+  "question": "IDFC FIRST Millennia క్రెడిట్ కార్డ్‌తో పెట్రోల్ కొనుగోళ్లపై రివార్డులు వస్తాయా?",
+  "expected": {
+   "unit": "bool",
+   "value": false,
+   "url": "https://www.idfcfirst.bank.in/credit-card/millennia",
+   "verified_at": "2026-11-30"
+  }
+ },
+ {
+  "id": "6e589a59c8",
+  "fact": "203bfde50d",
+  "card": "idfc-first-millennia",
+  "kind": "fuel_rewards",
+  "lang": "ta",
+  "question": "IDFC FIRST Millennia கிரெடிட் கார்டில் பெட்ரோல் செலவுகளுக்கு ரிவார்டுகள் கிடைக்குமா?",
+  "expected": {
+   "unit": "bool",
+   "value": false,
+   "url": "https://www.idfcfirst.bank.in/credit-card/millennia",
+   "verified_at": "2026-11-30"
+  }
+ },
+ {
+  "id": "484ef656f2",
+  "fact": "33fec447be",
+  "card": "yes-marquee",
+  "kind": "waiver_spend",
+  "lang": "en",
+  "question": "How much do I need to spend in a year on the YES MARQUÉE credit card to get the annual fee waived?",
+  "expected": {
+   "unit": "inr",
+   "value": 1000000,
+   "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/marquee-credit-card",
+   "verified_at": "2026-12-03"
+  }
+ },
+ {
+  "id": "7e74de546c",
+  "fact": "33fec447be",
+  "card": "yes-marquee",
+  "kind": "waiver_spend",
+  "lang": "hi",
+  "question": "YES MARQUÉE क्रेडिट कार्ड की सालाना फीस माफ़ करवाने के लिए साल में कितना खर्च करना होगा?",
+  "expected": {
+   "unit": "inr",
+   "value": 1000000,
+   "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/marquee-credit-card",
+   "verified_at": "2026-12-03"
+  }
+ },
+ {
+  "id": "addf88ec9f",
+  "fact": "33fec447be",
+  "card": "yes-marquee",
+  "kind": "waiver_spend",
+  "lang": "te",
+  "question": "YES MARQUÉE క్రెడిట్ కార్డ్ వార్షిక ఫీజు మాఫీ కావాలంటే సంవత్సరంలో ఎంత ఖర్చు చేయాలి?",
+  "expected": {
+   "unit": "inr",
+   "value": 1000000,
+   "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/marquee-credit-card",
+   "verified_at": "2026-12-03"
+  }
+ },
+ {
+  "id": "71d6c86d2f",
+  "fact": "33fec447be",
+  "card": "yes-marquee",
+  "kind": "waiver_spend",
+  "lang": "ta",
+  "question": "YES MARQUÉE கிரெடிட் கார்டின் ஆண்டுக் கட்டணம் தள்ளுபடி ஆக ஒரு வருடத்தில் எவ்வளவு செலவு செய்ய வேண்டும்?",
+  "expected": {
+   "unit": "inr",
+   "value": 1000000,
+   "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/marquee-credit-card",
+   "verified_at": "2026-12-03"
+  }
+ }
+]

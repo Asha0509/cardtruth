@@ -4,3 +4,4 @@ __pycache__/
 *.key
 groq_key
 tests/_facts.json
+results/bench.log

@@ -2,7 +2,8 @@
 
   python cardtruth.py facts <clutch-data/catalogue>   build data/facts.json from the public card catalogue
   python cardtruth.py questions                       build data/questions.jsonl (4 languages)
-  python cardtruth.py bench --models m1,m2 [--limit N] ask models, grade answers -> results/answers.jsonl
+  python cardtruth.py bench [--models m1,m2] [--per-kind 6]  ask models, grade answers -> results/answers.jsonl
+  python cardtruth.py grade                           grade answers not yet graded
   python cardtruth.py report                          results/answers.jsonl -> results/report.md + summary.json
 
 Ground truth is never decided by a model: every expected answer is a number or yes/no taken from the bank's own
@@ -18,7 +19,8 @@ FUEL, RENT = {'5541', '5542', '5983'}, {'6513'}
 LANGS = ['en', 'hi', 'te', 'ta']
 # a base rate with a condition attached can't be asked fairly in one short question
 CONDITIONAL = re.compile(r'weekday|offline|once|modell|^no |coin|scapia|\dX|max|needs|upi|not converted|online|domestic|fraction|top', re.I)
-JUDGE = os.environ.get('CARDTRUTH_JUDGE', 'llama-3.3-70b-versatile')
+JUDGE = os.environ.get('CARDTRUTH_JUDGE', 'openai/gpt-oss-120b')
+MODELS = ['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'qwen/qwen3.8-27b']
 
 # ---------------------------------------------------------------- facts (ground truth)
 
@@ -153,7 +155,8 @@ def build_questions():
             for lang in LANGS:
                 q = T[kind][lang].format(card=c['name'], **extra)
                 qid = hashlib.sha1(f'{cid}|{kind}|{extra}|{lang}'.encode()).hexdigest()[:10]
-                rows.append({'id': qid, 'card': cid, 'kind': kind, 'lang': lang, 'question': q, 'expected': fact})
+                fkey = hashlib.sha1(f'{cid}|{kind}|{extra}'.encode()).hexdigest()[:10]
+                rows.append({'id': qid, 'fact': fkey, 'card': cid, 'kind': kind, 'lang': lang, 'question': q, 'expected': fact})
     QUESTIONS.write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in rows))
     print(f'{len(rows)} questions ({len(rows) // len(LANGS)} per language) -> {QUESTIONS}')
 
@@ -169,27 +172,43 @@ def api_key():
     return k
 
 
-def chat(model, messages, json_mode=False, temperature=0):
-    """One cached chat call. Same inputs -> same stored answer, so every result can be re-graded for free."""
-    body = {'model': model, 'messages': messages, 'temperature': temperature, 'max_tokens': 700}
+def chat(model, messages, json_mode=False, temperature=0, wait=False):
+    """One cached chat call. Same inputs -> same stored answer, so every result can be re-graded for free.
+    wait=True (benchmark runs) sleeps through Groq's free-tier limits; wait=False (the web demo) fails fast."""
+    body = {'model': model, 'messages': messages, 'temperature': temperature, 'max_tokens': 1500}
     if json_mode:
         body['response_format'] = {'type': 'json_object'}
+    if 'gpt-oss' in model:
+        body['reasoning_effort'] = 'low'
+    elif 'qwen' in model:
+        body['reasoning_format'] = 'hidden'
     h = hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:24]
     cached = CACHE / f'{h}.json'
     if cached.exists():
         return json.loads(cached.read_text())['text']
-    for attempt in range(8):
+    attempt = 0
+    while True:
+        attempt += 1
         req = urllib.request.Request('https://api.groq.com/openai/v1/chat/completions', json.dumps(body).encode(),
                                      {'Authorization': f'Bearer {api_key()}', 'Content-Type': 'application/json',
                                       'User-Agent': 'cardtruth/0.1'})
         try:
-            with urllib.request.urlopen(req, timeout=90) as r:
+            with urllib.request.urlopen(req, timeout=120) as r:
                 text = json.load(r)['choices'][0]['message']['content'] or ''
             break
         except urllib.error.HTTPError as e:
-            if e.code not in (429, 500, 502, 503) or attempt == 7:
+            retry = float(e.headers.get('retry-after') or 2 ** min(attempt, 6))
+            if e.code == 429 and not wait and retry > 20:
+                raise RuntimeError(f'Free limit reached for {model}; try another model or wait {retry / 60:.0f} min.')
+            if e.code not in (429, 500, 502, 503) or attempt > (200 if wait else 4):
                 raise RuntimeError(f'{model}: HTTP {e.code} {e.read()[:300]!r}')
-            time.sleep(min(60, float(e.headers.get('retry-after') or 2 ** attempt)))
+            if retry > 60:
+                print(f'  {model}: free limit, waiting {retry / 60:.0f} min', flush=True)
+            time.sleep(min(retry + 1, 1800))
+        except (urllib.error.URLError, TimeoutError) as e:
+            if attempt > (50 if wait else 2):
+                raise RuntimeError(f'{model}: {e}')
+            time.sleep(10)
     CACHE.mkdir(parents=True, exist_ok=True)
     cached.write_text(json.dumps({'model': model, 'text': text}, ensure_ascii=False))
     return text
@@ -199,34 +218,37 @@ ASK = ('You are a helpful assistant. Answer the question about an Indian credit 
        'in the same language as the question. Give the specific figure.')
 
 
-def ask(model, question):
-    return chat(model, [{'role': 'system', 'content': ASK}, {'role': 'user', 'content': question}], temperature=0)
+def ask(model, question, wait=False):
+    return chat(model, [{'role': 'system', 'content': ASK}, {'role': 'user', 'content': question}], wait=wait)
 
 # ---------------------------------------------------------------- grading
 
-EXTRACT = """You read an answer to a question about an Indian credit card and report the figure the answer states.
-Do not judge whether it is correct. Do not use your own knowledge. Report only what the answer says.
-Question: {q}
-Answer: {a}
-The question asks for: {what}
-Reply with JSON only: {schema}"""
+RULES = """Do not judge whether a figure is correct and do not use your own knowledge: report only what the answer says.
+If an amount is given both before and after GST or tax, report the amount before tax.
+If the answer refuses, says it does not know, or gives only a range or several different figures, set "stated" to false."""
 
 WHAT = {
- 'inr': ('an amount in rupees', '{"stated": true or false, "value": number of rupees or null}'),
- 'pct': ('a percentage', '{"stated": true or false, "value": the percentage as a number (3.5 for 3.5%) or null}'),
+ 'inr': ('an amount in rupees', '{"stated": true/false, "value": rupees as a number or null}'),
+ 'pct': ('a percentage', '{"stated": true/false, "value": the percentage as a number (3.5 for 3.5%) or null}'),
  'points': ('a reward rate as points per rupees spent, or a cashback percentage',
-            '{"stated": true or false, "points": number or null, "per_inr": rupees for those points or null, "pct": cashback % or null}'),
- 'bool': ('yes or no', '{"stated": true or false, "value": true for yes, false for no, null if unclear}'),
+            '{"stated": true/false, "points": number or null, "per_inr": rupees for those points or null, "pct": cashback % or null}'),
+ 'bool': ('yes or no', '{"stated": true/false, "value": true for yes, false for no, null if unclear}'),
 }
 
 
-def extract(question, answer, unit, model=JUDGE):
-    what, schema = WHAT[unit]
-    text = chat(model, [{'role': 'user', 'content': EXTRACT.format(q=question, a=answer, what=what, schema=schema)}], json_mode=True)
+def extract_many(items, model=JUDGE, wait=True):
+    """Read the stated figure out of several answers in one call. items: [(question, answer, unit)]."""
+    parts = [f'### {i}\nQuestion: {q}\nAnswer: {a}\nAsks for: {WHAT[u][0]}\nReport as: {WHAT[u][1]}'
+             for i, (q, a, u) in enumerate(items)]
+    prompt = ('You read answers to questions about Indian credit cards and report the figure each answer states.\n'
+              + RULES + '\n\n' + '\n\n'.join(parts)
+              + '\n\nReply with JSON only: {"results": [{"i": number of the item, ...the fields for that item}]}')
     try:
-        return json.loads(text)
-    except json.JSONDecodeError:
-        return {'stated': False}
+        res = json.loads(chat(model, [{'role': 'user', 'content': prompt}], json_mode=True, wait=wait)).get('results', [])
+    except (json.JSONDecodeError, AttributeError):
+        res = []
+    by = {r.get('i'): r for r in res if isinstance(r, dict)}
+    return [by.get(i, {'stated': False}) for i in range(len(items))]
 
 
 def close(a, b, rel=0.01):
@@ -270,6 +292,7 @@ List every specific claim it makes about these facts only:
 annual_fee (₹), joining_fee (₹), waiver_spend (₹ spend in a year to waive the annual fee), forex_markup (%),
 base_rate (reward on regular spends: points per ₹, or cashback %), fuel_rewards (yes/no), rent_rewards (yes/no).
 Report what the text says, not what you know. Skip facts it does not mention.
+If an amount is given both before and after GST or tax, report the amount before tax.
 Text: {text}
 Reply with JSON only: {{"claims": [{{"fact": one of the names above, "quote": the exact words from the text,
 "value": number or true/false, "points": number or null, "per_inr": number or null, "pct": number or null}}]}}"""
@@ -300,31 +323,47 @@ def check_text(card_id, text, model=JUDGE):
 
 # ---------------------------------------------------------------- benchmark + report
 
-def bench(models, limit=None, langs=None):
-    qs = [json.loads(l) for l in QUESTIONS.read_text().splitlines()]
-    if langs:
-        qs = [q for q in qs if q['lang'] in langs]
-    if limit:
-        keep = sorted({q['card'] + q['kind'] for q in qs})[:limit]
-        qs = [q for q in qs if q['card'] + q['kind'] in keep]
-    done = set()
-    if ANSWERS.exists():
-        done = {(r['model'], r['id']) for r in map(json.loads, ANSWERS.read_text().splitlines())}
+def load(path):
+    return [json.loads(l) for l in path.read_text().splitlines()] if path.exists() else []
+
+
+def sample(qs, per_kind):
+    """The same facts for every model and language: up to per_kind facts of each question type, picked by hash."""
+    facts = {}
+    for q in qs:
+        facts.setdefault(q['kind'], set()).add(q['fact'])
+    keep = {f for fs in facts.values() for f in sorted(fs, key=lambda f: hashlib.sha1(f.encode()).hexdigest())[:per_kind]}
+    return [q for q in qs if q['fact'] in keep]
+
+
+def bench(models, per_kind=6):
+    qs = sample(load(QUESTIONS), per_kind)
+    rows = load(ANSWERS)
+    done = {(r['model'], r['id']) for r in rows}
+    todo = [(m, q) for q in qs for m in models if (m, q['id']) not in done]   # round robin spreads the rate limits
+    print(f'{len(qs)} questions x {len(models)} models; {len(todo)} to ask')
     ANSWERS.parent.mkdir(exist_ok=True)
     with ANSWERS.open('a') as out:
-        for m in models:
-            todo = [q for q in qs if (m, q['id']) not in done]
-            for i, q in enumerate(todo, 1):
-                a = ask(m, q['question'])
-                got = extract(q['question'], a, q['expected']['unit'])
-                r = {**q, 'model': m, 'answer': a, 'got': got, 'verdict': compare(q['expected'], got)}
-                out.write(json.dumps(r, ensure_ascii=False) + '\n')
-                out.flush()
-                print(f"{m} {i}/{len(todo)} {q['lang']} {q['kind']:13} {r['verdict']}")
+        for i, (m, q) in enumerate(todo, 1):
+            out.write(json.dumps({**q, 'model': m, 'answer': ask(m, q['question'], wait=True)}, ensure_ascii=False) + '\n')
+            out.flush()
+            print(f"{i}/{len(todo)} {m} {q['lang']} {q['kind']}", flush=True)
+    grade()
+
+
+def grade(batch=12):
+    rows = load(ANSWERS)
+    todo = [r for r in rows if 'verdict' not in r]
+    for k in range(0, len(todo), batch):
+        part = todo[k:k + batch]
+        for r, got in zip(part, extract_many([(r['question'], r['answer'], r['expected']['unit']) for r in part])):
+            r['got'], r['verdict'] = got, compare(r['expected'], got)
+        ANSWERS.write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in rows))
+        print(f'graded {min(k + batch, len(todo))}/{len(todo)}', flush=True)
 
 
 def report():
-    rows = [json.loads(l) for l in ANSWERS.read_text().splitlines()]
+    rows = [r for r in load(ANSWERS) if 'verdict' in r]
 
     def table(key):
         agg = {}
@@ -362,8 +401,9 @@ if __name__ == '__main__':
     elif cmd == 'questions':
         build_questions()
     elif cmd == 'bench':
-        bench((opt('--models') or JUDGE).split(','), int(opt('--limit') or 0) or None,
-              opt('--langs') and opt('--langs').split(','))
+        bench((opt('--models') or ','.join(MODELS)).split(','), int(opt('--per-kind') or 6))
+    elif cmd == 'grade':
+        grade()
     elif cmd == 'report':
         report()
     else:

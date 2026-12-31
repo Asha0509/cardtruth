@@ -36,7 +36,7 @@ GenAI does two jobs: it is **the thing being tested**, and it **reads free text*
 out the figure the answer states. The verdict itself is a plain comparison in code (`compare()`), so it can be checked
 and rerun by anyone.
 
-- **Models:** open models served by [Groq](https://groq.com) (Llama 3.3 70B, Llama 3.1 8B, GPT-OSS 20B).
+- **Models:** open models served by [Groq](https://groq.com): GPT-OSS 120B, GPT-OSS 20B and Qwen 3.8 27B. GPT-OSS 120B also reads the figures.
 - **Code:** Python standard library only. No packages to install.
 - **Reproducible:** every model call is stored in `results/cache/`, so rerunning gives the same answers for free.
 
@@ -45,7 +45,7 @@ and rerun by anyone.
 ```bash
 export GROQ_API_KEY=...                  # free key from console.groq.com
 python app.py                            # demo at http://localhost:8000
-python cardtruth.py bench --models llama-3.3-70b-versatile,llama-3.1-8b-instant
+python cardtruth.py bench            # 46 facts x 4 languages x 3 models; paces itself to the free tier
 python cardtruth.py report               # results/report.md
 python tests/test_cardtruth.py           # offline tests of the grading logic
 ```

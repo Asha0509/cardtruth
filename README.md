@@ -47,12 +47,6 @@ Super live and its answer checked; the page in Telugu and Tamil; the register of
 
 **Presentation:** [PDF](docs/CardTruth-deck.pdf) · [PowerPoint](docs/CardTruth-deck.pptx) (18 slides; the last maps each point of the brief to where it is met).
 
-| 1. Paste a chatbot's answer | 2. Every claim checked against the bank | 3. Not sure what to ask? Pick a topic |
-|---|---|---|
-| <img src="https://raw.githubusercontent.com/Asha0509/cardtruth/main/docs/img/video/1-paste.jpg" alt="An English chatbot answer about the HDFC Millennia card pasted into CardTruth; the card name is spotted"> | <img src="https://raw.githubusercontent.com/Asha0509/cardtruth/main/docs/img/video/2-verdicts.jpg" alt="Three claims marked contradicted, each with the bank's figure, source link and date checked"> | <img src="https://raw.githubusercontent.com/Asha0509/cardtruth/main/docs/img/video/3-topics.jpg" alt="Guided topics in Hindi: the most-asked question about using the card abroad and three real chatbot answers"> |
-| **4. A real Hindi answer, caught** | **5. Register of errors in the app** | **6. Results by model and language** |
-| <img src="https://raw.githubusercontent.com/Asha0509/cardtruth/main/docs/img/video/4-hindi-check.jpg" alt="A Hindi answer claiming a 2.5% markup on the Axis ACE card, marked contradicted: the bank says 3.5%"> | <img src="https://raw.githubusercontent.com/Asha0509/cardtruth/main/docs/img/video/5-register.jpg" alt="Heat grid of how often each model was wrong in each language, live in the app"> | <img src="https://raw.githubusercontent.com/Asha0509/cardtruth/main/docs/img/video/6-results.jpg" alt="Slide: models got 46% of card facts wrong, by model and language, with 95% intervals"> |
-
 ## Table of contents
 
 - [Demo video](#demo-video)

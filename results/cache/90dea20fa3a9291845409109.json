@@ -1,0 +1,1 @@
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "text": "{\"claims\": [{\"fact\": \"rent_rewards\", \"quote\": \"rent payments on the Axis ACE credit card generally earn 0% cashback/rewards; they are treated as excluded spends rather than eligible for the 1.5% base cashback or accelerated categories\", \"value\": false, \"points\": null, \"per_inr\": null, \"pct\": 0}]}"}

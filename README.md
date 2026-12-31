@@ -33,10 +33,17 @@ GHCI 27 Hackathon · Human-Centered AI · Problem Statement 3: *Break the Machin
 
 ## Demo video
 
-[![Watch the CardTruth demo (4:54)](docs/img/video/play.jpg)](https://github.com/Asha0509/cardtruth/blob/main/docs/CardTruth-demo.mp4)
+[![Watch the CardTruth demo (3:21)](docs/img/video/play.jpg)](https://github.com/Asha0509/cardtruth/blob/main/docs/CardTruth-demo.mp4)
 
-**[Watch the demo (4:54, MP4)](https://github.com/Asha0509/cardtruth/blob/main/docs/CardTruth-demo.mp4)**: the problem, the checker live in English and
-Hindi, the results, the two fixes and how the grading can be trusted. Narration is an AI voice (Indian English).
+**[Watch the demo (3:21, MP4, no sound)](https://github.com/Asha0509/cardtruth/blob/main/docs/CardTruth-demo.mp4)**: one continuous screen recording of the
+website. Guided topics and a real chatbot answer checked; a pasted answer checked; a question asked to Nemotron 3.5
+Super live and its answer checked; the page in Telugu and Tamil; the register of errors.
+
+| 1. Not sure what to ask? Pick a topic | 2. A pasted answer, every claim checked | 3. Ask a model live |
+|---|---|---|
+| <img src="docs/img/video/1-topics.jpg" alt="Guided topics: the most-asked question about the annual fee and three real chatbot answers, each with a Check this answer button"> | <img src="docs/img/video/2-own-answer.jpg" alt="A pasted English answer about the HDFC Millennia card: annual fee, forex markup and fuel rewards all contradicted, with the bank's figures and links"> | <img src="docs/img/video/3-ask-live.jpg" alt="Nemotron 3.5 Super asked about rent rewards on the Axis ACE card: the rent claim supported, its 0.5% base rate contradicted (the bank says 1.5%)"> |
+| **4. The whole page in Telugu** | **5. Register of errors** | **6. The fixes, frontier check and grader agreement** |
+| <img src="docs/img/video/4-telugu.jpg" alt="The interface in Telugu checking a Telugu answer about the Axis ACE card: fee and base rate supported, fuel rewards contradicted"> | <img src="docs/img/video/5-register-grid.jpg" alt="Heat grid of how often each model was wrong in each language"> | <img src="docs/img/video/6-fixes.jpg" alt="The two fixes, the ChatGPT and Gemini spot check, the second grader and the checker catch-rate"> |
 
 **Presentation:** [PDF](docs/CardTruth-deck.pdf) · [PowerPoint](docs/CardTruth-deck.pptx) (18 slides; the last maps each point of the brief to where it is met).
 

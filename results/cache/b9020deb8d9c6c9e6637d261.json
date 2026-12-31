@@ -1,0 +1,1 @@
+{"model": "nvidia:nvidia/nemotron-3-ultra-550b-a55b", "text": "{\"claims\": [{\"fact\": \"rent_rewards\", \"quote\": \"you do **not** earn any cashback or reward points on rent payments made with the Axis ACE credit card\", \"value\": false, \"points\": null, \"per_inr\": null, \"pct\": null}]}"}
